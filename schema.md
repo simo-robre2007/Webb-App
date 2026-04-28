@@ -1,6 +1,6 @@
 # Schema del Progetto — Webb-App ITIS
 
-Creazione di un sito web simile a **subito.it**, dedicato esclusivamente agli studenti dell'ITIS.
+Creazione di un sito web simile a **vinted.it**, dedicato esclusivamente agli studenti dell'ITIS.
 Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della scuola.
 
 ---
@@ -13,17 +13,26 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 - Ruoli: **venditore** e **compratore** (gestibili dallo stesso account)
 - Account admin: `robre`, `boriz`, `fino`, `sara`, `gondy`
 
-### Gestione Prodotti
-- Nella home le card dei prodotti sono disposte in una griglia **4 per riga**
-- Ogni utente può **creare**, **modificare** ed **eliminare** i propri annunci
-- Visualizzazione e acquisto dei prodotti disponibili
+---
+
+### Pagina: Home 
+- Nav bar con: barra di **ricerca**, link ad **Annunci**, link a **Profilo** | Sara |
+- Griglia di card dei prodotti disponibili, **4 per riga**; Ogni card mostra: immagine, nome prodotto, prezzo, venditore 
+
+### Pagina: Annunci | boriz |
+- Titolo "I tuoi annunci" con lista degli annunci pubblicati dall'utente loggato
+- Ogni annuncio ha affianco i pulsanti **Modifica** ed **Elimina**
+- Pulsante **Crea** in basso a sinistra per pubblicare un nuovo annuncio
+
+### Pagina: Profilo
+- Visualizzazione dei dati utente (username, nome, cognome, email, anno scuola, indirizzo)
+- Pulsante **Aggiorna dati** in fondo per modificare le informazioni del profilo
 
 ---
 
 ## Requisiti Aggiuntivi *(opzionali / futuri)*
 
-- **Notifiche** — avvisi per nuove interazioni sugli annunci
-- **Gestione profilo** — pagina personale dell'utente
+- **Notifiche** — avvisi per nuove interazioni sugli annunci 
 - **Trattative via mail** — acquirente e venditore si accordano tramite mail istituzionale
 
 ---
@@ -42,11 +51,15 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | nome_scuola | VARCHAR |
 | anno_scuola | INT |
 | indirizzo | VARCHAR |
+| token | TEXT |
+| status | INT |
 
 ### Tabella `PRODOTTI`
 | Campo | Tipo |
 |---|---|
 | id_prodotto | INT (PK) |
+| id_utente_owner | INT (FK) |
+| nome_prodotto | TEXT |
 | prezzo | DECIMAL |
 | descrizione | TEXT |
 | data_pubblicazione | DATE |
@@ -78,5 +91,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | Gestione register/login | BORIZ |
 | Gestione DB | ROBRE |
 | Gestione compravendita | FINO |
-| Grafica (HTML/CSS) |  |
+| Grafica (HTML/CSS) | |
 | Relazione/Presentazione | Canva, DOCX |
+| Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
