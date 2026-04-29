@@ -11,7 +11,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 - Registrazione consentita solo con **mail istituzionale**
 - Verifica account tramite **email di conferma**
 - gli utenti potranno sia comprare sia mettere annunci dallo stesso account(niente ruoli)
-- Account admin: `robre`, `boriz`, `fino`, `sara`, `gondy`, `eric`
+- Account admin: `robre`, `boriz`, `fino`, `sara`, `gondy`, `eric` (con token 15234)
 
 ---
 
@@ -31,7 +31,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 ---
 
 ## Requisiti Aggiuntivi *(opzionali / futuri)*
-
 - **Notifiche** — avvisi per nuove interazioni sugli annunci 
 - **Trattative via mail** — acquirente e venditore si accordano tramite mail istituzionale
 
@@ -94,22 +93,10 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 
 | Ruolo | Responsabile |
 |---|---|
-| Gestione utenti | GONDY |
+| Gestione utenti | GONDY - ROBRE |
 | Gestione register/login | BORIZ |
 | Gestione DB | ROBRE |
-| Gestione compravendita | FINO |
+| Gestione compravendita | FINO - ROBRE |
 | Grafica (HTML/CSS) | sara |
 | Relazione/Presentazione | |
 | Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
-
-
-
-
-
-
-
-
-
-
-
-implementare netson(pwd nel file di installazione)
