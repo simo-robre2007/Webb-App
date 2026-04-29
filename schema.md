@@ -101,3 +101,15 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | Grafica (HTML/CSS) | sara |
 | Relazione/Presentazione | |
 | Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
+
+
+
+
+
+
+
+
+
+
+
+implementare netson(pwd nel file di installazione)
