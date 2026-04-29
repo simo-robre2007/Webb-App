@@ -8,5 +8,5 @@
 </head>
 <body>
 <header>
-    <h2>🔐 Effettua il login a Swappitis</h2>
+    <h2>Effettua il login a Swappitis</h2>
 </header>
