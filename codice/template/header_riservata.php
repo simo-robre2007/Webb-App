@@ -1,0 +1,25 @@
+<header class="navbar">
+    <!-- Logo a sinistra -->
+    <div class="nav-left">
+        <a href="home.php" class="logo"> LOGO </a>
+    </div>
+
+    <!-- Barra di ricerca al centro -->
+    <div class="nav-center">
+        <form action="ricerca.php" method="GET">
+            <input type="text" name="q" placeholder="Cerca prodotti..." required>
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+
+    <!-- Pulsanti a destra -->
+    <div class="nav-right">
+        <a href="annunci.php" class="nav-btn">I tuoi annunci</a>
+        <a href="profilo.php" class="nav-btn">Profilo</a>
+        <?php
+            if(isset($_SESSION['login'])) {
+                echo '<a href="./index.php" class="nav-btn logout">Esci</a>';
+            }
+        ?>
+    </div>
+</header>

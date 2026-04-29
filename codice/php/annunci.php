@@ -2,7 +2,6 @@
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
-// ID dell'utente loggato (presumendo che venga salvato in sessione al login)
 $id_utente = $_SESSION['id_utente'] ?? null;
 ?>
 

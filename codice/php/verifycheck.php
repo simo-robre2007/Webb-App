@@ -16,7 +16,7 @@ if(isset($_SESSION['email_da_verificare']) && isset($_POST['token'])){
         $update->bind_param("s", $email);
         if($update->execute()){
             unset($_SESSION['email_da_verificare']);
-            header("Location: ../login.php?msg=successo");
+            header("Location: ../../index.php?msg=successo");
         }
     } else {
         header("Location: verify.php?msg=errToken");

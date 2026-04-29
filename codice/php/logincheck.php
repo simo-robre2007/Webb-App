@@ -15,15 +15,15 @@ if(isset($row)){   //se il valore è settato torna true; !isset torna true se il
     session_start();
 
     $_SESSION['login'] = 'ok';
-    $_SESSION['id'] = $row['id'];
+    $_SESSION['id_utente'] = $row['id_utente'];
     $_SESSION['nome'] = $row['nome']; 
     $_SESSION['username'] = $row["username"];
     $_SESSION['cognome'] = $row["cognome"];
     $_SESSION['email'] = $row["email"];
     $_SESSION['nome_scuola'] = $row["nome_scuola"];
-    $_SESSION['anno_scuola'] = $row["ranno_scuola"]
-    $_SESSION['utoken] = $row["token"];
-    $_SESSION['uverificato] = $row["verificato"]
+    $_SESSION['anno_scuola'] = $row["anno_scuola"];
+    $_SESSION['token'] = $row["token"];
+    $_SESSION['verificato'] = $row["verificato"];
 
     header("Location: ../home.php");
 

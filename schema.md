@@ -10,14 +10,14 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 ### Autenticazione e Accesso
 - Registrazione consentita solo con **mail istituzionale**
 - Verifica account tramite **email di conferma**
-- Ruoli: **venditore** e **compratore** (gestibili dallo stesso account)
-- Account admin: `robre`, `boriz`, `fino`, `sara`, `gondy`
+- gli utenti potranno sia comprare sia mettere annunci dallo stesso account(niente ruoli)
+- Account admin: `robre`, `boriz`, `fino`, `sara`, `gondy`, `eric`
 
 ---
 
 ### Pagina: Home 
 - Nav bar con: barra di **ricerca**, link ad **Annunci**, link a **Profilo** | Sara |
-- Griglia di card dei prodotti disponibili, **4 per riga**; Ogni card mostra: immagine, nome prodotto, prezzo, venditore 
+- Griglia di card dei prodotti disponibili, **4 per riga**; Ogni card mostra: immagine, nome prodotto, prezzo, venditore(username e info indirizzo)
 
 ### Pagina: Annunci | boriz |
 - Titolo "I tuoi annunci" con lista degli annunci pubblicati dall'utente loggato
@@ -63,7 +63,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | prezzo | DECIMAL |
 | descrizione | TEXT |
 | data_pubblicazione | DATE |
-| status | TINYINT (`0` = venduto, `1` = disponibile) |
+| status | INT (`0` = venduto, `1` = disponibile) |
 
 ### Tabella `TRANSAZIONI`
 | Campo | Tipo |
@@ -81,6 +81,13 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | id_utente_riceve | INT (FK) |
 | recensione | TEXT |
 
+### Tabella `PREFERITI`
+| Campo | Tipo |
+|---|---|
+| id_utente | INT (FK) |
+| id_prodotto | INT (FK) |
+
+
 ---
 
 ## Ruoli del Gruppo
@@ -91,6 +98,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | Gestione register/login | BORIZ |
 | Gestione DB | ROBRE |
 | Gestione compravendita | FINO |
-| Grafica (HTML/CSS) | |
-| Relazione/Presentazione | Canva, DOCX |
+| Grafica (HTML/CSS) | sara |
+| Relazione/Presentazione | |
 | Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |

@@ -23,7 +23,7 @@ if(isset($_GET['msg'])){
         echo "<div>Credenziali non valide. Riprova!</div>";
     }
     if($_GET['msg'] == 'registrato'){
-        echo "<div style='background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724; border-left-color: #28a745;'>✅ Registrazione completata! Ora puoi accedere.</div>";
+        echo "<div style='background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724; border-left-color: #28a745;'>Registrazione completata! Ora puoi accedere.</div>";
     }
 }
 ?>
