@@ -9,6 +9,7 @@ Questo permette di rendere accessibile questa applicazione solo a chi fa parte d
 ## Funzionalità principali
 
 ### Registrazione e login con mail istituzionale
+ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 ### Verifica account via email di conferma
 Quando si andrà a creaare un account, dopo aver inserito i dati nell'apposito form, il programma genera automaticamente un token alfa-numerico che verrà inviato in una mail di conforma, aumentando la sicureza degli studenti e la sicureza del sito.
