@@ -1,6 +1,9 @@
 <?php
-include('../template/header.php');
+//include('../template/header.php');
 ?>
+<header>
+    <h2>REGISTRATI</h2>
+</header>
 
 <form method="POST" action="registercheck.php">
 
