@@ -7,6 +7,7 @@ Questo permette di rendere accessibile questa applicazione solo a chi fa parte d
 
 
 ## Funzionalità principali
+bubfvfbafbdafbh
 
 ### Registrazione e login con mail istituzionale
 
