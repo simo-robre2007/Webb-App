@@ -29,7 +29,7 @@
 <input type="text" id="anno_scuola" name="anno_scuola" placeholder="Anno di iscrizione">
 
 <label for="indirizzo">Indirizzo</label>
-<input type="text" id="indirizzo" name="indirizzo" placeholder="Via, Città, CAP">
+<input type="text" id="indirizzo" name="indirizzo" placeholder="indirizzo che frequenti (es. robotica)">
 
 <input type="submit" value="Registrati Ora">
 
