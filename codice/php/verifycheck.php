@@ -3,7 +3,7 @@ session_start();
 include('../conf/db_config.php');
 
 if(isset($_SESSION['email_da_verificare']) && isset($_POST['token'])){
-    $email = $_SESSION['email_da_verificare']
+    $email = $_SESSION['email_da_verificare'];
     $token_inserito = $_POST['token'];
 
     $stmt = $conn->prepare("SELECT id FROM utenti WHERE email = ? AND token = ? AND status = 0");
