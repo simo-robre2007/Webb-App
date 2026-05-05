@@ -100,3 +100,34 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | Grafica (HTML/CSS) | sara |
 | Relazione/Presentazione | |
 | Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
+
+
+
+
+
+
+
+
+
+
+# COSE DA FARE
+- modificare card dei prodotti: - no data pubblicazione
+                                - fare join con tabella utenti per nome e indirizzo *
+                                - renderlo un grande button tutto cliccabile
+
+- info prodotti: - immagine
+                 - nome prdotto
+                 - descizione
+                 - prezzo
+                 - utene owner
+
+- aggiustare il login -> se non metti nulla non fa nulla
+
+
+
+
+
+
+
+
+
