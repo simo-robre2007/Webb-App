@@ -1,8 +1,8 @@
 <?php
 include('../conf/db_config.php');
 
-$stmt = $conn->prepare("SELECT * FROM utenti WHERE email = ? AND password = ?");  //prepare la query
-$stmt->bind_param("ss", $_POST['email'], $_POST['password']); //evita sequel injection (trasforma i caratteri speciali in stringa)
+$stmt = $conn->prepare("SELECT * FROM utenti WHERE  username = ? AND password = ?");  //prepare la query
+$stmt->bind_param("ss", $_POST['user'], $_POST['password']); //evita sequel injection (trasforma i caratteri speciali in stringa)
 $stmt->execute();
 
 //salvataggio dei dati di una singola riga

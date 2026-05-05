@@ -8,8 +8,8 @@ include('./codice/template/header.php');
 
 <form method="POST" action="./codice/php/logincheck.php">
 
-  <label for="email">Email </label>
-  <input type="text" id="email" name="email" placeholder="Inserisci la tua email istituzionale">
+  <label for="email">Username</label>
+  <input type="text" id="user" name="user" placeholder="Inserisci il tuo nome utente">
 
   <label for="password">Password</label>
   <input type="password" id="password" name="password" placeholder="Inserisci la tua password">

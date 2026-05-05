@@ -1,6 +1,6 @@
 <?php
 //include('../template/header.php');
-?>
+?> 
 <header>
     <h2>REGISTRATI</h2>
 </header>
