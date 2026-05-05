@@ -28,7 +28,7 @@ if($row && password_verify($_POST['password'], $row['password'])){
 
     //echo "<div>benvenuto ".$row['nome']."</div>";
 }else{
-    header("Location: ../../index.php?msg=errlogin");
+    header("Location: ../index.php?msg=errlogin");
 
     //echo "<div>utente non trovato</div>";
 }
