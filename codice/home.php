@@ -74,7 +74,7 @@ $query = "SELECT p.*, u.nome, u.indirizzo
 
 $result = $conn->query($query);
 
-while($prodotto = $result->fetch_assoc()): 
+while($prodotto = $result->fetch_assoc()){
 ?>
     <div class="card-prodotto">
         <h3><?= htmlspecialchars($prodotto['nome_prodotto']); ?></h3>
@@ -94,7 +94,9 @@ while($prodotto = $result->fetch_assoc()):
             Vedi prodotto
         </a>
     </div>
-<?php endwhile; ?>
+<?php 
+}
+?>
 
 </section>
 
