@@ -23,13 +23,32 @@
 <input type="password" id="password" name="password" placeholder="Crea una password sicura">
 
 <label for="nome_scuola">Nome Scuola</label>
-<input type="text" id="nome_scuola" name="nome_scuola" placeholder="Nome della tua scuola">
+<select id="nome_scuola" name="nome_scuola" required>
+    <option value="">-- Seleziona la scuola --</option>
+    <option value="ITIS M. Del Pozzo">ITIS M. Del Pozzo</option>
+    <option value="Liceo Peano">Liceo Peano</option>
+    <option value="ITES Bonelli">ITES Bonelli</option>
+</select>
 
-<label for="anno_scuola">Anno Scolastico</label>    
-<input type="text" id="anno_scuola" name="anno_scuola" placeholder="Anno di iscrizione">
+<label for="anno_scuola">Anno Scolastico</label>
+<select id="anno_scuola" name="anno_scuola" required>
+    <option value="">-- Seleziona l'anno --</option>
+    <option value="1">1°</option>
+    <option value="2">2°</option>
+    <option value="3">3°</option>
+    <option value="4">4°</option>
+    <option value="5">5°</option>
+</select>
 
 <label for="indirizzo">Indirizzo</label>
-<input type="text" id="indirizzo" name="indirizzo" placeholder="indirizzo che frequenti (es. robotica)">
+<select id="indirizzo" name="indirizzo" required>
+    <option value="">-- Seleziona l'indirizzo --</option>
+    <option value="robotica">Robotica</option>
+    <option value="informatica">Informatica</option>
+    <option value="elettronica">Elettronica</option>
+    <option value="meccanica">Meccanica</option>
+    <option value="chimica">Chimica</option>
+</select>
 
 <input type="submit" value="Registrati Ora">
 
