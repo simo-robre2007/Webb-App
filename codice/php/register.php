@@ -25,7 +25,7 @@
 <label for="nome_scuola">Nome Scuola</label>
 <input type="text" id="nome_scuola" name="nome_scuola" placeholder="Nome della tua scuola">
 
-<label for="anno_scuola">Anno Scolastico</label>
+<label for="anno_scuola">Anno Scolastico</label>    
 <input type="text" id="anno_scuola" name="anno_scuola" placeholder="Anno di iscrizione">
 
 <label for="indirizzo">Indirizzo</label>

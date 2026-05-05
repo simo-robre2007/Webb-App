@@ -54,7 +54,7 @@ if(isset($row)){
 
         mail($email, $soggetto, $messaggio, "From: no-reply@itiscuneo.edu.it");
         
-        header("Location: ../verify.php?msg=controllaEmail");
+        header("Location: ./verify.php?msg=controllaEmail");
     } else {
         header("Location: ./register.php?msg=errRegister");
     }
