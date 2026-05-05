@@ -23,8 +23,8 @@ if (!isset($_SESSION['login'])) {
 
     <!-- Pulsanti a destra -->
     <div class="nav-right">
-        <a href="annunci.php" class="nav-btn">I tuoi annunci</a>
-        <a href="profilo.php" class="nav-btn">Profilo</a>
+        <a href="./php/annunci.php" class="nav-btn">I tuoi annunci</a>
+        <a href="./php/profilo.php" class="nav-btn">Profilo</a>
         <?php
             if(isset($_SESSION['login'])) {
                 echo '<a href="../index.php" class="nav-btn logout">Esci</a>';

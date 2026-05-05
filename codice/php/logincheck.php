@@ -1,17 +1,16 @@
 <?php
 include('../conf/db_config.php');
 
-$stmt = $conn->prepare("SELECT * FROM utenti WHERE  username = ? AND password = ?");  //prepare la query
-$stmt->bind_param("ss", $_POST['user'], $_POST['password']); //evita sequel injection (trasforma i caratteri speciali in stringa)
+// Cerco l'utente solo per username (la password la verifico dopo con password_verify)
+$stmt = $conn->prepare("SELECT * FROM utenti WHERE username = ?");
+$stmt->bind_param("s", $_POST['user']);
 $stmt->execute();
 
-//salvataggio dei dati di una singola riga
 $result = $stmt->get_result();
-$row = $result->fetch_assoc(); //crea la stessa struttura di POST e GET (array etichettato/dizionario)
+$row = $result->fetch_assoc();
 
-//print_r($row);
-
-if($row){   //se la query ha restituito una riga, $row è array; altrimenti è NULL
+// Login OK solo se l'utente esiste E la password corrisponde all'hash salvato
+if($row && password_verify($_POST['password'], $row['password'])){
     session_start();
 
     $_SESSION['login'] = 'ok';
@@ -29,7 +28,7 @@ if($row){   //se la query ha restituito una riga, $row è array; altrimenti è N
 
     //echo "<div>benvenuto ".$row['nome']."</div>";
 }else{
-    header("Location: ../index.php?msg=errlogin");
+    header("Location: ../../index.php?msg=errlogin");
 
     //echo "<div>utente non trovato</div>";
 }
