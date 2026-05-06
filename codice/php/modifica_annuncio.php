@@ -1,7 +1,6 @@
 <?php
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
-include('./annunci.php');
 
 
 $stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ?;");
