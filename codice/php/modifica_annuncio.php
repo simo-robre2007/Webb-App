@@ -1,7 +1,7 @@
 <?php
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
-include('./annunci.php')
+include('./annunci.php');
 
 
 $stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ?;");
@@ -28,6 +28,6 @@ $row = $result->fetch_assoc();
 
 <?php
 
-include("../template/footer.php")
+include("../template/footer.php");
 
 ?>
