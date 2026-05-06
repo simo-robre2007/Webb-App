@@ -123,11 +123,8 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 
 - aggiustare il login -> se non metti nulla non fa nulla
 
+- modifica prodotti
+- elimina prodotti
+- crea prodotti
 
-
-
-
-
-
-
-
+- profilo
