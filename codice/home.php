@@ -7,8 +7,8 @@ include('./conf/db_config.php');
 
 <?php
 $query = "SELECT p.*, u.nome, u.indirizzo 
-          FROM PRODOTTI p 
-          JOIN UTENTI u ON p.id_utente_owner = u.id_utente 
+          FROM prodotti p 
+          JOIN utenti u ON p.id_utente_owner = u.id_utente 
           WHERE p.status = 1";
 
 $result = $conn->query($query);

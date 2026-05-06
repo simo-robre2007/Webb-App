@@ -1,20 +1,20 @@
 <?php
+// 1. Carica le dipendenze di Composer (fondamentale su Railway)
+require '../vendor/autoload.php';
 include('../conf/db_config.php');
-// Carica PHPMailer (assicurati che il percorso sia corretto)
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require '../phpmailer/src/Exception.php';
-require '../phpmailer/src/PHPMailer.php';
-require '../phpmailer/src/SMTP.php';
-
+// Funzione per validare l'email istituzionale
 function isEmailIstituto($email) {
     return filter_var($email, FILTER_VALIDATE_EMAIL) 
         && str_ends_with($email, '@itiscuneo.edu.it');
 }
 
+// Funzione per generare un token univoco
 function genToken($conn) {
-    $token = bin2hex(random_bytes(4)); // 8 caratteri
+    $token = bin2hex(random_bytes(4)); // Genera 8 caratteri
     $stmt = $conn->prepare("SELECT id_utente FROM utenti WHERE token = ?");
     $stmt->bind_param("s", $token);
     $stmt->execute();
@@ -22,58 +22,84 @@ function genToken($conn) {
     return $token;
 }
 
-$email = $_POST['email'];
+// Recupero dati dal form
+$user     = $_POST['user'] ?? '';
+$nome     = $_POST['nome'] ?? '';
+$cognome  = $_POST['cognome'] ?? '';
+$email    = $_POST['email'] ?? '';
+$password = $_POST['password'] ?? '';
+$scuola   = $_POST['nome_scuola'] ?? '';
+$anno     = $_POST['anno_scuola'] ?? '';
+$indirizzo = $_POST['indirizzo'] ?? '';
 
-$stmt = $conn->prepare("SELECT * FROM utenti WHERE email = ?");
-$stmt->bind_param("s", $email);
+// Controllo se l'utente esiste già
+$stmt = $conn->prepare("SELECT id_utente FROM utenti WHERE email = ? OR username = ?");
+$stmt->bind_param("ss", $email, $user);
 $stmt->execute();
-if($stmt->get_result()->num_rows > 0){
+$result = $stmt->get_result();
+
+if($result->num_rows > 0){
     header("Location: ./register.php?msg=errRegister");
     exit();
 } else {
+    // Validazione Email
     if (!isEmailIstituto($email)) {
         header("Location: ./register.php?msg=errEmail");
         exit();
     }
 
-    $hashed_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
     $token = genToken($conn);
     
-    // CORRETTO: 9 placeholder (?) e 9 tipi (sssssssss)
+    // Inserimento utente (status = 0 di default)
+    // NOTA: Ci sono 10 colonne e 10 placeholder (?), quindi servono 10 "s" nel bind_param
     $stmt_insert = $conn->prepare("INSERT INTO utenti (username, nome, cognome, email, password, nome_scuola, anno_scuola, indirizzo, token, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)");
-    $stmt_insert->bind_param("sssssssss", $_POST['user'], $_POST['nome'], $_POST['cognome'], $email, $hashed_password, $_POST['nome_scuola'], $_POST['anno_scuola'], $_POST['indirizzo'], $token);
+    
+    // bind_param: 9 stringhe per i dati + 1 intero (opzionale, ma mettiamo 9 stringhe dato che status è fisso a 0 nella query)
+    $stmt_insert->bind_param("sssssssss", $user, $nome, $cognome, $email, $hashed_password, $scuola, $anno, $indirizzo, $token);
     
     if($stmt_insert->execute()){
         session_start();
         $_SESSION['email_da_verificare'] = $email;
 
-        // INVIO EMAIL TRAMITE SMTP ESTERNO (es. Gmail o Brevo)
+        // INVIO EMAIL TRAMITE SMTP (Configurato per Railway)
         $mail = new PHPMailer(true);
         try {
+            // Se usi Railway, è meglio usare getenv() per le credenziali
             $mail->isSMTP();
-            $mail->Host       = 'smtp.gmail.com'; // Inserisci il server del tuo provider
+            $mail->Host       = 'smtp.gmail.com'; 
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'tua-email@gmail.com'; // La tua mail
-            $mail->Password   = 'tua-password-app';    // Password app (non quella normale)
+            
+            // Inserisci qui la tua mail o usa le variabili di Railway
+            $mail->Username   = 'la-tua-mail@gmail.com'; 
+            $mail->Password   = 'la-tua-password-app-di-google'; // NON quella normale!
+            
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
 
-            $mail->setFrom('no-reply@itiscuneo.edu.it', 'ITIS Cuneo');
+            $mail->setFrom('no-reply@itiscuneo.edu.it', 'Registro ITIS Cuneo');
             $mail->addAddress($email);
 
             $mail->isHTML(true);
-            $mail->Subject = 'Conferma la tua registrazione';
-            $mail->Body    = "Il tuo codice di verifica e': <b>$token</b>";
+            $mail->Subject = 'Codice di conferma account';
+            $mail->Body    = "<h1>Benvenuto su Registro ITIS</h1>
+                              <p>Il tuo codice di verifica e': <b>$token</b></p>
+                              <p>Inseriscilo nella pagina di verifica per attivare il tuo profilo.</p>";
 
             $mail->send();
             header("Location: ./verify.php?msg=controllaEmail");
+            exit();
         } catch (Exception $e) {
-            // Se la mail fallisce, reindirizziamo comunque ma logghiamo l'errore
+            // Se la mail fallisce, l'utente è comunque nel DB
+            // Potresti voler loggare l'errore: $e->getMessage();
             header("Location: ./verify.php?msg=errInvioEmail");
+            exit();
         }
     } else {
         header("Location: ./register.php?msg=errRegister");
+        exit();
     }
 }
+
 $conn->close();
 ?>

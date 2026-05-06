@@ -27,7 +27,7 @@ if (!isset($_SESSION['login'])) {
         <a href="./php/profilo.php" class="nav-btn">Profilo</a>
         <?php
             if(isset($_SESSION['login'])) {
-                echo '<a href="../index.php" class="nav-btn logout">Esci</a>';
+                echo '<a href="../../index.php" class="nav-btn logout">Esci</a>';
             }
         ?>
     </div>

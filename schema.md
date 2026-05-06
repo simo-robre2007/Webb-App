@@ -38,7 +38,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 
 ## Schema Database
 
-### Tabella `UTENTI`
+### Tabella `utenti`
 | Campo | Tipo |
 |---|---|
 | id_utente | INT (PK) |
@@ -53,7 +53,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | token | TEXT |
 | status | INT |
 
-### Tabella `PRODOTTI`
+### Tabella `prodotti`
 | Campo | Tipo |
 |---|---|
 | id_prodotto | INT (PK) |
@@ -64,7 +64,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | data_pubblicazione | DATE |
 | status | INT (`0` = venduto, `1` = disponibile) |
 
-### Tabella `TRANSAZIONI`
+### Tabella `transazioni`
 | Campo | Tipo |
 |---|---|
 | id_transazione | INT (PK) |
@@ -72,7 +72,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | id_utente_vende | INT (FK) |
 | id_prodotto | INT (FK) |
 
-### Tabella `RECENSIONI`
+### Tabella `recensioni`
 | Campo | Tipo |
 |---|---|
 | id_recensione | INT (PK) |
@@ -80,7 +80,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | id_utente_riceve | INT (FK) |
 | recensione | TEXT |
 
-### Tabella `PREFERITI`
+### Tabella `preferiti`
 | Campo | Tipo |
 |---|---|
 | id_utente | INT (FK) |

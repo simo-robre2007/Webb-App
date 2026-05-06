@@ -4,6 +4,12 @@ include('../conf/db_config.php');
 include('./annunci.php')
 
 
+
+
+
+?>
+
+<?php
 $stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ?;");
 $stmt->bind_param("s", $_GET["id"]);
 $stmt->execute();
