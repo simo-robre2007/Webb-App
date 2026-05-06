@@ -10,7 +10,7 @@ if (!isset($_SESSION['login'])) {
 <header class="navbar">
     <!-- Logo a sinistra -->
     <div class="nav-left">
-        <a href="home.php" class="logo"> LOGO </a>
+        <a href="../home.php" class="logo"> LOGO </a>
     </div>
 
     <!-- Barra di ricerca al centro -->
