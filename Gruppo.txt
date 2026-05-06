@@ -17,7 +17,7 @@ eliminarli ttti e ricrearli e serve anche cambiare la lunghezza perche con Hash 
 per farlo basta fare: ALTER TABLE utenti MODIFY password VARCHAR(255);
 poi dovremo eliminare tutti gli utenti e ricrearli, quindi prima renderei funzionante registrati cosi ognuno accede e non devi farlo tu con INSERT
 
-va bin :)  
+va bin
 io adesso volevo scaricare tutto in modo da averlo in locale pure io, vabbe basta che ti scarichi git desktop e fai pull, e ti mette tutto nella cartella gitHub che tipo 
 io ho in documenti 
 quando il wifi dell'itis decide di farlo magari ci      mi a che prima ti diplomi 

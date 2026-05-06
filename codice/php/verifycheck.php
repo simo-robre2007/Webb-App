@@ -17,10 +17,12 @@ if(isset($_SESSION['email_da_verificare']) && isset($_POST['token'])){
         if($update->execute()){
             unset($_SESSION['email_da_verificare']);
             header("Location: ../../index.php?msg=successo");
+            exit();
         }
     } else {
         header("Location: verify.php?msg=errToken");
-        }
+        exit();
+    }
 }
 $conn->close();
 ?>

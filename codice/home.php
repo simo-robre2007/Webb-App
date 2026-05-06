@@ -21,8 +21,8 @@ while($prodotto = $result->fetch_assoc()){
         <p class="prezzo"><?= number_format($prodotto['prezzo'], 2); ?>€</p>
         
         <div class="info-venditore">
-            <p>👤 Venditore: <strong><?= htmlspecialchars($prodotto['nome']); ?></strong></p>
-            <p>📍 <?= htmlspecialchars($prodotto['indirizzo']); ?></p>
+            <p> Venditore: <strong><?= htmlspecialchars($prodotto['nome']); ?></strong></p>
+            <p> <?= htmlspecialchars($prodotto['indirizzo']); ?></p>
         </div>
 
         <p class="data-pubblicazione">
