@@ -6,7 +6,7 @@ include('./conf/db_config.php');
 <section class="prodotti-container">
 
 <?php
-$query = "SELECT p.*, u.nome, u.indirizzo 
+$query = "SELECT p.*, u.username, u.indirizzo 
           FROM prodotti p 
           JOIN utenti u ON p.id_utente_owner = u.id_utente 
           WHERE p.status = 1";
@@ -18,12 +18,12 @@ while($prodotto = $result->fetch_assoc()){
     <div class="card-prodotto">
         <h3><?= htmlspecialchars($prodotto['nome_prodotto']); ?></h3>
         
-        <p class="prezzo"><?= number_format($prodotto['prezzo'], 2); ?>€</p>
-        
         <div class="info-venditore">
-            <p> Venditore: <strong><?= htmlspecialchars($prodotto['nome']); ?></strong></p>
+            <p> Venditore: <strong><?= htmlspecialchars($prodotto['username']); ?></strong></p>
             <p> <?= htmlspecialchars($prodotto['indirizzo']); ?></p>
         </div>
+
+        <p class="prezzo"><?= number_format($prodotto['prezzo'], 2); ?>€</p>
 
         <p class="data-pubblicazione">
             Pubblicato il: <?= $prodotto['data_pubblicazione']; ?>
