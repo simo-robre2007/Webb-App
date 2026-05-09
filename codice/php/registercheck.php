@@ -54,46 +54,54 @@ if($result->num_rows > 0){
     $token = genToken($conn);
     
     // Inserimento utente (status = 0 di default)
-    // NOTA: Ci sono 10 colonne e 10 placeholder (?), quindi servono 10 "s" nel bind_param
     $stmt_insert = $conn->prepare("INSERT INTO utenti (username, nome, cognome, email, password, nome_scuola, anno_scuola, indirizzo, token, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)");
     
-    // bind_param: 9 stringhe per i dati + 1 intero (opzionale, ma mettiamo 9 stringhe dato che status è fisso a 0 nella query)
     $stmt_insert->bind_param("sssssssss", $user, $nome, $cognome, $email, $hashed_password, $scuola, $anno, $indirizzo, $token);
     
     if($stmt_insert->execute()){
         session_start();
         $_SESSION['email_da_verificare'] = $email;
 
-        // INVIO EMAIL TRAMITE SMTP (Configurato per Railway)
+        $mail_user = getenv('MAIL_USER');
+        $mail_pass = getenv('MAIL_PASS');
+
+        // Se le credenziali non sono settate, salta la mail e manda direttamente alla pagina verify
+        if (!$mail_user || !$mail_pass) {
+            header("Location: ./verify.php?msg=errInvioEmail");
+            exit();
+        }
+
+        // Link cliccabile per la verifica diretta dalla mail
+        $verify_link = "https://swappitis.up.railway.app/codice/php/verify.php?token=$token";
+
+        // INVIO EMAIL TRAMITE SMTP
         $mail = new PHPMailer(true);
         try {
-            // Se usi Railway, è meglio usare getenv() per le credenziali
             $mail->isSMTP();
-            $mail->Host       = 'smtp.gmail.com'; 
+            $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            
-            // Inserisci qui la tua mail o usa le variabili di Railway
-            $mail->Username   = getenv('MAIL_USER');
-            $mail->Password   = getenv('MAIL_PASS');
-            
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port       = 587;
+            $mail->Username   = $mail_user;
+            $mail->Password   = $mail_pass;
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port       = 465;
+            $mail->Timeout    = 10;  // timeout di 10 secondi
 
-            $mail->setFrom(getenv('MAIL_USER'), 'SwappITIS');
+            $mail->setFrom($mail_user, 'SwappITIS');
             $mail->addAddress($email);
 
             $mail->isHTML(true);
-            $mail->Subject = 'Codice di conferma account';
-            $mail->Body    = "<h1>Benvenuto su Registro ITIS</h1>
-                              <p>Il tuo codice di verifica e': <b>$token</b></p>
-                              <p>Inseriscilo nella pagina di verifica per attivare il tuo profilo.</p>";
+            $mail->Subject = 'Attiva il tuo account SwappITIS';
+            $mail->Body    = "<h1>Benvenuto su SwappITIS!</h1>
+                              <p>Per attivare il tuo account, clicca sul link qui sotto:</p>
+                              <p><a href='$verify_link' style='display:inline-block;padding:10px 20px;background:#C8E64B;color:#1A1A1A;border:2px solid #1A1A1A;border-radius:8px;font-weight:bold;text-decoration:none'>Attiva account</a></p>
+                              <p style='color:#666;font-size:13px'>Oppure copia e incolla questo link nel browser:<br>$verify_link</p>
+                              <p style='color:#666;font-size:13px'>In alternativa puoi inserire manualmente questo codice: <b>$token</b></p>";
 
             $mail->send();
             header("Location: ./verify.php?msg=controllaEmail");
             exit();
         } catch (Exception $e) {
-            // Se la mail fallisce, l'utente è comunque nel DB
-            // Potresti voler loggare l'errore: $e->getMessage();
+            // L'utente e' gia' nel DB. La mail non e' partita: lo mando comunque a verify.
             header("Location: ./verify.php?msg=errInvioEmail");
             exit();
         }
