@@ -8,7 +8,7 @@ use PHPMailer\PHPMailer\Exception;
 
 // Funzione per validare l'email istituzionale
 function isEmailIstituto($email) {
-    return filter_var($email, FILTER_VALIDATE_EMAIL) 
+    return filter_var($email, FILTER_VALIDATE_EMAIL)
         && str_ends_with($email, '@itiscuneo.edu.it');
 }
 
@@ -71,13 +71,13 @@ if($result->num_rows > 0){
             $mail->SMTPAuth   = true;
             
             // Inserisci qui la tua mail o usa le variabili di Railway
-            $mail->Username   = 'la-tua-mail@gmail.com'; 
-            $mail->Password   = 'la-tua-password-app-di-google'; // NON quella normale!
+            $mail->Username   = getenv('MAIL_USER');
+            $mail->Password   = getenv('MAIL_PASS');
             
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
 
-            $mail->setFrom('no-reply@itiscuneo.edu.it', 'Registro ITIS Cuneo');
+            $mail->setFrom(getenv('MAIL_USER'), 'SwappITIS');
             $mail->addAddress($email);
 
             $mail->isHTML(true);
