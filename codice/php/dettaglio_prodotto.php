@@ -78,7 +78,6 @@ include('../conf/db_config.php');
       </div>
 
    4) RICORDARSI DI:
-      - Sanificare TUTTI gli output con htmlspecialchars()
       - Verificare lo $row prima di accedere ai campi (potrebbe essere NULL)
       - Usare number_format($row['prezzo'], 0) o (int) per pulire il prezzo
       - Chiudere $stmt dopo l'uso

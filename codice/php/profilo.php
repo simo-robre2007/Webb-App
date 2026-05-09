@@ -48,20 +48,20 @@ $count_stmt->close();
 
         <div class="profile-top">
             <div class="profile-avatar">
-                <?= htmlspecialchars(mb_substr($utente['username'], 0, 1)) ?>
+                <?= mb_substr($utente['username'], 0, 1) ?>
             </div>
             <div class="profile-id">
-                <h2>@<?= htmlspecialchars($utente['username']) ?></h2>
-                <p><?= htmlspecialchars($utente['nome']) ?> <?= htmlspecialchars($utente['cognome']) ?></p>
+                <h2>@<?= $utente['username'] ?></h2>
+                <p><?= $utente['nome'] ?> <?= $utente['cognome'] ?></p>
                 <div class="profile-tags">
                     <?php if (!empty($utente['indirizzo'])): ?>
-                        <span class="tag tag-primary"><?= htmlspecialchars(ucfirst($utente['indirizzo'])) ?></span>
+                        <span class="tag tag-primary"><?= ucfirst($utente['indirizzo']) ?></span>
                     <?php endif; ?>
                     <?php if (!empty($utente['anno_scuola'])): ?>
                         <span class="tag"><?= (int)$utente['anno_scuola'] ?>° anno</span>
                     <?php endif; ?>
                     <?php if (!empty($utente['nome_scuola'])): ?>
-                        <span class="tag"><?= htmlspecialchars($utente['nome_scuola']) ?></span>
+                        <span class="tag"><?= $utente['nome_scuola'] ?></span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -72,19 +72,19 @@ $count_stmt->close();
             <div class="form-grid">
                 <label class="field">
                     <span>Nome</span>
-                    <input type="text" value="<?= htmlspecialchars($utente['nome']) ?>" disabled>
+                    <input type="text" value="<?= $utente['nome'] ?>" disabled>
                 </label>
                 <label class="field">
                     <span>Cognome</span>
-                    <input type="text" value="<?= htmlspecialchars($utente['cognome']) ?>" disabled>
+                    <input type="text" value="<?= $utente['cognome'] ?>" disabled>
                 </label>
                 <label class="field field-full">
                     <span>Email istituzionale</span>
-                    <input type="email" value="<?= htmlspecialchars($utente['email']) ?>" disabled>
+                    <input type="email" value="<?= $utente['email'] ?>" disabled>
                 </label>
                 <label class="field">
                     <span>Username</span>
-                    <input type="text" value="<?= htmlspecialchars($utente['username']) ?>" disabled>
+                    <input type="text" value="<?= $utente['username'] ?>" disabled>
                 </label>
                 <label class="field">
                     <span>Annunci pubblicati</span>
@@ -101,11 +101,11 @@ $count_stmt->close();
             <div class="form-grid">
                 <label class="field">
                     <span>Username</span>
-                    <input type="text" name="username" value="<?= htmlspecialchars($utente['username']) ?>" required>
+                    <input type="text" name="username" value="<?= $utente['username'] ?>" required>
                 </label>
                 <label class="field">
                     <span>Email</span>
-                    <input type="email" name="email" value="<?= htmlspecialchars($utente['email']) ?>" required>
+                    <input type="email" name="email" value="<?= $utente['email'] ?>" required>
                 </label>
                 <label class="field field-full">
                     <span>Nuova password</span>

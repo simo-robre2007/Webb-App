@@ -8,7 +8,7 @@ if (!$id) {
     exit;
 }
 
-$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ?");
+$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ? ");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
@@ -31,18 +31,18 @@ if (!$row) {
                 <label class="field">
                     <span>Titolo</span>
                     <input type="text" name="nome_prodotto"
-                           value="<?= htmlspecialchars($row['nome_prodotto']) ?>" required>
+                           value="<?= $row['nome_prodotto'] ?>" required>
                 </label>
 
                 <label class="field">
                     <span>Descrizione</span>
-                    <textarea name="descrizione" rows="6"><?= htmlspecialchars($row['descrizione'] ?? '') ?></textarea>
+                    <textarea name="descrizione" rows="6"><?= $row['descrizione'] ?? '' ?></textarea>
                 </label>
 
                 <label class="field">
                     <span>Prezzo (€)</span>
                     <input type="number" name="prezzo" min="0" step="1"
-                           value="<?= htmlspecialchars($row['prezzo']) ?>" required>
+                           value="<?= $row['prezzo'] ?>" required>
                 </label>
             </div>
 
@@ -50,7 +50,7 @@ if (!$row) {
                 <span class="field-label">Immagine</span>
                 <div class="upload">
                     <span class="prod-vis-fallback">
-                        <?= htmlspecialchars(mb_substr($row['nome_prodotto'], 0, 1)) ?>
+                        <?= mb_substr($row['nome_prodotto'], 0, 1) ?>
                     </span>
                 </div>
                 <p class="auth-fine" style="text-align:left; margin-top:12px;">

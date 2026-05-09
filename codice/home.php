@@ -17,7 +17,7 @@ $tot = $result ? $result->num_rows : 0;
 
     <section class="hero">
         <div class="hero-text">
-            <span class="hero-eyebrow">Ciao <?= htmlspecialchars($_SESSION['nome'] ?? 'studente') ?> 👋</span>
+            <span class="hero-eyebrow">Ciao <?= $_SESSION['nome'] ?? 'studente' ?> 👋</span>
             <h1>Cosa cerchi oggi?</h1>
             <p><?= $tot ?> annunci attivi nella tua scuola.</p>
         </div>
@@ -36,17 +36,17 @@ $tot = $result ? $result->num_rows : 0;
                     <div class="card-media">
                         <div class="prod-vis">
                             <span class="prod-vis-fallback">
-                                <?= htmlspecialchars(mb_substr($prodotto['nome_prodotto'], 0, 1)) ?>
+                                <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
                             </span>
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="card-title"><?= htmlspecialchars($prodotto['nome_prodotto']) ?></div>
+                        <div class="card-title"><?= $prodotto['nome_prodotto'] ?></div>
                         <div class="card-price">€<?= number_format($prodotto['prezzo'], 0) ?></div>
                         <div class="card-meta">
-                            <span class="card-seller">@<?= htmlspecialchars($prodotto['username']) ?></span>
+                            <span class="card-seller">@<?= $prodotto['username'] ?></span>
                             <span class="card-school">
-                                <?= htmlspecialchars(ucfirst($prodotto['indirizzo'])) ?>
+                                <?= ucfirst($prodotto['indirizzo']) ?>
                                 · <?= (int)$prodotto['anno_scuola'] ?>°
                             </span>
                         </div>

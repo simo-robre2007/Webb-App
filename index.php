@@ -2,6 +2,18 @@
 session_start();
 session_unset();
 session_destroy();
+
+include('./codice/conf/db_config.php');
+
+// Counter dinamici per la sezione "auth-stats"
+$res_utenti   = $conn->query("SELECT COUNT(*) AS tot FROM utenti WHERE status >= 1");
+$n_utenti     = $res_utenti ? (int)$res_utenti->fetch_assoc()['tot'] : 0;
+
+$res_prodotti = $conn->query("SELECT COUNT(*) AS tot FROM prodotti WHERE status = 1");
+$n_prodotti   = $res_prodotti ? (int)$res_prodotti->fetch_assoc()['tot'] : 0;
+
+$res_scuole   = $conn->query("SELECT COUNT(DISTINCT nome_scuola) AS tot FROM utenti");
+$n_scuole     = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -29,9 +41,9 @@ session_destroy();
         <p class="auth-sub">Compra e vendi libri, calcolatrici, cuffie e tutto quello che ti serve — direttamente tra studenti dell'ITIS.</p>
 
         <div class="auth-stats">
-            <div><strong>1.240</strong><span>studenti</span></div>
-            <div><strong>3.580</strong><span>annunci attivi</span></div>
-            <div><strong>12</strong><span>scuole</span></div>
+            <div><strong><?= $n_utenti ?></strong><span>studenti</span></div>
+            <div><strong><?= $n_prodotti ?></strong><span>annunci</span></div>
+            <div><strong><?= $n_scuole ?></strong><span>scuole</span></div>
         </div>
 
         <div class="sticker sticker-1">📚 secondo me</div>

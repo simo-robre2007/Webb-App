@@ -33,18 +33,18 @@ $tot = $result->num_rows;
                     <a class="list-media" href="./dettaglio_prodotto.php?id=<?= $annuncio['id_prodotto'] ?>">
                         <div class="prod-vis">
                             <span class="prod-vis-fallback">
-                                <?= htmlspecialchars(mb_substr($annuncio['nome_prodotto'], 0, 1)) ?>
+                                <?= mb_substr($annuncio['nome_prodotto'], 0, 1) ?>
                             </span>
                         </div>
                     </a>
 
                     <div class="list-body">
-                        <div class="list-title"><?= htmlspecialchars($annuncio['nome_prodotto']) ?></div>
-                        <div class="list-desc"><?= htmlspecialchars($annuncio['descrizione'] ?? '') ?></div>
+                        <div class="list-title"><?= $annuncio['nome_prodotto'] ?></div>
+                        <div class="list-desc"><?= $annuncio['descrizione'] ?? '' ?></div>
                         <div class="list-meta">
                             <span class="list-price">€<?= number_format($annuncio['prezzo'], 0) ?></span>
                             <span class="dot">·</span>
-                            <span class="muted">Pubblicato il <?= htmlspecialchars($annuncio['data_pubblicazione']) ?></span>
+                            <span class="muted">Pubblicato il <?= $annuncio['data_pubblicazione'] ?></span>
                             <?php if ((int)$annuncio['status'] === 0): ?>
                                 <span class="dot">·</span>
                                 <span class="muted">Venduto</span>
