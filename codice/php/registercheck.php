@@ -102,6 +102,8 @@ if($result->num_rows > 0){
             exit();
         } catch (Exception $e) {
             // L'utente e' gia' nel DB. La mail non e' partita: lo mando comunque a verify.
+            // Log dell'errore SMTP nei Deploy Logs di Railway (cerca "MAIL ERROR:" nei log)
+            error_log("MAIL ERROR: " . $e->getMessage());
             header("Location: ./verify.php?msg=errInvioEmail");
             exit();
         }
