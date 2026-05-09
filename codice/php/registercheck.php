@@ -1,6 +1,8 @@
 <?php
-// 1. Carica le dipendenze di Composer (fondamentale su Railway)
-require '../vendor/autoload.php';
+// PHPMailer caricato manualmente (niente Composer)
+require '../lib/PHPMailer/src/PHPMailer.php';
+require '../lib/PHPMailer/src/SMTP.php';
+require '../lib/PHPMailer/src/Exception.php';
 include('../conf/db_config.php');
 
 use PHPMailer\PHPMailer\PHPMailer;
