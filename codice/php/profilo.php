@@ -2,17 +2,15 @@
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
-
-// Protezione: utente deve essere loggato
 if (!isset($_SESSION['id_utente'])) {
-    header('Location: ../login.php');
+    header('Location: /index.php');
     exit;
 }
 
 $id_utente = (int)$_SESSION['id_utente'];
 
-// Fetch dati utente
-$stmt = $conn->prepare("SELECT id_utente, username, email, password FROM utenti WHERE id_utente = ?");
+$stmt = $conn->prepare("SELECT id_utente, username, nome, cognome, email, nome_scuola, anno_scuola, indirizzo
+                        FROM utenti WHERE id_utente = ?");
 $stmt->bind_param("i", $id_utente);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -23,98 +21,124 @@ if ($result->num_rows === 0) {
 
 $utente = $result->fetch_assoc();
 $stmt->close();
+
+// Conteggio annunci
+$count_stmt = $conn->prepare("SELECT COUNT(*) AS tot FROM prodotti WHERE id_utente_owner = ?");
+$count_stmt->bind_param("i", $id_utente);
+$count_stmt->execute();
+$count_result = $count_stmt->get_result()->fetch_assoc();
+$tot_annunci = (int)$count_result['tot'];
+$count_stmt->close();
 ?>
 
-<section class="profilo-container">
+<div class="profile">
 
-    <h2>Il tuo profilo</h2>
+    <header class="page-head">
+        <div>
+            <h1>Profilo</h1>
+            <p>Gestisci i tuoi dati e le tue preferenze.</p>
+        </div>
+    </header>
 
     <?php if (isset($_GET['aggiornato'])): ?>
-        <div class="alert alert-success">Profilo aggiornato con successo!</div>
+        <div class="alert-success" style="margin-bottom: 16px;">Profilo aggiornato con successo!</div>
     <?php endif; ?>
 
-    <div class="profilo-card">
+    <div class="profile-card">
 
-        <div class="profilo-avatar">
-            <span><?php echo strtoupper(substr(htmlspecialchars($utente['username'], ENT_QUOTES, 'UTF-8'), 0, 1)); ?></span>
+        <div class="profile-top">
+            <div class="profile-avatar">
+                <?= htmlspecialchars(mb_substr($utente['username'], 0, 1)) ?>
+            </div>
+            <div class="profile-id">
+                <h2>@<?= htmlspecialchars($utente['username']) ?></h2>
+                <p><?= htmlspecialchars($utente['nome']) ?> <?= htmlspecialchars($utente['cognome']) ?></p>
+                <div class="profile-tags">
+                    <?php if (!empty($utente['indirizzo'])): ?>
+                        <span class="tag tag-primary"><?= htmlspecialchars(ucfirst($utente['indirizzo'])) ?></span>
+                    <?php endif; ?>
+                    <?php if (!empty($utente['anno_scuola'])): ?>
+                        <span class="tag"><?= (int)$utente['anno_scuola'] ?>° anno</span>
+                    <?php endif; ?>
+                    <?php if (!empty($utente['nome_scuola'])): ?>
+                        <span class="tag"><?= htmlspecialchars($utente['nome_scuola']) ?></span>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
 
-        <!-- Vista dati (default) -->
+        <!-- VISTA DATI -->
         <div id="vista-dati">
-            <table class="profilo-tabella">
-                <tr>
-                    <th>Username</th>
-                    <td><?php echo htmlspecialchars($utente['username'], ENT_QUOTES, 'UTF-8'); ?></td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td><?php echo htmlspecialchars($utente['email'], ENT_QUOTES, 'UTF-8'); ?></td>
-                </tr>
-                <tr>
-                    <th>Password</th>
-                    <td>••••••••</td>
-                </tr>
-            </table>
-            <button class="btn-modifica" onclick="toggleModifica()">Modifica profilo</button>
+            <div class="form-grid">
+                <label class="field">
+                    <span>Nome</span>
+                    <input type="text" value="<?= htmlspecialchars($utente['nome']) ?>" disabled>
+                </label>
+                <label class="field">
+                    <span>Cognome</span>
+                    <input type="text" value="<?= htmlspecialchars($utente['cognome']) ?>" disabled>
+                </label>
+                <label class="field field-full">
+                    <span>Email istituzionale</span>
+                    <input type="email" value="<?= htmlspecialchars($utente['email']) ?>" disabled>
+                </label>
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" value="<?= htmlspecialchars($utente['username']) ?>" disabled>
+                </label>
+                <label class="field">
+                    <span>Annunci pubblicati</span>
+                    <input type="text" value="<?= $tot_annunci ?>" disabled>
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="toggleModifica()">Aggiorna dati</button>
+            </div>
         </div>
 
-        <!-- Form modifica (nascosto di default) -->
-        <div id="form-modifica" style="display:none;">
-            <form action="../php/aggiorna_profilo.php" method="POST">
+        <!-- FORM MODIFICA -->
+        <form id="form-modifica" action="../php/aggiorna_profilo.php" method="POST" style="display:none;">
+            <div class="form-grid">
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" name="username" value="<?= htmlspecialchars($utente['username']) ?>" required>
+                </label>
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" name="email" value="<?= htmlspecialchars($utente['email']) ?>" required>
+                </label>
+                <label class="field field-full">
+                    <span>Nuova password</span>
+                    <input type="password" name="nuova_password" placeholder="Lascia vuoto per non cambiarla">
+                </label>
+                <label class="field field-full">
+                    <span>Conferma nuova password</span>
+                    <input type="password" name="conferma_password" placeholder="Ripeti la nuova password">
+                </label>
+                <label class="field field-full">
+                    <span>Password attuale (richiesta)</span>
+                    <input type="password" name="password_attuale" required placeholder="Inserisci la tua password attuale">
+                </label>
+            </div>
 
-                <div class="campo">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username"
-                           value="<?php echo htmlspecialchars($utente['username'], ENT_QUOTES, 'UTF-8'); ?>"
-                           required>
-                </div>
-
-                <div class="campo">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email"
-                           value="<?php echo htmlspecialchars($utente['email'], ENT_QUOTES, 'UTF-8'); ?>"
-                           required>
-                </div>
-
-                <div class="campo">
-                    <label for="nuova_password">Nuova password</label>
-                    <input type="password" id="nuova_password" name="nuova_password"
-                           placeholder="Lascia vuoto per non cambiarla">
-                </div>
-
-                <div class="campo">
-                    <label for="conferma_password">Conferma nuova password</label>
-                    <input type="password" id="conferma_password" name="conferma_password"
-                           placeholder="Ripeti la nuova password">
-                </div>
-
-                <div class="campo">
-                    <label for="password_attuale">Password attuale <span>(richiesta per salvare)</span></label>
-                    <input type="password" id="password_attuale" name="password_attuale"
-                           required placeholder="Inserisci la tua password attuale">
-                </div>
-
-                <div class="btn-gruppo">
-                    <button type="submit" class="btn-salva"> Salva modifiche</button>
-                    <button type="button" class="btn-annulla" onclick="toggleModifica()">Annulla</button>
-                </div>
-
-            </form>
-        </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-ghost" onclick="toggleModifica()">Annulla</button>
+                <button type="submit" class="btn btn-primary">Salva modifiche</button>
+            </div>
+        </form>
 
     </div>
 
-</section>
+</div>
 
 <script>
 function toggleModifica() {
     const vista = document.getElementById('vista-dati');
     const form  = document.getElementById('form-modifica');
-    vista.style.display = vista.style.display === 'none' ? 'block' : 'none';
-    form.style.display  = form.style.display  === 'none' ? 'block' : 'none';
+    const inViewMode = vista.style.display !== 'none';
+    vista.style.display = inViewMode ? 'none' : 'block';
+    form.style.display  = inViewMode ? 'block' : 'none';
 }
 </script>
 
-<?php
-include '../template/footer.php';
-?>
+<?php include('../template/footer.php'); ?>

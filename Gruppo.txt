@@ -34,3 +34,101 @@ Manca: il crea annuncio, modifica, elimina e il profilo
 
 
 
+⚠️ ATTENZIONE: file su Railway non persistono!
+Railway ha un filesystem effimero: ogni deploy (ogni git push) cancella tutti i file caricati dagli utenti. Le immagini sparirebbero dopo ogni modifica al codice.
+
+Soluzione: aggiungere un Volume al servizio web di Railway (storage persistente, gratis fino a 0.5GB su piano free).
+
+Su Railway: Service → Settings → Volumes → + New Volume
+
+Mount path: /app/codice/img/prodotti
+Dimensione: 0.5GB
+Da quel momento, tutti i file scritti in quella cartella sopravvivono ai deploy.
+
+🗄️ 1. Tabella nel DB
+CREATE TABLE immagini_prodotti (
+    id_immagine  INT AUTO_INCREMENT PRIMARY KEY,
+    id_prodotto  INT NOT NULL,
+    percorso     VARCHAR(255) NOT NULL,
+    ordine       INT DEFAULT 0,
+    FOREIGN KEY (id_prodotto) REFERENCES prodotti(id_prodotto) ON DELETE CASCADE
+);
+percorso = es. 'prod_5_a8f3e2.jpg' (nome del file su disco)
+ordine = 1/2/3 per sapere quale è la principale
+ON DELETE CASCADE = quando elimini un prodotto, le sue immagini si cancellano automaticamente dal DB
+📁 2. Struttura cartelle
+codice/
+└── img/
+    └── prodotti/      ← qui dentro i file caricati
+        ├── prod_5_a8f3e2.jpg
+        ├── prod_5_b9c4d1.jpg
+        └── prod_5_e1f7g2.jpg
+📤 3. Upload — esempio PHP minimale
+Nel form HTML serve enctype="multipart/form-data" e input type="file":
+
+<form method="POST" action="crea_annuncio_check.php" enctype="multipart/form-data">
+    <input type="file" name="immagini[]" accept="image/*" multiple>
+    ...
+</form>
+Nel PHP che riceve:
+
+// Cartella di destinazione
+$cartella = __DIR__ . '/../img/prodotti/';
+
+// Per ogni file caricato
+foreach ($_FILES['immagini']['name'] as $i => $nome_originale) {
+    if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
+
+    // Genera nome unico (evita collisioni e sovrascritture)
+    $estensione = strtolower(pathinfo($nome_originale, PATHINFO_EXTENSION));
+    if (!in_array($estensione, ['jpg', 'jpeg', 'png', 'webp'])) continue; // solo immagini
+
+    $nome_file = "prod_{$id_prodotto}_" . bin2hex(random_bytes(4)) . ".{$estensione}";
+    $percorso_completo = $cartella . $nome_file;
+
+    // Sposta dal tmp alla cartella finale
+    if (move_uploaded_file($_FILES['immagini']['tmp_name'][$i], $percorso_completo)) {
+        // Salva nel DB
+        $stmt = $conn->prepare("INSERT INTO immagini_prodotti (id_prodotto, percorso, ordine) VALUES (?, ?, ?)");
+        $ordine = $i + 1;
+        $stmt->bind_param("isi", $id_prodotto, $nome_file, $ordine);
+        $stmt->execute();
+    }
+}
+🖼️ 4. Visualizzare le immagini
+Nella home.php (o dove serve):
+
+// Per ogni prodotto, prendi la prima immagine (ordine = 1)
+$stmt = $conn->prepare(
+    "SELECT percorso FROM immagini_prodotti
+     WHERE id_prodotto = ? ORDER BY ordine ASC LIMIT 1"
+);
+$stmt->bind_param("i", $prodotto['id_prodotto']);
+$stmt->execute();
+$img = $stmt->get_result()->fetch_assoc();
+?>
+
+<div class="prod-vis">
+    <?php if ($img): ?>
+        <img src="/codice/img/prodotti/<?= htmlspecialchars($img['percorso']) ?>"
+             alt="<?= htmlspecialchars($prodotto['nome_prodotto']) ?>">
+    <?php else: ?>
+        <span class="prod-vis-fallback">
+            <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
+        </span>
+    <?php endif; ?>
+</div>
+🔒 5. Sicurezza — cose da NON dimenticare
+Validare estensione e MIME type, non solo l'estensione del nome file
+Limitare dimensione: in php.ini o nell'<input> con accept e poi a server-side
+Mai usare il nome originale del file dell'utente (potrebbe essere ../../etc/passwd)
+Cancellare il file dal disco quando elimini un prodotto/immagine, non solo dal DB
+🚀 Soluzione alternativa più semplice: Cloudinary
+Se non vuoi gestire i Volumes su Railway, Cloudinary ha un piano free generoso (25GB storage, 25GB banda/mese). Carichi l'immagine via SDK e ti ritornano un URL pubblico da salvare nel DB invece del nome file. Più moderno ma è una dipendenza esterna in più.
+
+Il mio consiglio per voi
+Per un progetto scolastico:
+
+Volume su Railway (gratis, semplice da configurare una volta sola)
+Tabella immagini_prodotti come da query sopra
+Iniziate con 1 immagine per prodotto, poi estendete a 3

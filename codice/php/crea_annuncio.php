@@ -1,39 +1,57 @@
 <?php
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
-include('./annunci.php')
-
-
-
-
-
 ?>
 
-<?php
-$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_prodotto = ?;");
-$stmt->bind_param("s", $_GET["id"]);
-$stmt->execute();
-$result = $stmt->get_result();
-$row = $result->fetch_assoc();
+<div class="edit">
+    <a href="./annunci.php" class="link-back">← Annulla</a>
+    <h1>Nuovo annuncio</h1>
+    <p class="page-sub">Compila i campi qui sotto. I tuoi compagni vedranno l'annuncio in pochi secondi.</p>
 
-?>
+    <form class="edit-form" method="POST" action="crea_annuncio_check.php">
 
-<form method="POST" action="modifica_annuncio_check.php?id=<?= $row['id_prodotto']; ?>">
+        <div class="edit-grid">
 
-    <label for="nome_prodotto">Nome prodotto</label>
-    <input type="text" id="nome_prodotto" name="nome_prodotto" placeholder="Inserisci il tuo nome del prodotto" value=<?php $row["nome_prodotto"]?>>
+            <div>
+                <label class="field">
+                    <span>Titolo</span>
+                    <input type="text" name="nome_prodotto" placeholder="es. Calcolatrice CASIO fx-991" required>
+                </label>
 
-    <label for="prezzo">Prezzo</label>
-    <input type="number" id="prezzo" name="prezzo" placeholder="Inserisci il prezzo del prodotto" value=<?php $row["prezzo"]?>>
+                <label class="field">
+                    <span>Descrizione</span>
+                    <textarea name="descrizione" rows="6" placeholder="Stato, anni di utilizzo, accessori inclusi…"></textarea>
+                </label>
 
-    <label for="prezzo">Descrizione</label>
-    <input type="text" id="descrizione" name="descrizione" placeholder="Inserisci la descrizione del prodotto" value=<?php $row["descrizione"]?>>
+                <label class="field">
+                    <span>Prezzo (€)</span>
+                    <input type="number" name="prezzo" min="0" step="1" placeholder="0" required>
+                </label>
+            </div>
 
-    <input type="submit" value="Invia">
-</form>
+            <div>
+                <span class="field-label">Immagine</span>
+                <div class="upload">
+                    <span class="prod-vis-fallback">+</span>
+                    <div class="upload-overlay">
+                        <div class="upload-cta">
+                            <span>Caricamento immagini in arrivo</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="auth-fine" style="text-align:left; margin-top:12px;">
+                    Per ora gli annunci non hanno ancora foto. La funzione di upload arriverà presto.
+                </p>
+            </div>
 
-<?php
+        </div>
 
-include("../template/footer.php")
+        <div class="form-actions">
+            <a href="./annunci.php" class="btn btn-ghost">Annulla</a>
+            <button type="submit" class="btn btn-primary">Pubblica annuncio</button>
+        </div>
 
-?>
+    </form>
+</div>
+
+<?php include('../template/footer.php'); ?>

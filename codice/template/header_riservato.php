@@ -6,29 +6,47 @@ if (!isset($_SESSION['login'])) {
     header("Location: /index.php");
     exit;
 }
+
+// Iniziale dell'username per l'avatar
+$_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
 ?>
-<header class="navbar">
-    <!-- Logo a sinistra -->
-    <div class="nav-left">
-        <a href="/codice/home.php" class="logo"> LOGO </a>
-    </div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwappITIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/codice/css/style.css">
+</head>
+<body>
+<div class="app">
 
-    <!-- Barra di ricerca al centro -->
-    <div class="nav-center">
-        <form action="/codice/php/ricerca.php" method="GET">
-            <input type="text" name="q" placeholder="Cerca prodotti..." required>
-            <button type="submit">🔍</button>
+<header class="nav">
+    <div class="nav-inner">
+        <a class="nav-logo-btn" href="/codice/home.php">
+            <?php include(__DIR__ . '/logo.php'); ?>
+        </a>
+
+        <form class="search" action="/codice/php/ricerca.php" method="GET" role="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="text" name="q" placeholder="Cerca libri, cuffie, calcolatrici…">
         </form>
-    </div>
 
-    <!-- Pulsanti a destra -->
-    <div class="nav-right">
-        <a href="/codice/php/annunci.php" class="nav-btn">I tuoi annunci</a>
-        <a href="/codice/php/profilo.php" class="nav-btn">Profilo</a>
-        <?php
-            if(isset($_SESSION['login'])) {
-                echo '<a href="/index.php" class="nav-btn logout">Esci</a>';
-            }
-        ?>
+        <nav class="nav-links">
+            <a class="nav-link" href="/codice/php/annunci.php">I tuoi annunci</a>
+            <a class="nav-link" href="/codice/php/profilo.php">
+                <span class="avatar"><?= htmlspecialchars($_iniziale_avatar) ?></span>
+                Profilo
+            </a>
+            <a class="nav-link nav-link-quiet" href="/index.php">Esci</a>
+        </nav>
     </div>
 </header>
+
+<main class="main">

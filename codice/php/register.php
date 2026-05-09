@@ -1,65 +1,109 @@
-<?php
-//include('../template/header.php');
-?> 
-<header>
-    <h2>REGISTRATI</h2>
-</header>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwappITIS — Crea account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/codice/css/style.css">
+</head>
+<body>
+<main class="auth-main">
 
-<form method="POST" action="registercheck.php">
+<div class="auth-wrap auth-wrap-register">
 
-<label for="user">Username</label>
-<input type="text" id="user" name="user" placeholder="Scegli un username">
+    <form class="auth-card auth-card-wide" method="POST" action="registercheck.php">
+        <a href="/index.php" class="link-back">← Torna al login</a>
 
-<label for="nome">Nome</label>
-<input type="text" id="nome" name="nome" placeholder="Il tuo nome">
+        <h2>Crea il tuo account</h2>
+        <p class="auth-card-sub">Bastano due minuti. Userai questo profilo per pubblicare i tuoi annunci.</p>
 
-<label for="cognome">Cognome</label>
-<input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome">
+        <div class="form-grid">
 
-<label for="email">Email</label>
-<input type="email" id="email" name="email" placeholder="tua.email@itiscuneo.edu.it">
+            <label class="field">
+                <span>Username</span>
+                <input type="text" name="user" placeholder="es. marco.r" required>
+            </label>
 
-<label for="password">Password</label>
-<input type="password" id="password" name="password" placeholder="Crea una password sicura">
+            <label class="field">
+                <span>Email istituzionale</span>
+                <input type="email" name="email" placeholder="nome.cognome@itiscuneo.edu.it" required>
+            </label>
 
-<label for="nome_scuola">Nome Scuola</label>
-<select id="nome_scuola" name="nome_scuola" required>
-    <option value="">-- Seleziona la scuola --</option>
-    <option value="ITIS M. Del Pozzo">ITIS M. Del Pozzo</option>
-    <option value="Liceo Peano">Liceo Peano</option>
-    <option value="ITES Bonelli">ITES Bonelli</option>
-</select>
+            <label class="field">
+                <span>Nome</span>
+                <input type="text" name="nome" placeholder="Marco" required>
+            </label>
 
-<label for="anno_scuola">Anno Scolastico</label>
-<select id="anno_scuola" name="anno_scuola" required>
-    <option value="">-- Seleziona l'anno --</option>
-    <option value="1">1°</option>
-    <option value="2">2°</option>
-    <option value="3">3°</option>
-    <option value="4">4°</option>
-    <option value="5">5°</option>
-</select>
+            <label class="field">
+                <span>Cognome</span>
+                <input type="text" name="cognome" placeholder="Rossi" required>
+            </label>
 
-<label for="indirizzo">Indirizzo</label>
-<select id="indirizzo" name="indirizzo" required>
-    <option value="">-- Seleziona l'indirizzo --</option>
-    <option value="robotica">Robotica</option>
-    <option value="informatica">Informatica</option>
-    <option value="elettronica">Elettronica</option>
-    <option value="meccanica">Meccanica</option>
-    <option value="chimica">Chimica</option>
-</select>
+            <label class="field field-full">
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Almeno 6 caratteri" required>
+            </label>
 
-<input type="submit" value="Registrati Ora">
+            <label class="field field-full">
+                <span>Scuola</span>
+                <select name="nome_scuola" required>
+                    <option value="">-- Seleziona la scuola --</option>
+                    <option value="ITIS M. Del Pozzo">ITIS M. Del Pozzo</option>
+                    <option value="Liceo Peano">Liceo Peano</option>
+                    <option value="ITES Bonelli">ITES Bonelli</option>
+                </select>
+            </label>
 
-<?php
-if(isset($_GET['msg']) and $_GET['msg'] == 'errRegister'){
-    echo "<div>Registrazione fallita. Username già esistente!</div>";
-}
-?>
+            <div class="field">
+                <span>Anno scolastico</span>
+                <div class="year-picker">
+                    <?php foreach ([1, 2, 3, 4, 5] as $i => $anno): ?>
+                        <input type="radio"
+                               class="year-radio"
+                               id="anno-<?= $anno ?>"
+                               name="anno_scuola"
+                               value="<?= $anno ?>"
+                               <?= $i === 0 ? 'required' : '' ?>>
+                        <label for="anno-<?= $anno ?>"><?= $anno ?>°</label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
-</form>
+            <label class="field">
+                <span>Indirizzo</span>
+                <select name="indirizzo" required>
+                    <option value="">-- Seleziona --</option>
+                    <option value="robotica">Robotica</option>
+                    <option value="informatica">Informatica</option>
+                    <option value="elettronica">Elettronica</option>
+                    <option value="meccanica">Meccanica</option>
+                    <option value="chimica">Chimica</option>
+                </select>
+            </label>
 
-<?php
-include '../template/footer.php';
-?>
+        </div>
+
+        <?php
+        if (isset($_GET['msg'])) {
+            if ($_GET['msg'] === 'errRegister') {
+                echo '<div class="err">Registrazione fallita. Username o email già esistenti!</div>';
+            }
+            if ($_GET['msg'] === 'errEmail') {
+                echo '<div class="err">L\'email deve essere istituzionale (@itiscuneo.edu.it).</div>';
+            }
+        }
+        ?>
+
+        <button type="submit" class="btn btn-primary btn-block">Crea account</button>
+
+        <p class="auth-fine">Cliccando "Crea account" accetti il regolamento d'istituto sull'uso della piattaforma.</p>
+    </form>
+
+</div>
+
+</main>
+</body>
+</html>

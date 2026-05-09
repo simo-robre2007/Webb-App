@@ -1,5 +1,4 @@
-<footer>
-    <p>© SwappITIS</p>
-</footer>
+</main>
+</div>
 </body>
 </html>

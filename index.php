@@ -2,36 +2,78 @@
 session_start();
 session_unset();
 session_destroy();
-
-include('./codice/template/header.php');
 ?>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwappITIS — Accedi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/codice/css/style.css">
+</head>
+<body>
+<main class="auth-main">
 
-<form method="POST" action="./codice/php/logincheck.php">
+<div class="auth-wrap">
 
-  <label for="email">Username</label>
-  <input type="text" id="user" name="user" placeholder="Inserisci il tuo nome utente">
+    <div class="auth-side">
+        <?php include('./codice/template/logo.php'); ?>
 
-  <label for="password">Password</label>
-  <input type="password" id="password" name="password" placeholder="Inserisci la tua password">
+        <h1 class="auth-hero">
+            Il mercatino<br>
+            <span class="hero-em">della tua scuola.</span>
+        </h1>
+        <p class="auth-sub">Compra e vendi libri, calcolatrici, cuffie e tutto quello che ti serve — direttamente tra studenti dell'ITIS.</p>
 
-  <input type="submit" value="Accedi">
+        <div class="auth-stats">
+            <div><strong>1.240</strong><span>studenti</span></div>
+            <div><strong>3.580</strong><span>annunci attivi</span></div>
+            <div><strong>12</strong><span>scuole</span></div>
+        </div>
 
-  <a href="./codice/php/register.php"><input type="button" value="Crea Nuovo Account"></a>
-<?php
-if(isset($_GET['msg'])){
-    if($_GET['msg'] == 'errlogin'){
-        echo "<div>Credenziali non valide. Riprova!</div>";
-    }
-    if($_GET['msg'] == 'registrato'){
-        echo "<div style='background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724; border-left-color: #28a745;'>Registrazione completata! Ora puoi accedere.</div>";
-    }
-}
-?>
+        <div class="sticker sticker-1">📚 secondo me</div>
+        <div class="sticker sticker-2">−40%</div>
+    </div>
 
-</form>
+    <form class="auth-card" method="POST" action="./codice/php/logincheck.php">
+        <h2>Accedi</h2>
+        <p class="auth-card-sub">Bentornato. Continua a fare affari con i tuoi compagni.</p>
 
+        <label class="field">
+            <span>Username</span>
+            <input type="text" name="user" placeholder="es. marco.r" autocomplete="username" required>
+        </label>
 
+        <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
 
-<?php
-include './codice/template/footer.php';
-?>
+        <?php
+        if (isset($_GET['msg'])) {
+            if ($_GET['msg'] === 'errlogin') {
+                echo '<div class="err">Credenziali non valide. Riprova!</div>';
+            }
+            if ($_GET['msg'] === 'registrato') {
+                echo '<div class="alert-success">Registrazione completata! Ora puoi accedere.</div>';
+            }
+        }
+        ?>
+
+        <button type="submit" class="btn btn-primary btn-block">Entra</button>
+
+        <div class="auth-divider"><span>oppure</span></div>
+
+        <a href="./codice/php/register.php" class="btn btn-ghost btn-block">Crea account</a>
+
+        <p class="auth-fine">Solo studenti con email @itiscuneo.edu.it</p>
+    </form>
+
+</div>
+
+</main>
+</body>
+</html>

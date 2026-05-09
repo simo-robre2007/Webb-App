@@ -3,63 +3,73 @@ include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
 $id_utente = $_SESSION['id_utente'] ?? null;
+
+$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_utente_owner = ? ORDER BY data_pubblicazione DESC");
+$stmt->bind_param("i", $id_utente);
+$stmt->execute();
+$result = $stmt->get_result();
+$tot = $result->num_rows;
 ?>
 
-<section style="max-width: 900px; margin: 30px auto; padding: 0 20px;">
+<div class="mine">
 
-    <h1>I tuoi annunci</h1>
+    <header class="page-head">
+        <div>
+            <h1>I tuoi annunci</h1>
+            <p><?= $tot ?> annunci pubblicati</p>
+        </div>
+    </header>
 
-    <?php
-    // TODO: prendere solo gli annunci dell'utente loggato
-    $sql = "SELECT * FROM prodotti WHERE id_utente_owner = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $id_utente);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows === 0) {
-        echo "<p>Non hai ancora pubblicato annunci.</p>";
-    } else {
-        while ($annuncio = $result->fetch_assoc()) {
-    ?>
-            <div style="display: flex; justify-content: space-between; align-items: center;
-                        border: 1px solid #ccc; border-radius: 10px; padding: 15px; margin-bottom: 10px;">
-
-                <div>
-                    <h3><?php echo $annuncio['nome_prodotto']; ?></h3>
-                    <p><?php echo $annuncio['descrizione']; ?></p>
-                    <p><strong><?php echo $annuncio['prezzo']; ?> €</strong></p>
-                </div>
-
-                <div>
-                    <!-- TODO: pagina modifica_annuncio.php -->
-                    <a href="./modifica_annuncio.php?id=<?php echo $annuncio['id_prodotto']; ?>">
-                        <button>Modifica</button>
+    <?php if ($tot === 0): ?>
+        <div class="empty">
+            <div class="empty-icon">📦</div>
+            <h3>Non hai ancora annunci</h3>
+            <p>Crea il primo annuncio col pulsante in basso a destra.</p>
+        </div>
+    <?php else: ?>
+        <ul class="list">
+            <?php while ($annuncio = $result->fetch_assoc()): ?>
+                <li class="list-row">
+                    <a class="list-media" href="./dettaglio_prodotto.php?id=<?= $annuncio['id_prodotto'] ?>">
+                        <div class="prod-vis">
+                            <span class="prod-vis-fallback">
+                                <?= htmlspecialchars(mb_substr($annuncio['nome_prodotto'], 0, 1)) ?>
+                            </span>
+                        </div>
                     </a>
 
-                    <!-- TODO: pagina elimina_annuncio.php -->
-                    <a href="./elimina_annuncio.php?id=<?php echo $annuncio['id_prodotto']; ?>"
-                       onclick="return confirm('Sei sicuro di voler eliminare questo annuncio?');">
-                        <button>Elimina</button>
-                    </a>
-                </div>
+                    <div class="list-body">
+                        <div class="list-title"><?= htmlspecialchars($annuncio['nome_prodotto']) ?></div>
+                        <div class="list-desc"><?= htmlspecialchars($annuncio['descrizione'] ?? '') ?></div>
+                        <div class="list-meta">
+                            <span class="list-price">€<?= number_format($annuncio['prezzo'], 0) ?></span>
+                            <span class="dot">·</span>
+                            <span class="muted">Pubblicato il <?= htmlspecialchars($annuncio['data_pubblicazione']) ?></span>
+                            <?php if ((int)$annuncio['status'] === 0): ?>
+                                <span class="dot">·</span>
+                                <span class="muted">Venduto</span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
 
-            </div>
-    <?php
-        }
-    }
-    ?>
+                    <div class="list-actions">
+                        <a class="btn btn-ghost btn-sm" href="./modifica_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>">Modifica</a>
+                        <a class="btn btn-ghost btn-sm btn-warn"
+                           href="./elimina_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>"
+                           onclick="return confirm('Sei sicuro di voler eliminare questo annuncio?');">
+                           Elimina
+                        </a>
+                    </div>
+                </li>
+            <?php endwhile; ?>
+        </ul>
+    <?php endif; ?>
 
-    <!-- Pulsante CREA in basso a sinistra -->
-    <div style="position: fixed; bottom: 30px; left: 30px;">
-        <!-- TODO: pagina crea_annuncio.php -->
-        <a href="./crea_annuncio.php">
-            <button style="padding: 15px 25px; font-size: 16px;">+ Crea annuncio</button>
-        </a>
-    </div>
+</div>
 
-</section>
+<a class="fab" href="./crea_annuncio.php">
+    <span class="fab-plus">+</span>
+    <span class="fab-label">Crea annuncio</span>
+</a>
 
-<?php
-include('../template/footer.php');
-?>
+<?php include('../template/footer.php'); ?>
