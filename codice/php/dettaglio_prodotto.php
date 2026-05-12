@@ -29,16 +29,16 @@ if (!$row) {
     exit;
 }
 
-$nome      = htmlspecialchars($row['nome_prodotto']);
-$prezzo    = number_format((float)$row['prezzo'], 2, ',', '.');
-$descr     = htmlspecialchars($row['descrizione']);
-$data_pub  = date('d/m/Y', strtotime($row['data_pubblicazione']));
-$username  = htmlspecialchars($row['username']);
-$email     = htmlspecialchars($row['email']);
-$indirizzo = htmlspecialchars($row['indirizzo']);
-$anno      = htmlspecialchars($row['anno_scuola']);
-$iniziale  = mb_strtoupper(mb_substr($nome, 0, 1));
-$ini_user  = mb_strtoupper(mb_substr($username, 0, 1));
+$nome      = ($row['nome_prodotto']);
+$prezzo    = ((float)$row['prezzo'], 2, ',', '.');
+$descr     = ($row['descrizione']);
+$data_pub  = ('d/m/Y', strtotime($row['data_pubblicazione']));
+$username  = ($row['username']);
+$email     = ($row['email']);
+$indirizzo = ($row['indirizzo']);
+$anno      = ($row['anno_scuola']);
+$iniziale  = (mb_substr($nome, 0, 1));
+$ini_user  = (mb_substr($username, 0, 1));
 ?>
 
 <div class="product-page">
@@ -47,7 +47,6 @@ $ini_user  = mb_strtoupper(mb_substr($username, 0, 1));
     <div class="product-detail">
 
         <!-- Immagini -->
-
         <!-- Informazioni prodotto -->
         <div class="product-info">
             <h1><?= $nome ?></h1>
