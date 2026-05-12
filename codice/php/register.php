@@ -51,7 +51,7 @@
                 <span>Scuola</span>
                 <select name="nome_scuola" required>
                     <option value="">-- Seleziona la scuola --</option>
-                    <option value="ITIS M. Del Pozzo">ITIS M. Del Pozzo</option>
+                    <option value="ITIS M. Del Pozzo">ITIS M. DelPozzo</option>
                     <option value="Liceo Peano">Liceo Peano</option>
                     <option value="ITES Bonelli">ITES Bonelli</option>
                 </select>
