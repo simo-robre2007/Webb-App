@@ -97,7 +97,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | Gestione register/login | BORIZ |
 | Gestione DB | ROBRE |
 | Gestione compravendita | FINO - ROBRE |
-| Grafica (HTML/CSS) | sara |
+| Grafica (HTML/CSS) | BERNARDI |
 | Relazione/Presentazione | |
 | Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
 
