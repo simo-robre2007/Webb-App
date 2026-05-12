@@ -30,14 +30,14 @@ if (!$row) {
 }
 
 $nome      = ($row['nome_prodotto']);
-$prezzo    = ($row['prezzo'], 2, ',', '.');
+$prezzo = number_format((float)$row['prezzo'], 2, ',', '.'); //quante cifre decimali mostrare | separatore decimale | separatore delle migliaia
 $descr     = ($row['descrizione']);
-$data_pub  = ('d/m/Y', strtotime($row['data_pubblicazione']));
+$data_pub  = ('d/m/Y', strtotime($row['data_pubblicazione'])); //converte quella stringa in un numero | riconverte il timestamp in stringa leggibile
 $username  = ($row['username']);
-$email     = ($row['email']);
+$email     = ($row['email']); 
 $indirizzo = ($row['indirizzo']);
 $anno      = ($row['anno_scuola']);
-$iniziale = mb_substr($nome, 0, 1);
+$iniziale = mb_substr($nome, 0, 1); //funzione che taglia una stringa, sicura con caratteri accentati | parti dal carattere in posizione 0 |  prendi solo 1 carattere
 $ini_user = mb_substr($username, 0, 1);
 ?>
 
