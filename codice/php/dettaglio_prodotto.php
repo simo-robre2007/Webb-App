@@ -37,8 +37,8 @@ $username  = ($row['username']);
 $email     = ($row['email']);
 $indirizzo = ($row['indirizzo']);
 $anno      = ($row['anno_scuola']);
-$iniziale  = (mb_substr($nome, 0, 1));
-$ini_user  = (mb_substr($username, 0, 1));
+$iniziale = mb_substr($nome, 0, 1);
+$ini_user = mb_substr($username, 0, 1);
 ?>
 
 <div class="product-page">
