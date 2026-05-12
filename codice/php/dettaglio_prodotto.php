@@ -32,7 +32,7 @@ if (!$row) {
 $nome      = ($row['nome_prodotto']);
 $prezzo = number_format((float)$row['prezzo'], 2, ',', '.'); //quante cifre decimali mostrare | separatore decimale | separatore delle migliaia
 $descr     = ($row['descrizione']);
-$data_pub  = ('d/m/Y', strtotime($row['data_pubblicazione'])); //converte quella stringa in un numero | riconverte il timestamp in stringa leggibile
+$data_pub = date('d/m/Y', strtotime($row['data_pubblicazione'])); //converte quella stringa in un numero | riconverte il timestamp in stringa leggibile
 $username  = ($row['username']);
 $email     = ($row['email']); 
 $indirizzo = ($row['indirizzo']);
