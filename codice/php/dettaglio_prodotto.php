@@ -30,7 +30,7 @@ if (!$row) {
 }
 
 $nome      = ($row['nome_prodotto']);
-$prezzo    = ((float)$row['prezzo'], 2, ',', '.');
+$prezzo    = ($row['prezzo'], 2, ',', '.');
 $descr     = ($row['descrizione']);
 $data_pub  = ('d/m/Y', strtotime($row['data_pubblicazione']));
 $username  = ($row['username']);
