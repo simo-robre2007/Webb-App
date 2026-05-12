@@ -17,7 +17,7 @@ function genToken($conn) {
     return $token;
 }
 
-// Funzione per inviare email tramite Brevo API (HTTPS, non SMTP)
+// FUNZIONE NUOVA PER INVIARE MAIL CON BREVO
 function inviaMailBrevo($to_email, $subject, $html_body) {
     $api_key = getenv('BREVO_API_KEY');
     $from    = getenv('MAIL_FROM');
@@ -100,7 +100,7 @@ if (!$stmt_insert->execute()) {
 session_start();
 $_SESSION['email_da_verificare'] = $email;
 
-// Costruisco link e corpo della mail
+//costruisco la mail
 $verify_link = "https://swappitis.up.railway.app/codice/php/verify.php?token=$token";
 
 $html_body = "<h1>Benvenuto su SwappITIS!</h1>
