@@ -23,7 +23,7 @@ if (!$row) {
     <h1>Modifica annuncio</h1>
     <p class="page-sub">Aggiorna i dati del tuo annuncio.</p>
 
-    <form class="edit-form" method="POST" action="modifica_annuncio_check.php?id=<?= (int)$row['id_prodotto'] ?>">
+    <form class="edit-form" method="POST" action="modifica_annuncio_check.php?id=<?= (int)$row['id_prodotto'] ?>" enctype="multipart/form-data">
 
         <div class="edit-grid">
 
@@ -47,15 +47,10 @@ if (!$row) {
             </div>
 
             <div>
-                <span class="field-label">Immagine</span>
-                <div class="upload">
-                    <span class="prod-vis-fallback">
-                        <?= mb_substr($row['nome_prodotto'], 0, 1) ?>
-                    </span>
-                </div>
-                <p class="auth-fine" style="text-align:left; margin-top:12px;">
-                    Caricamento immagini non ancora attivo.
-                </p>
+                <label class="field">
+                    <span>Nuove immagini (sostituisce le esistenti)</span>
+                    <input type="file" name="immagini[]" multiple accept="image/png,image/jpeg,image/webp">
+                </label>
             </div>
 
         </div>

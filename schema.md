@@ -112,95 +112,298 @@ Swappitis89!
 
 # COSE DA FARE
 
-## 🚨 BLOCCANTI — da fare per primi
-
-### 1. Implementare `dettaglio_prodotto.php`
-Il file esiste ma è solo placeholder. Le istruzioni complete sono nei commenti del file stesso.
-Deve mostrare: foto + nome + prezzo + descrizione + venditore + bottone "Contatta" (mailto).
-
-### 2. Configurare invio email su Railway
-In `registercheck.php` ci sono ancora le credenziali finte di Gmail SMTP:
-```php
-$mail->Username   = 'la-tua-mail@gmail.com';
-$mail->Password   = 'la-tua-password-app-di-google';
-```
-Vanno spostate in **variabili d'ambiente Railway** (`MAIL_USER`, `MAIL_PASS`) e lette con `getenv()`.
-Per generare la "App Password" Google: [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
+## ✅ Già fatto
+- Login con `password_verify` e check status verificato
+- Registrazione con `password_hash` + invio mail tramite **Brevo API (HTTPS)**
+- Verifica account via link nella mail (auto-attivazione)
+- Pagina dettaglio prodotto
+- Crea / modifica / elimina annuncio (con check login + ownership)
+- Counter dinamici nell'index (studenti / annunci / scuole)
+- Design SwappITIS applicato
 
 ---
 
-## 🖼️ Gestione immagini prodotti (3 per prodotto)
+# 🖼️ GESTIONE IMMAGINI — guida completa
 
-### Modifiche al DB su Railway
+Questa è la prossima feature più importante. Va fatta in **3 step**: setup, codice upload, codice visualizzazione.
+
+## 📐 Schema scelto (semplice)
+
+Per tenerla semplice, **NESSUNA tabella separata**. Aggiungiamo solo colonne alle tabelle esistenti:
+
+| Dove | Colonne da aggiungere | Tipo |
+|---|---|---|
+| `utenti` | `avatar` | VARCHAR(255) — nome file dell'avatar |
+| `prodotti` | `immagine_1`, `immagine_2`, `immagine_3` | VARCHAR(255) per ognuna |
+
+In tutte le colonne salviamo solo il **nome file** (es. `prod_12_a8f3.jpg`), non l'URL completo. L'URL si costruisce in PHP al volo: `/codice/img/prodotti/<filename>`.
+
+### Query da eseguire su Railway
 ```sql
-CREATE TABLE immagini_prodotti (
-    id_immagine  INT AUTO_INCREMENT PRIMARY KEY,
-    id_prodotto  INT NOT NULL,
-    percorso     VARCHAR(255) NOT NULL,
-    ordine       INT DEFAULT 0,
-    FOREIGN KEY (id_prodotto) REFERENCES prodotti(id_prodotto) ON DELETE CASCADE
-);
+-- Avatar utente
+ALTER TABLE utenti ADD COLUMN avatar VARCHAR(255) DEFAULT NULL;
+
+-- Tre immagini prodotto
+ALTER TABLE prodotti ADD COLUMN immagine_1 VARCHAR(255) DEFAULT NULL;
+ALTER TABLE prodotti ADD COLUMN immagine_2 VARCHAR(255) DEFAULT NULL;
+ALTER TABLE prodotti ADD COLUMN immagine_3 VARCHAR(255) DEFAULT NULL;
 ```
-
-### Setup Railway
-⚠️ **IMPORTANTE**: il filesystem di Railway è effimero — i file caricati spariscono ad ogni deploy.
-Bisogna aggiungere un **Volume**: Service → Settings → Volumes → + New Volume
-- Mount path: `/app/codice/img/prodotti`
-- Dimensione: 0.5 GB (free tier)
-
-### Upload nei form
-Aggiungere a `crea_annuncio.php` e `modifica_annuncio.php`:
-- `enctype="multipart/form-data"` nel `<form>`
-- `<input type="file" name="immagini[]" accept="image/*" multiple>`
-
-### Logica server (in `*_check.php`)
-- Validare estensione (jpg/jpeg/png/webp) e MIME type
-- Generare nome file unico: `prod_{id}_{random}.{ext}`
-- `move_uploaded_file()` nella cartella `codice/img/prodotti/`
-- `INSERT INTO immagini_prodotti` con il nome file e l'ordine (1, 2, 3)
-- Quando si elimina un prodotto, cancellare anche i file dal disco (oltre al CASCADE del DB)
-
-### Visualizzazione
-- Home/annunci: prendere solo `ORDER BY ordine ASC LIMIT 1` (immagine principale)
-- Dettaglio prodotto: tutte e 3, con galleria/thumbnails
-- Fallback: se nessuna immagine → usare `.prod-vis-fallback` (già nel CSS)
 
 ---
 
-## 🎨 Pagine da rifinire
+## 💾 Setup Railway Volume (file persistenti)
 
-### Login
-- Aggiungere validazione lato server per campi vuoti (anche se ora è coperto dall'`required` in HTML)
+⚠️ **Senza questo step le immagini sparirebbero a ogni deploy** (filesystem effimero).
 
-### Home
-- ✅ JOIN con utenti per username/indirizzo
-- ✅ Card cliccabile come bottone
-- ❌ Aggiungere immagine prodotto (vedi sezione immagini)
-- ❌ Eventuale barra di ricerca funzionante (`/codice/php/ricerca.php`)
+Su Railway → servizio web → **Settings** → scorri fino a **Volumes** → **+ New Volume**:
+- **Mount path**: `/app/codice/img/uploads`
+- **Size**: 0.5 GB (free tier, ~3000 immagini compresse)
+
+Dopo aver creato il volume, **fai redeploy**. Il volume viene "montato" sopra la cartella `codice/img/uploads/`, quindi quello che scrivi lì sopravvive ai deploy futuri.
+
+### Struttura cartelle finale
+```
+codice/img/
+├── logo.png              ← già c'è, dentro il repo
+├── uploads/              ← Volume Railway (vuoto all'inizio)
+│   ├── avatar/           ← le foto profilo
+│   └── prodotti/         ← le foto prodotti
+```
+
+---
+
+## 📤 Codice di upload — modello riutilizzabile
+
+### Funzione helper da mettere in un file nuovo `codice/php/funzioni_immagini.php`
+
+```php
+<?php
+/**
+ * Carica un file immagine e ritorna il nome del file salvato.
+ * Ritorna null se il caricamento fallisce.
+ *
+ * @param array  $file        l'elemento da $_FILES (es. $_FILES['avatar'])
+ * @param string $cartella    'avatar' o 'prodotti'
+ * @param string $prefisso    prefisso del nome file (es. "user_5" o "prod_12")
+ */
+function caricaImmagine($file, $cartella, $prefisso) {
+    // 1. Verifica che non ci siano errori
+    if ($file['error'] !== UPLOAD_ERR_OK) return null;
+
+    // 2. Estensione: solo immagini consentite
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) return null;
+
+    // 3. Limite dimensione: max 5 MB per file
+    if ($file['size'] > 5 * 1024 * 1024) return null;
+
+    // 4. Genera nome file unico (evita collisioni)
+    $nome_file = $prefisso . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+    $destinazione = __DIR__ . "/../img/uploads/$cartella/$nome_file";
+
+    // 5. Crea la cartella se non esiste
+    if (!is_dir(dirname($destinazione))) {
+        mkdir(dirname($destinazione), 0775, true);
+    }
+
+    // 6. Sposta il file dal tmp alla destinazione finale
+    if (!move_uploaded_file($file['tmp_name'], $destinazione)) return null;
+
+    return $nome_file;
+}
+
+/**
+ * Cancella un file immagine dal disco (se esiste).
+ */
+function eliminaImmagine($nome_file, $cartella) {
+    if (!$nome_file) return;
+    $path = __DIR__ . "/../img/uploads/$cartella/$nome_file";
+    if (file_exists($path)) unlink($path);
+}
+?>
+```
+
+### Uso in `crea_annuncio_check.php` (esempio per le 3 immagini prodotto)
+
+```php
+include('funzioni_immagini.php');
+
+// ... dopo l'INSERT del prodotto, prendi l'id appena creato:
+$id_prodotto = $conn->insert_id;
+
+// Carica le 3 immagini (se l'utente le ha caricate)
+$img1 = isset($_FILES['immagine_1']) ? caricaImmagine($_FILES['immagine_1'], 'prodotti', "prod_$id_prodotto") : null;
+$img2 = isset($_FILES['immagine_2']) ? caricaImmagine($_FILES['immagine_2'], 'prodotti', "prod_$id_prodotto") : null;
+$img3 = isset($_FILES['immagine_3']) ? caricaImmagine($_FILES['immagine_3'], 'prodotti', "prod_$id_prodotto") : null;
+
+// Aggiorna il record con i nomi file
+$stmt = $conn->prepare("UPDATE prodotti SET immagine_1=?, immagine_2=?, immagine_3=? WHERE id_prodotto=?");
+$stmt->bind_param("sssi", $img1, $img2, $img3, $id_prodotto);
+$stmt->execute();
+```
+
+### Uso in `aggiorna_profilo.php` (per l'avatar utente)
+
+```php
+include('funzioni_immagini.php');
+
+if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
+    // Cancella il vecchio avatar (se c'era)
+    eliminaImmagine($utente_vecchio['avatar'], 'avatar');
+
+    // Carica il nuovo
+    $nuovo_avatar = caricaImmagine($_FILES['avatar'], 'avatar', "user_$id_utente");
+
+    $stmt = $conn->prepare("UPDATE utenti SET avatar=? WHERE id_utente=?");
+    $stmt->bind_param("si", $nuovo_avatar, $id_utente);
+    $stmt->execute();
+}
+```
+
+---
+
+## 📝 Modifiche ai form HTML
+
+### `crea_annuncio.php` e `modifica_annuncio.php`
+Aggiungere `enctype="multipart/form-data"` al `<form>` e 3 input file:
+
+```html
+<form method="POST" action="crea_annuncio_check.php" enctype="multipart/form-data">
+    <!-- ... gli altri campi ... -->
+
+    <label class="field">
+        <span>Immagine principale</span>
+        <input type="file" name="immagine_1" accept="image/*">
+    </label>
+    <label class="field">
+        <span>Immagine 2 (opzionale)</span>
+        <input type="file" name="immagine_2" accept="image/*">
+    </label>
+    <label class="field">
+        <span>Immagine 3 (opzionale)</span>
+        <input type="file" name="immagine_3" accept="image/*">
+    </label>
+</form>
+```
+
+### `profilo.php`
+Aggiungere nel form di modifica:
+```html
+<form ... enctype="multipart/form-data">
+    <label class="field">
+        <span>Foto profilo</span>
+        <input type="file" name="avatar" accept="image/*">
+    </label>
+</form>
+```
+
+---
+
+## 👁️ Visualizzazione delle immagini
+
+### Home — card prodotto
+In `home.php`, sostituire il `.prod-vis-fallback` con:
+
+```php
+<div class="prod-vis">
+    <?php if ($prodotto['immagine_1']): ?>
+        <img src="/codice/img/uploads/prodotti/<?= $prodotto['immagine_1'] ?>"
+             alt="<?= $prodotto['nome_prodotto'] ?>">
+    <?php else: ?>
+        <span class="prod-vis-fallback">
+            <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
+        </span>
+    <?php endif; ?>
+</div>
+```
+
+### Dettaglio prodotto — galleria 3 immagini
+In `dettaglio_prodotto.php`:
+
+```php
+<?php $imgs = array_filter([$row['immagine_1'], $row['immagine_2'], $row['immagine_3']]); ?>
+
+<div class="product-media">
+    <?php if (!empty($imgs)): ?>
+        <img src="/codice/img/uploads/prodotti/<?= reset($imgs) ?>" alt="">
+        <div class="thumbs">
+            <?php foreach ($imgs as $img): ?>
+                <img src="/codice/img/uploads/prodotti/<?= $img ?>" class="thumb">
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <div class="prod-vis">
+            <span class="prod-vis-fallback"><?= mb_substr($row['nome_prodotto'], 0, 1) ?></span>
+        </div>
+    <?php endif; ?>
+</div>
+```
+
+### Avatar utente — `header_riservato.php` e `profilo.php`
+```php
+<?php if ($utente['avatar']): ?>
+    <img src="/codice/img/uploads/avatar/<?= $utente['avatar'] ?>" class="avatar-img">
+<?php else: ?>
+    <span class="avatar"><?= mb_substr($utente['username'], 0, 1) ?></span>
+<?php endif; ?>
+```
+
+---
+
+## 🗑️ Quando elimini un prodotto/utente
+Modifica `elimina_annuncio.php` per cancellare anche i file dal disco prima del DELETE SQL:
+
+```php
+include('funzioni_immagini.php');
+
+// Prima prendi i nomi file
+$stmt = $conn->prepare("SELECT immagine_1, immagine_2, immagine_3 FROM prodotti WHERE id_prodotto=? AND id_utente_owner=?");
+$stmt->bind_param("ii", $id, $id_utente);
+$stmt->execute();
+$row = $stmt->get_result()->fetch_assoc();
+
+if ($row) {
+    eliminaImmagine($row['immagine_1'], 'prodotti');
+    eliminaImmagine($row['immagine_2'], 'prodotti');
+    eliminaImmagine($row['immagine_3'], 'prodotti');
+}
+
+// Poi la DELETE
+$stmt = $conn->prepare("DELETE FROM prodotti WHERE id_prodotto=? AND id_utente_owner=?");
+$stmt->bind_param("ii", $id, $id_utente);
+$stmt->execute();
+```
+
+---
+
+# 🎨 Altre pagine da rifinire
 
 ### Profilo
-- ✅ Layout con avatar/tag
-- ❌ Permettere modifica anche di: nome, cognome, scuola, anno, indirizzo (per ora solo username/email/password in `aggiorna_profilo.php`)
+- Permettere modifica anche di: nome, cognome, scuola, anno, indirizzo (per ora solo username/email/password in `aggiorna_profilo.php`)
+- Aggiungere upload avatar (vedi sezione immagini)
 
 ### Annunci
-- ✅ Lista con modifica/elimina + FAB
-- ❌ Aggiungere thumbnail dell'immagine principale a sinistra (per ora c'è solo la prima lettera)
+- Aggiungere thumbnail dell'immagine principale (vedi sezione immagini)
+
+### Home
+- Aggiungere immagine prodotto sulla card (vedi sezione immagini)
+- Barra di ricerca funzionante (`/codice/php/ricerca.php`)
 
 ---
 
-## 🔍 Funzionalità mancanti (priorità bassa)
+# 🔍 Funzionalità mancanti (priorità bassa)
 
-- **Ricerca**: pagina `codice/php/ricerca.php` (la search bar in navbar punta lì)
-- **Filtri categoria** sulla home (richiede campo `categoria` in `prodotti`)
-- **Tag condizione** sulle card (Nuovo/Ottimo/Buono/Discreto, richiede campo `condizione` in `prodotti`)
-- **Sistema preferiti**: la tabella `preferiti` esiste, mancano i pulsanti UI
-- **Sistema recensioni**: la tabella esiste, manca tutta la UI
-- **Pagina venduti / cronologia transazioni**
+- **Ricerca**: pagina `codice/php/ricerca.php`
+- **Filtri categoria** sulla home
+- **Tag condizione** sulle card (Nuovo/Ottimo/Buono/Discreto)
+- **Sistema preferiti**: la tabella esiste, manca UI
+- **Sistema recensioni**: la tabella esiste, manca UI
+- **Cronologia transazioni**
 
 ---
 
-## 🔒 Note di sicurezza
+# 🔒 Note di sicurezza
 
-Per semplicità, **non** abbiamo usato `htmlspecialchars()` nelle stampe. Per un progetto in produzione vero (es. Vinted reale), **tutti** gli output di valori dal DB o dagli utenti andrebbero protetti contro attacchi XSS. Per il progetto scolastico va bene così.
+Per semplicità non abbiamo usato `htmlspecialchars()` nelle stampe. Per un progetto in produzione vero tutti gli output di valori dal DB o dagli utenti andrebbero protetti contro attacchi XSS. Per il progetto scolastico va bene così.
 
 ---

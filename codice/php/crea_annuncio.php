@@ -8,7 +8,7 @@ include('../conf/db_config.php');
     <h1>Nuovo annuncio</h1>
     <p class="page-sub">Compila i campi qui sotto. I tuoi compagni vedranno l'annuncio in pochi secondi.</p>
 
-    <form class="edit-form" method="POST" action="crea_annuncio_check.php">
+    <form class="edit-form" method="POST" action="crea_annuncio_check.php" enctype="multipart/form-data">
 
         <div class="edit-grid">
 

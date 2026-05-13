@@ -14,5 +14,33 @@ $stmt = $conn->prepare("UPDATE prodotti SET nome_prodotto = ?, prezzo = ?, descr
 $stmt->bind_param("sdsii",$_POST["nome_prodotto"], $_POST["prezzo"], $_POST["descrizione"], $id_prodotto, $id_utente);
 $stmt->execute();
 
+
+
+
+
+
+if (!empty($_FILES['immagini']['name'][0])) {
+    $dir = "../img/prodotti/$id_prodotto/";
+    if (!is_dir($dir)) mkdir($dir, 0755, true);
+
+    // Cancella le vecchie immagini
+    foreach (glob($dir . "*.png") as $f) unlink($f);
+
+    $count = 1;
+    foreach ($_FILES['immagini']['tmp_name'] as $i => $tmp) {
+        if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
+        $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg','jpeg','png','webp'])) continue;
+        if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
+        move_uploaded_file($tmp, $dir . $count . ".png");
+        $count++;
+        if ($count > 5) break;
+    }
+}
+
+
+
+
+
 header("Location: ./annunci.php");
 ?>

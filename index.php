@@ -6,14 +6,14 @@ session_destroy();
 include('./codice/conf/db_config.php');
 
 // Counter dinamici per la sezione "auth-stats"
-$res_utenti   = $conn->query("SELECT COUNT(*) AS tot FROM utenti WHERE status >= 1");
-$n_utenti     = $res_utenti ? (int)$res_utenti->fetch_assoc()['tot'] : 0;
+$res_utenti = $conn->query("SELECT COUNT(*) AS tot FROM utenti WHERE status >= 1");
+$n_utenti = $res_utenti ? (int)$res_utenti->fetch_assoc()['tot'] : 0;
 
 $res_prodotti = $conn->query("SELECT COUNT(*) AS tot FROM prodotti WHERE status = 1");
-$n_prodotti   = $res_prodotti ? (int)$res_prodotti->fetch_assoc()['tot'] : 0;
+$n_prodotti = $res_prodotti ? (int)$res_prodotti->fetch_assoc()['tot'] : 0;
 
-$res_scuole   = $conn->query("SELECT COUNT(DISTINCT nome_scuola) AS tot FROM utenti");
-$n_scuole     = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
+$res_scuole = $conn->query("SELECT COUNT(DISTINCT nome_scuola) AS tot FROM utenti");
+$n_scuole = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -46,7 +46,7 @@ $n_scuole     = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
             <div><strong><?= $n_scuole ?></strong><span>scuole</span></div>
         </div>
 
-        <div class="sticker sticker-1">📚 secondo me</div>
+        <div class="sticker sticker-1">📚 Trova cò che ti serve</div>
         <div class="sticker sticker-2">−40%</div>
     </div>
 
