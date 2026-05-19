@@ -36,9 +36,9 @@ $tot = $result ? $result->num_rows : 0;
                     <div class="card-media">
                         <div class="prod-vis">
                             <?php
-                            // Percorso della prima immagine del prodotto
+                            // Percorso della prima immagine del prodotto (su disco)
                             $id_p = (int)$prodotto['id_prodotto'];
-                            $foto = "./img/prodotti/$id_p/1.png";
+                            $foto = DIR_BASE . "img/prodotti/$id_p/1.png";
                             if (file_exists($foto)):
                             ?>
                                 <img src="/codice/img/prodotti/<?= $id_p ?>/1.png"

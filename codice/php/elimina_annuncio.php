@@ -19,7 +19,7 @@ $check->execute();
 if ($check->get_result()->num_rows > 0) {
 
     // 1. Cancella le immagini dal volume
-    $dir = "../img/prodotti/$id/";
+    $dir = DIR_BASE . "img/prodotti/$id/";
     if (is_dir($dir)) {
         foreach (glob($dir . "*") as $file) {
             unlink($file);          // elimina ogni file dentro la cartella

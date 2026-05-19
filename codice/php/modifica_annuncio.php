@@ -52,14 +52,15 @@ if (!$row) {
                 <span>Immagini attuali</span>
                 <div class="current-images" style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <?php
-                        $dir = "../img/prodotti/" . (int)$row['id_prodotto'] . "/";
-                        // Cerca tutti i file .png all'interno della cartella del prodotto
-                        $immagini = glob($dir . "*.png");
-        
+                        $id_p = (int)$row['id_prodotto'];
+                        // Path su disco (DIR_BASE) per controllare quali file esistono
+                        $immagini = glob(DIR_BASE . "img/prodotti/$id_p/*.png");
+
                         if (!empty($immagini)) {
                             foreach ($immagini as $img) {
-                                // Mostra ogni immagine trovata
-                                echo '<img src="' . $img . '" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">';
+                                // src per il browser: URL assoluto dalla root del sito
+                                $url = "/codice/img/prodotti/$id_p/" . basename($img);
+                                echo '<img src="' . $url . '" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">';
                             }
                         } else {
                             echo '<p style="font-style: italic; color: #888;">Nessuna immagine presente per questo annuncio.</p>';
@@ -68,7 +69,7 @@ if (!$row) {
                     </div>
 
                     <span>Nuove immagini (sostituisce le esistenti)</span>
-                    <input type="file" name="immagini[]" multiple accept="image/png,image/jpeg,image/webp">
+                    <input type="file" name="immagini[]" multiple accept="image/png">
                 </label>
             </div>
 

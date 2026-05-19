@@ -35,9 +35,8 @@ if ($stmt->execute()) {
             if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
 
             $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
-            $allowed = ['jpg','jpeg','png','webp'];
-            
-            if (!in_array($ext, $allowed)) continue;
+
+            if ($ext !== 'png') continue; // accettiamo solo .png
             if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue; // Max 5MB
 
             move_uploaded_file($tmp, $dir . $count . ".png");

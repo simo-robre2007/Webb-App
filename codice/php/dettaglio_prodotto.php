@@ -49,7 +49,7 @@ $ini_user = mb_substr($username, 0, 1);
         <!-- Immagini -->
         <div class="product-media">
             <?php
-            $dir = "../img/prodotti/$id/";
+            $dir = DIR_BASE . "img/prodotti/$id/";
             $immagini = glob($dir . "*.png");
             sort($immagini); // 1.png, 2.png, 3.png in ordine
             ?>

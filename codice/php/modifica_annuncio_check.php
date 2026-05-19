@@ -31,7 +31,7 @@ if (!empty($_FILES['immagini']['name'][0])) {
     foreach ($_FILES['immagini']['tmp_name'] as $i => $tmp) {
         if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
         $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
-        if (!in_array($ext, ['jpg','jpeg','png','webp'])) continue;
+        if ($ext !== 'png') continue; // accettiamo solo .png
         if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
         move_uploaded_file($tmp, $dir . $count . ".png");
         $count++;
