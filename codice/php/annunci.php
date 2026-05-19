@@ -2,6 +2,11 @@
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
+// Assicuriamoci che DIR_BASE sia definita se non lo è già nel db_config
+if (!defined('DIR_BASE')) {
+    define('DIR_BASE', dirname(__DIR__) . '/');
+}
+
 $id_utente = $_SESSION['id_utente'] ?? null;
 
 $stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_utente_owner = ? ORDER BY data_pubblicazione DESC");
@@ -28,51 +33,56 @@ $tot = $result->num_rows;
         </div>
     <?php else: ?>
         <ul class="list">
-    <?php while ($annuncio = $result->fetch_assoc()): ?>
-        <li class="list-row">
-            <a class="list-media" href="./dettaglio_prodotto.php?id=<?= $annuncio['id_prodotto'] ?>">
-                <div class="prod-vis" style="overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                    <?php
-                    // Definiamo il percorso della prima immagine (1.png) per questo prodotto
-                    $id_prodotto = (int)$annuncio['id_prodotto'];
-                    $percorso_foto = "../img/prodotti/$id_prodotto/1.png";
+            <?php while ($annuncio = $result->fetch_assoc()): ?>
+                <li class="list-row">
+                    <a class="list-media" href="./dettaglio_prodotto.php?id=<?= $annuncio['id_prodotto'] ?>">
+                        <div class="prod-vis" style="overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <?php
+                            $id_prodotto = (int)$annuncio['id_prodotto'];
 
-                    if (file_exists($percorso_foto)): 
-                    ?>
-                        <img src="<?= $percorso_foto ?>" alt="<?= htmlspecialchars($annuncio['nome_prodotto']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
-                    <?php else: ?>
-                        <span class="prod-vis-fallback">
-                            <?= mb_substr($annuncio['nome_prodotto'], 0, 1) ?>
-                        </span>
-                    <?php endif; ?>
-                </div>
-            </a>
+                            // 1. Percorso assoluto sul server per il controllo (indispensabile per il Volume di Railway)
+                            $percorso_disco = DIR_BASE . "img/prodotti/$id_prodotto/1.png";
 
-            <div class="list-body">
-                <div class="list-title"><?= $annuncio['nome_prodotto'] ?></div>
-                <div class="list-desc"><?= $annuncio['descrizione'] ?? '' ?></div>
-                <div class="list-meta">
-                    <span class="list-price">€<?= number_format($annuncio['prezzo'], 0) ?></span>
-                    <span class="dot">·</span>
-                    <span class="muted">Pubblicato il <?= $annuncio['data_pubblicazione'] ?></span>
-                    <?php if ((int)$annuncio['status'] === 0): ?>
-                        <span class="dot">·</span>
-                        <span class="muted">Venduto</span>
-                    <?php endif; ?>
-                </div>
-            </div>
+                            // 2. Percorso web relativo che il browser userà per scaricare l'immagine
+                            $percorso_web = "../img/prodotti/$id_prodotto/1.png";
 
-            <div class="list-actions">
-                <a class="btn btn-ghost btn-sm" href="./modifica_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>">Modifica</a>
-                <a class="btn btn-ghost btn-sm btn-warn"
-                   href="./elimina_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>"
-                   onclick="return confirm('Sei sicuro di voler eliminare questo annuncio?');">
-                   Elimina
-                </a>
-            </div>
-        </li>
-    <?php endwhile; ?>
-</ul>
+                            // Il controllo sul server verifica il percorso del disco
+                            if (file_exists($percorso_disco)): 
+                            ?>
+                                <img src="<?= $percorso_web ?>" alt="<?= htmlspecialchars($annuncio['nome_prodotto']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                            <?php else: ?>
+                                <span class="prod-vis-fallback">
+                                    <?= mb_substr($annuncio['nome_prodotto'], 0, 1) ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                    </a>
+
+                    <div class="list-body">
+                        <div class="list-title"><?= $annuncio['nome_prodotto'] ?></div>
+                        <div class="list-desc"><?= $annuncio['descrizione'] ?? '' ?></div>
+                        <div class="list-meta">
+                            <span class="list-price">€<?= number_format($annuncio['prezzo'], 0) ?></span>
+                            <span class="dot">·</span>
+                            <span class="muted">Pubblicato il <?= $annuncio['data_pubblicazione'] ?></span>
+                            <?php if ((int)$annuncio['status'] === 0): ?>
+                                <span class="dot">·</span>
+                                <span class="muted">Venduto</span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="list-actions">
+                        <a class="btn btn-ghost btn-sm" href="./modifica_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>">Modifica</a>
+                        <a class="btn btn-ghost btn-sm btn-warn"
+                            href="./elimina_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>"
+                            onclick="return confirm('Sei sicuro di voler eliminare questo annuncio?');">
+                            Elimina
+                        </a>
+                    </div>
+                </li>
+            <?php endwhile; ?>
+        </ul>
     <?php endif; ?>
 
 </div>
