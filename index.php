@@ -46,7 +46,7 @@ $n_scuole = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
             <div><strong><?= $n_scuole ?></strong><span>scuole</span></div>
         </div>
 
-        <div class="sticker sticker-1">📚 Trova cò che ti serve</div>
+        <div class="sticker sticker-1">📚 Trova ciò che ti serve</div>
         <div class="sticker sticker-2">−40%</div>
     </div>
 

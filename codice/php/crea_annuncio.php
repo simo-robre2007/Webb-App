@@ -29,18 +29,16 @@ include('../conf/db_config.php');
                 </label>
             </div>
 
-            <div>
-                <span class="field-label">Immagine</span>
-                <div class="upload">
-                    <span class="prod-vis-fallback">+</span>
-                    <div class="upload-overlay">
-                        <div class="upload-cta">
-                            <span>Caricamento immagini in arrivo</span>
-                        </div>
-                    </div>
-                </div>
+<div>
+                <label class="field">
+                    <span>Immagini dell'annuncio (max 5 immagini, max 5MB l'una)</span>
+                    <input type="file" name="immagini[]" multiple accept="image/png,image/jpeg,image/webp" required>
+                </label>
                 <p class="auth-fine" style="text-align:left; margin-top:12px;">
-                    Per ora gli annunci non hanno ancora foto. La funzione di upload arriverà presto.
+                    Puoi selezionare più immagini contempora
+                    
+                    
+                    neamente (formati supportati: JPG, PNG, WEBP).
                 </p>
             </div>
 
