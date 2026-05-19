@@ -20,7 +20,8 @@ $stmt->execute();
 
 
 if (!empty($_FILES['immagini']['name'][0])) {
-    $dir = "../img/prodotti/$id_prodotto/";
+    // Usa il percorso assoluto garantito dalla costante DIR_BASE
+    $dir = DIR_BASE . "img/prodotti/$id_prodotto/";
     if (!is_dir($dir)) mkdir($dir, 0755, true);
 
     // Cancella le vecchie immagini
@@ -34,7 +35,7 @@ if (!empty($_FILES['immagini']['name'][0])) {
         if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
         move_uploaded_file($tmp, $dir . $count . ".png");
         $count++;
-        if ($count > 5) break;
+        if ($count > 3) break; // Massimo 3 immagini
     }
 }
 

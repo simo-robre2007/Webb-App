@@ -21,7 +21,8 @@ if ($stmt->execute()) {
     
     // 2. Gestione upload immagini
     if (implode('', $_FILES['immagini']['tmp_name']) !== '') {
-        $dir = "../img/prodotti/$id_prodotto/";
+        // Usa il percorso assoluto garantito dalla costante DIR_BASE
+        $dir = DIR_BASE . "img/prodotti/$id_prodotto/";
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
@@ -41,8 +42,8 @@ if ($stmt->execute()) {
 
             move_uploaded_file($tmp, $dir . $count . ".png");
             $count++;
-            
-            if ($count > 5) break; // Massimo 5 immagini
+
+            if ($count > 3) break; // Massimo 3 immagini
         }
     }
 } else {

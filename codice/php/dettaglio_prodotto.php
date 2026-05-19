@@ -47,6 +47,33 @@ $ini_user = mb_substr($username, 0, 1);
     <div class="product-detail">
 
         <!-- Immagini -->
+        <div class="product-media">
+            <?php
+            $dir = "../img/prodotti/$id/";
+            $immagini = glob($dir . "*.png");
+            sort($immagini); // 1.png, 2.png, 3.png in ordine
+            ?>
+            <?php if (!empty($immagini)): ?>
+                <div class="prod-vis" id="img-principale">
+                    <img src="/codice/img/prodotti/<?= $id ?>/<?= basename($immagini[0]) ?>" alt="<?= $nome ?>">
+                </div>
+                <?php if (count($immagini) > 1): ?>
+                    <div class="thumbs">
+                        <?php foreach ($immagini as $img): ?>
+                            <img class="thumb"
+                                 src="/codice/img/prodotti/<?= $id ?>/<?= basename($img) ?>"
+                                 style="width:100%; height:100%; object-fit:cover; cursor:pointer;"
+                                 onclick="document.querySelector('#img-principale img').src = this.src">
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            <?php else: ?>
+                <div class="prod-vis">
+                    <span class="prod-vis-fallback"><?= $iniziale ?></span>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <!-- Informazioni prodotto -->
         <div class="product-info">
             <h1><?= $nome ?></h1>

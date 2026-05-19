@@ -35,9 +35,19 @@ $tot = $result ? $result->num_rows : 0;
                 <a class="card" href="./php/dettaglio_prodotto.php?id=<?= $prodotto['id_prodotto'] ?>">
                     <div class="card-media">
                         <div class="prod-vis">
-                            <span class="prod-vis-fallback">
-                                <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
-                            </span>
+                            <?php
+                            // Percorso della prima immagine del prodotto
+                            $id_p = (int)$prodotto['id_prodotto'];
+                            $foto = "./img/prodotti/$id_p/1.png";
+                            if (file_exists($foto)):
+                            ?>
+                                <img src="/codice/img/prodotti/<?= $id_p ?>/1.png"
+                                     alt="<?= $prodotto['nome_prodotto'] ?>">
+                            <?php else: ?>
+                                <span class="prod-vis-fallback">
+                                    <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
+                                </span>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="card-body">
