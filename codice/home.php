@@ -25,7 +25,7 @@ $tot = $result ? $result->num_rows : 0;
 
     <?php if ($tot === 0): ?>
         <div class="empty">
-            <div class="empty-icon">🔎</div>
+            <div class="empty-icon"></div>
             <h3>Nessun annuncio</h3>
             <p>Sii il primo a pubblicare qualcosa!</p>
         </div>

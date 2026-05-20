@@ -53,12 +53,10 @@ if (!$row) {
                 <div class="current-images" style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <?php
                         $id_p = (int)$row['id_prodotto'];
-                        // Path su disco (DIR_BASE) per controllare quali file esistono
                         $immagini = glob(DIR_BASE . "img/prodotti/$id_p/*.png");
 
                         if (!empty($immagini)) {
                             foreach ($immagini as $img) {
-                                // src per il browser: URL assoluto dalla root del sito
                                 $url = "/codice/img/prodotti/$id_p/" . basename($img);
                                 echo '<img src="' . $url . '" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">';
                             }
