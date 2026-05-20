@@ -2,7 +2,7 @@
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
-// 1) Legge l'id dall'URL
+
 $id = (int)($_GET['id'] ?? 0);
 
 if ($id <= 0) {
@@ -10,7 +10,6 @@ if ($id <= 0) {
     exit;
 }
 
-// 2) Query al DB con JOIN su utenti
 $stmt = $conn->prepare(
     "SELECT p.*, u.username, u.nome AS nome_utente, u.cognome,
             u.email, u.indirizzo, u.anno_scuola, u.nome_scuola
@@ -23,7 +22,7 @@ $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-// Se il prodotto non esiste → redirect
+
 if (!$row) {
     header('Location: ../home.php');
     exit;
@@ -46,7 +45,7 @@ $ini_user = mb_substr($username, 0, 1);
 
     <div class="product-detail">
 
-        <!-- Immagini -->
+        
         <div class="product-media">
             <?php
             $dir = DIR_BASE . "img/prodotti/$id/";
@@ -74,7 +73,7 @@ $ini_user = mb_substr($username, 0, 1);
             <?php endif; ?>
         </div>
 
-        <!-- Informazioni prodotto -->
+    
         <div class="product-info">
             <h1><?= $nome ?></h1>
 
@@ -83,12 +82,12 @@ $ini_user = mb_substr($username, 0, 1);
                 <span class="price-note">spedizione concordata</span>
             </div>
 
-            <!-- Data pubblicazione -->
+            
             <div class="pub-date">
                 Pubblicato il <?= $data_pub ?>
             </div>
 
-            <!-- Descrizione -->
+            
             <div class="desc">
                 <h3>Descrizione</h3>
                 <p><?= nl2br($descr) ?></p>

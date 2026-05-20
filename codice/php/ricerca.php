@@ -1,6 +1,6 @@
 <?php 
-include('./template/header_riservato.php');
-include('./conf/db_config.php');
+include('../template/header_riservato.php');
+include('../conf/db_config.php');
 
 $q      = trim($_GET['q'] ?? '');
 $tot    = 0;
