@@ -407,3 +407,8 @@ $stmt->execute();
 Per semplicità non abbiamo usato `htmlspecialchars()` nelle stampe. Per un progetto in produzione vero tutti gli output di valori dal DB o dagli utenti andrebbero protetti contro attacchi XSS. Per il progetto scolastico va bene così.
 
 ---
+
+
+categoria -> pulsanti
+contatta venditore con e-mail
+img utente
