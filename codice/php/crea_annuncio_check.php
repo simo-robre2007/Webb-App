@@ -14,14 +14,13 @@ $stmt = $conn->prepare(
      VALUES (?, ?, ?, ?, CURDATE(), 1)"
 );
 
-$stmt->bind_param("isds", (int)$_SESSION['id_utente'], $_POST['nome_prodotto'], $_POST['prezzo'], $_POST['descrizione']);
+$stmt->bind_param("isds", $_SESSION['id_utente'], $_POST['nome_prodotto'], $_POST['prezzo'], $_POST['descrizione']);
 
 if ($stmt->execute()) {
-    $id_prodotto = $conn->insert_id; // Prende l'ID appena creato dal database
+    $id_prodotto = $conn->insert_id;
     
     // 2. Gestione upload immagini
     if (implode('', $_FILES['immagini']['tmp_name']) !== '') {
-        // Usa il percorso assoluto garantito dalla costante DIR_BASE
         $dir = DIR_BASE . "img/prodotti/$id_prodotto/";
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
