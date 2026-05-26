@@ -44,6 +44,16 @@ if (!$row) {
                     <input type="number" name="prezzo" min="0" step="1"
                            value="<?= $row['prezzo'] ?>" required>
                 </label>
+
+                <label class="field field-full">
+                <span>Scuola</span>
+                <select name="nome_scuola" required>
+                    <option value="">-- Seleziona la scuola --</option>
+                    <option value="ITIS M. DelPozzo">ITIS M. DelPozzo</option>
+                    <option value="Liceo Peano">Liceo Peano</option>
+                    <option value="ITES Bonelli">ITES Bonelli</option>
+                </select>
+            </label>
             </div>
 
 

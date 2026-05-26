@@ -2,6 +2,11 @@
 include('../template/header_riservato.php');
 include('../conf/db_config.php');
 
+if (!defined('DIR_BASE')) {
+    define('DIR_BASE', dirname(__DIR__) . '/');
+}
+
+
 $q      = trim($_GET['q'] ?? '');
 $tot    = 0;
 $result = null;
@@ -63,12 +68,21 @@ if ($q !== '') {
 
             <div class="grid">
                 <?php while ($prodotto = $result->fetch_assoc()): ?>
-                    <a class="card" href="./php/dettaglio_prodotto.php?id=<?= $prodotto['id_prodotto'] ?>">
+                    <a class="card" href="./dettaglio_prodotto.php?id=<?= $prodotto['id_prodotto'] ?>">
                         <div class="card-media">
                             <div class="prod-vis">
-                                <span class="prod-vis-fallback">
-                                    <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
-                                </span>
+                                <?php
+                                $id_p = (int)$prodotto['id_prodotto'];
+                                $foto = DIR_BASE . "img/prodotti/$id_p/1.png";
+                                if (file_exists($foto)):
+                                ?>
+                                    <img src="/codice/img/prodotti/<?= $id_p ?>/1.png"
+                                         alt="<?= $prodotto['nome_prodotto'] ?>">
+                                <?php else: ?>
+                                    <span class="prod-vis-fallback">
+                                        <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         </div>
                         <div class="card-body">
@@ -92,4 +106,4 @@ if ($q !== '') {
 
 </div>
 
-<?php include('./template/footer.php'); ?>
+<?php include('../template/footer.php'); ?>

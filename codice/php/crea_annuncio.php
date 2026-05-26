@@ -27,6 +27,19 @@ include('../conf/db_config.php');
                     <span>Prezzo (€)</span>
                     <input type="number" name="prezzo" min="0" step="1" placeholder="0" required>
                 </label>
+
+                <label class="field">
+                    <span>Categoria</span>
+                    <select name="categoria" required>
+                        <option value="">-- Seleziona --</option>
+                        <option value="Elettronica">Elettronica</option>
+                        <option value="Libri">Libri</option>
+                        <option value="Vestiti">Vestiti</option>
+                        <option value="Giochi">Giochi</option>
+                        <option value="Eventi">Eventi</option>
+                        <option value="Scuola">Scuola</option>
+                    </select>
+                </label>
             </div>
 
 <div>

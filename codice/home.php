@@ -2,15 +2,39 @@
 include('./template/header_riservato.php');
 include('./conf/db_config.php');
 
-$query = "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione,
-                 u.username, u.indirizzo, u.anno_scuola
-          FROM prodotti p
-          JOIN utenti u ON p.id_utente_owner = u.id_utente
-          WHERE p.status = 1
-          ORDER BY p.data_pubblicazione DESC";
+// Categorie disponibili nel sito
+$CATEGORIE = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola'];
 
-$result = $conn->query($query);
-$tot = $result ? $result->num_rows : 0;
+// Categoria selezionata (se nessuna o non valida -> "Tutto" = nessun filtro)
+$cat_attiva = $_GET['categoria'] ?? '';
+if (!in_array($cat_attiva, $CATEGORIE)) {
+    $cat_attiva = '';
+}
+
+// Query: se c'è una categoria filtra, altrimenti prendi tutto
+if ($cat_attiva === '') {
+    $stmt = $conn->prepare(
+        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione,
+                u.username, u.indirizzo, u.anno_scuola
+         FROM prodotti p
+         JOIN utenti u ON p.id_utente_owner = u.id_utente
+         WHERE p.status = 1
+         ORDER BY p.data_pubblicazione DESC"
+    );
+} else {
+    $stmt = $conn->prepare(
+        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione,
+                u.username, u.indirizzo, u.anno_scuola
+         FROM prodotti p
+         JOIN utenti u ON p.id_utente_owner = u.id_utente
+         WHERE p.status = 1 AND p.categoria = ?
+         ORDER BY p.data_pubblicazione DESC"
+    );
+    $stmt->bind_param("s", $cat_attiva);
+}
+$stmt->execute();
+$result = $stmt->get_result();
+$tot = $result->num_rows;
 ?>
 
 <div class="home">
@@ -19,15 +43,27 @@ $tot = $result ? $result->num_rows : 0;
         <div class="hero-text">
             <span class="hero-eyebrow">Ciao <?= $_SESSION['nome'] ?? 'studente' ?> 👋</span>
             <h1>Cosa cerchi oggi?</h1>
-            <p><?= $tot ?> annunci attivi nella tua scuola.</p>
+            <p><?= $tot ?> annunci attivi<?= $cat_attiva !== '' ? " in <strong>$cat_attiva</strong>" : '' ?>.</p>
         </div>
     </section>
 
+    <!-- Filtri categoria -->
+    <div class="filter-bar">
+        <a href="home.php" class="chip <?= $cat_attiva === '' ? 'chip-active' : '' ?>">Tutto</a>
+        <?php foreach ($CATEGORIE as $cat): ?>
+            <a href="home.php?categoria=<?= urlencode($cat) ?>"
+               class="chip <?= $cat_attiva === $cat ? 'chip-active' : '' ?>">
+                <?= $cat ?>
+            </a>
+        <?php endforeach; ?>
+        <div class="filter-count"><?= $tot ?> <?= $tot === 1 ? 'risultato' : 'risultati' ?></div>
+    </div>
+
     <?php if ($tot === 0): ?>
         <div class="empty">
-            <div class="empty-icon"></div>
+            <div class="empty-icon">🔎</div>
             <h3>Nessun annuncio</h3>
-            <p>Sii il primo a pubblicare qualcosa!</p>
+            <p>Nessun prodotto in questa categoria. Prova con un'altra.</p>
         </div>
     <?php else: ?>
         <div class="grid">
@@ -36,7 +72,6 @@ $tot = $result ? $result->num_rows : 0;
                     <div class="card-media">
                         <div class="prod-vis">
                             <?php
-                            // Percorso della prima immagine del prodotto (su disco)
                             $id_p = (int)$prodotto['id_prodotto'];
                             $foto = DIR_BASE . "img/prodotti/$id_p/1.png";
                             if (file_exists($foto)):
