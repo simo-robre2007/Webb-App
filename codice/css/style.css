@@ -444,6 +444,18 @@ a { color: inherit; text-decoration: none; }
 .seller-school { color: var(--muted); font-size: 13px; }
 
 .actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* Form contatta venditore nel dettaglio prodotto */
+.contact-form {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface);
+  border: 2px solid var(--ink); border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin-top: 4px;
+}
+.contact-form textarea {
+  resize: vertical; min-height: 100px;
+}
 .safety {
   background: var(--bg);
   border: 1px dashed var(--line-strong);

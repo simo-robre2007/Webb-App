@@ -9,9 +9,9 @@
                 <h4>Esplora</h4>
                 <ul>
                     <li><a href="/codice/home.php">Home</a></li>
-                    <li><a href="/codice/ricerca.php">Cerca prodotti</a></li>
-                    <li><a href="/codice/crea_annuncio.php">Pubblica annuncio</a></li>
-                    <li><a href="/codice/annunci.php">I miei annunci</a></li>
+                    <li><a href="/codice/php/annunci.php">I miei annunci</a></li>
+                    <li><a href="/codice/php/profilo.php">Profilo</a></li>
+                    <li><a href="/codice/php/crea_annuncio.php">Pubblica annuncio</a></li>
                 </ul>
             </div>
 

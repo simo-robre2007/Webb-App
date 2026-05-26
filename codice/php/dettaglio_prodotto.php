@@ -104,13 +104,53 @@ $ini_user = mb_substr($username, 0, 1);
                 </div>
             </div>
 
-            <!-- Azioni -->
-            <div class="actions">
-                <a class="btn btn-primary btn-block"
-                   href="mailto:<?= $email ?>?subject=Interessato+a+<?= urlencode($row['nome_prodotto']) ?>">
-                    ✉ Contatta venditore
-                </a>
-            </div>
+            <!-- Form contatta venditore -->
+            <?php
+            $id_loggato = (int)($_SESSION['id_utente'] ?? 0);
+            $sono_io_il_venditore = ($id_loggato === (int)$row['id_utente_owner']);
+            ?>
+
+            <?php if (isset($_GET['msg'])): ?>
+                <?php if ($_GET['msg'] === 'inviato'): ?>
+                    <div class="alert-success">Messaggio inviato! Il venditore ti risponderà via mail.</div>
+                <?php elseif ($_GET['msg'] === 'errInvio'): ?>
+                    <div class="err">Errore nell'invio del messaggio. Riprova.</div>
+                <?php elseif ($_GET['msg'] === 'campiVuoti'): ?>
+                    <div class="err">Compila tutti i campi prima di inviare.</div>
+                <?php endif; ?>
+            <?php endif; ?>
+
+            <?php if ($sono_io_il_venditore): ?>
+                <div class="safety">
+                    <strong>Questo è il tuo annuncio.</strong> Non puoi inviare un messaggio a te stesso.
+                </div>
+            <?php else: ?>
+                <form class="contact-form" method="POST" action="invia_messaggio.php">
+                    <input type="hidden" name="id_prodotto" value="<?= $id ?>">
+
+                    <label class="field">
+                        <span>Oggetto</span>
+                        <input type="text" name="oggetto"
+                               value="Interessato a <?= $nome ?>"
+                               required>
+                    </label>
+
+                    <label class="field">
+                        <span>Messaggio</span>
+                        <textarea name="messaggio" rows="5"
+                                  placeholder="Ciao @<?= $username ?>, sono interessato/a al tuo annuncio…"
+                                  required></textarea>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Invia messaggio
+                    </button>
+                </form>
+
+                <div class="safety">
+                    <strong>Come funziona.</strong> Il messaggio arriverà al venditore via mail. Quando ti risponderà, la risposta tornerà direttamente alla tua email istituzionale.
+                </div>
+            <?php endif; ?>
 
         </div>
 
