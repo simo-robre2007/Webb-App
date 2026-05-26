@@ -18,7 +18,7 @@ if (!in_array($categoria, $categorie_valide)) {
 }
 
 $stmt = $conn->prepare("UPDATE prodotti SET nome_prodotto = ?, prezzo = ?, descrizione = ?, categoria = ? WHERE id_prodotto = ? AND id_utente_owner = ?");
-$stmt->bind_param("sdssiis", $_POST["nome_prodotto"], $_POST["prezzo"], $_POST["descrizione"], $categoria, $id_prodotto, $id_utente);
+$stmt->bind_param("sdssii", $_POST["nome_prodotto"], $_POST["prezzo"], $_POST["descrizione"], $categoria, $id_prodotto, $id_utente);
 $stmt->execute();
 
 
