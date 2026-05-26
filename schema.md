@@ -124,30 +124,7 @@ Swappitis89!
 - **Counter dinamici** nell'index (studenti / annunci / scuole)
 - Design SwappITIS applicato a tutte le pagine
 
----
 
-# 🚨 OPERAZIONI DA FARE SU RAILWAY (DB)
-
-⚠️ Prima di pushare le modifiche su categorie, eseguire questa query sul DB MySQL di Railway:
-
-```sql
-ALTER TABLE prodotti ADD COLUMN categoria VARCHAR(30) DEFAULT NULL;
-```
-
-Senza questa colonna, le query di home e crea/modifica annuncio falliscono.
-
-**Opzionale**: popolare i prodotti esistenti con una categoria, ad esempio:
-```sql
-UPDATE prodotti SET categoria = 'Libri'       WHERE id_prodotto IN (1, 12);
-UPDATE prodotti SET categoria = 'Elettronica' WHERE id_prodotto IN (3, 6, 7, 10);
-UPDATE prodotti SET categoria = 'Vestiti'     WHERE id_prodotto IN (5, 9, 11);
-UPDATE prodotti SET categoria = 'Scuola'      WHERE id_prodotto IN (2, 4, 8);
-```
-*(personalizza con i tuoi id reali)*
-
-Categorie disponibili: **Elettronica · Libri · Vestiti · Giochi · Eventi · Scuola**
-
----
 
 # 🚧 Ancora da fare
 
