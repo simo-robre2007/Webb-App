@@ -9,7 +9,7 @@ if (!defined('DIR_BASE')) {
 
 $id_utente = $_SESSION['id_utente'] ?? null;
 
-$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_utente_owner = ? ORDER BY data_pubblicazione DESC");
+$stmt = $conn->prepare("SELECT * FROM prodotti WHERE id_utente_owner = ? ORDER BY data_pubblicazione ASC");
 $stmt->bind_param("i", $id_utente);
 $stmt->execute();
 $result = $stmt->get_result();
