@@ -38,6 +38,7 @@ include('../conf/db_config.php');
                         <option value="Giochi">Giochi</option>
                         <option value="Eventi">Eventi</option>
                         <option value="Scuola">Scuola</option>
+                        <option value="Appunti">Appunti</option>
                     </select>
                 </label>
             </div>

@@ -35,20 +35,13 @@ if ($q !== '') {
     <section class="hero">
         <div class="hero-text">
             <span class="hero-eyebrow">Ricerca</span>
-            <h1>Cosa stai cercando?</h1>
+            <h1>
+                <?= $q !== '' ? 'Risultati per "' . htmlspecialchars($q) . '"' : 'Cosa stai cercando?' ?>
+            </h1>
+            <?php if ($q === ''): ?>
+                <p>Usa la barra di ricerca in alto per trovare un prodotto.</p>
+            <?php endif; ?>
         </div>
-
-        <form class="search-bar" method="GET" action="ricerca.php">
-            <input
-                type="text"
-                name="q"
-                placeholder="Es. calcolatrice, zaino, libro…"
-                value="<?= htmlspecialchars($q) ?>"
-                autofocus
-                required
-            >
-            <button type="submit" class="btn btn-primary">Cerca</button>
-        </form>
     </section>
 
     <?php if ($q !== ''): ?>

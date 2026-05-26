@@ -39,6 +39,7 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
         </form>
 
         <nav class="nav-links">
+            <a class="nav-link" href="/home.php">Home</a>
             <a class="nav-link" href="/codice/php/annunci.php">I tuoi annunci</a>
             <a class="nav-link" href="/codice/php/profilo.php">
                 <span class="avatar"><?= $_iniziale_avatar ?></span>

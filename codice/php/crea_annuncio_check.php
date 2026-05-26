@@ -9,7 +9,7 @@ if (!isset($_SESSION['id_utente'])) {
 }
 
 // Validazione categoria
-$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola'];
+$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Annunci'];
 $categoria = $_POST['categoria'] ?? '';
 if (!in_array($categoria, $categorie_valide)) {
     $categoria = 'Scuola'; // fallback se l'utente manda valore non valido

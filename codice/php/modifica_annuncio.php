@@ -48,12 +48,14 @@ if (!$row) {
                 <label class="field field-full">
                     <span>Categorie</span>
                     <select name="categoria" required>
+                        <option value="Nessuna">Nessuna</option>
                         <option value="Libri"    <?= $row['categoria'] === 'Libri'    ? 'selected' : '' ?>>Libri</option>
                         <option value="Elettronica" <?= $row['categoria'] === 'Elettronica' ? 'selected' : '' ?>>Elettronica</option>
                         <option value="Vestiti"    <?= $row['categoria'] === 'Vestiti'    ? 'selected' : '' ?>>Vestiti</option>
                         <option value="Giochi"    <?= $row['categoria'] === 'Giochi'    ? 'selected' : '' ?>>Giochi</option>
                         <option value="Eventi"    <?= $row['categoria'] === 'Eventi'    ? 'selected' : '' ?>>Eventi</option>
                         <option value="Scuola"    <?= $row['categoria'] === 'Scuola'    ? 'selected' : '' ?>>Scuola</option>
+                        <option value="Appunti"    <?= $row['categoria'] === 'Appunti'    ? 'selected' : '' ?>>Appunti</option>
                     </select>
                 </label>
             </div>
