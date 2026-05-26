@@ -41,7 +41,7 @@ $tot = $result->num_rows;
 
     <section class="hero">
         <div class="hero-text">
-            <span class="hero-eyebrow">Ciao <?= $_SESSION['nome'] ?? 'studente' ?> 👋</span>
+            <span class="hero-eyebrow">Ciao <?= $_SESSION['nome'] ?? 'studente' ?></span>
             <h1>Cosa cerchi oggi?</h1>
             <p><?= $tot ?> annunci attivi<?= $cat_attiva !== '' ? " in <strong>$cat_attiva</strong>" : '' ?>.</p>
         </div>
