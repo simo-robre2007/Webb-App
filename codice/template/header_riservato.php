@@ -36,7 +36,7 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
                 <path d="m21 21-4.3-4.3"></path>
             </svg>
             <input type="text" name="q" placeholder="Cerca libri, cuffie, calcolatrici…">
-            <button type="submit" class="search-btn" aria-label="Cerca">
+            <button type="submit" class="btn" aria-label="Cerca">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>

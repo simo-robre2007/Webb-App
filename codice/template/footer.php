@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SwappITIS</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="/codice/css/style.css">
-</head>
-<body>
-<main class="auth-main">
+</main> <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <h3 class="footer-logo">SwappITIS</h3>
+                <p>La piattaforma dedicata agli studenti per scambiare, vendere e comprare materiale scolastico in modo semplice, veloce e sicuro.</p>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4>Esplora</h4>
+                <ul>
+                    <li><a href="/codice/home.php">Home</a></li>
+                    <li><a href="/codice/ricerca.php">Cerca prodotti</a></li>
+                    <li><a href="/codice/crea_annuncio.php">Pubblica annuncio</a></li>
+                    <li><a href="/codice/annunci.php">I miei annunci</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4>Supporto</h4>
+                <ul>
+                    <li><a href="#">Come funziona</a></li>
+                    <li><a href="#">Regolamento</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contatti</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <?= date('Y') ?> SwappITIS. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
