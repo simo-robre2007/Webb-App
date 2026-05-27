@@ -101,6 +101,9 @@ a { color: inherit; text-decoration: none; }
 }
 .search-btn:hover { transform: scale(1.08); }
 .search-btn:active { transform: scale(0.95); }
+/* Override: il selettore generico ".search svg" mette grigio sui figli,
+   ma la freccia dentro il pulsante deve restare cream/bianca */
+.search-btn svg { color: var(--bg); }
 
 .nav-links { display: flex; align-items: center; gap: 6px; }
 .hamburger-btn { display: none; }
@@ -112,7 +115,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink);
 }
 .nav-link:hover { background: var(--bg); transform: translateY(-1px); }
-.nav-link-quiet { color: var(--muted); }
+.nav-link-quiet { color: var(--secondary); }
 .avatar {
   width: 24px; height: 24px; border-radius: 999px;
   background: var(--primary); color: var(--primary-ink);
@@ -188,12 +191,12 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 .auth-hero {
-  font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 0.95;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1.1;
   letter-spacing: -0.03em; max-width: 14ch;
   font-family: var(--font-display);
 }
 .hero-em {
-  background: var(--primary); padding: 0 8px;
+  background: var(--primary); padding: 2px 8px 4px;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .auth-sub { color: var(--muted); font-size: 16px; max-width: 44ch; }
@@ -212,8 +215,12 @@ a { color: inherit; text-decoration: none; }
   font-size: 14px;
   pointer-events: none;
 }
-.sticker-1 { top: 90px; right: 60px; transform: rotate(7deg); background: var(--secondary); color: #fff; }
-.sticker-2 { bottom: 130px; right: 90px; transform: rotate(-9deg); background: var(--accent); color: #fff; }
+.sticker {
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.sticker-1 { top: 56px; right: 56px; transform: rotate(7deg); background: var(--secondary); color: #fff; }
+.sticker-2 { top: 130px; right: 24px; transform: rotate(-9deg); background: var(--accent); color: #fff; }
 
 .auth-card {
   background: var(--surface);
@@ -642,6 +649,8 @@ a { color: inherit; text-decoration: none; }
   .auth-wrap { grid-template-columns: 1fr; }
   .auth-side { border-right: 0; border-bottom: 2px solid var(--ink); padding: 36px; }
   .auth-card { border-left: 0; }
+  /* Stickers nascosti su mobile: si sovrapporrebbero al testo */
+  .sticker-1, .sticker-2 { display: none; }
   .product-detail { grid-template-columns: 1fr; gap: 24px; }
   .edit-grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }

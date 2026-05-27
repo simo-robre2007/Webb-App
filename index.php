@@ -12,7 +12,8 @@ $n_utenti = $res_utenti ? (int)$res_utenti->fetch_assoc()['tot'] : 0;
 $res_prodotti = $conn->query("SELECT COUNT(*) AS tot FROM prodotti WHERE status = 1");
 $n_prodotti = $res_prodotti ? (int)$res_prodotti->fetch_assoc()['tot'] : 0;
 
-$res_scuole = $conn->query("SELECT COUNT(DISTINCT nome_scuola) AS tot FROM utenti");
+// Escludo NULL e stringhe vuote: contano come scuole solo i valori validi
+$res_scuole = $conn->query("SELECT COUNT(DISTINCT nome_scuola) AS tot FROM utenti WHERE nome_scuola IS NOT NULL AND TRIM(nome_scuola) != ''");
 $n_scuole = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
 ?>
 <!DOCTYPE html>

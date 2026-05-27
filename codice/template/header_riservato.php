@@ -65,16 +65,6 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
             </a>
             <a class="nav-link nav-link-quiet" href="/index.php">Esci</a>
         </nav>
-
-        <div class="footer-col links-col">
-            <h4>Informazioni</h4>
-            <ul>
-                <li><a href="/codice/supporto.php?sez=funzionamento">Come funziona</a></li>
-                <li><a href="/codice/supporto.php?sez=regolamento">Regolamento</a></li>
-                <li><a href="/codice/supporto.php?sez=privacy">Privacy Policy</a></li>
-                <li><a href="/codice/supporto.php?sez=chi_siamo">Chi siamo</a></li>
-            </ul>
-        </div>
     </div>
 </header>
 
