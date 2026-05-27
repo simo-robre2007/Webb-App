@@ -9,7 +9,7 @@ if (!isset($_SESSION['id_utente'])) {
 
 $id_utente = (int)$_SESSION['id_utente'];
 
-$stmt = $conn->prepare("SELECT id_utente, username, nome, cognome, email, nome_scuola, anno_scuola, indirizzo
+$stmt = $conn->prepare("SELECT id_utente, username, nome, cognome, email, nome_scuola, anno_scuola, indirizzo, status
                         FROM utenti WHERE id_utente = ?");
 $stmt->bind_param("i", $id_utente);
 $stmt->execute();
@@ -113,6 +113,11 @@ $count_stmt->close();
                 </label>
             </div>
             <div class="form-actions">
+                <?php if ((int)$utente['status'] === 2): ?>
+                    <a href="./gestione_immagini.php" class="btn btn-ghost" title="Riservato agli admin">
+                        🛠️ Gestione immagini
+                    </a>
+                <?php endif; ?>
                 <button type="button" class="btn btn-primary" onclick="toggleModifica()">Aggiorna dati</button>
             </div>
         </div>
@@ -139,7 +144,7 @@ $count_stmt->close();
                 <label class="field field-full">
                     <span>Scuola</span>
                     <select name="nome_scuola" required>
-                        <?php foreach (['ITIS M. DelPozzo','Liceo Peano','ITES Bonelli'] as $s): ?>
+                        <?php foreach (['ITIS M. Del Pozzo','Liceo Peano','ITES Bonelli'] as $s): ?>
                             <option value="<?= $s ?>" <?= $utente['nome_scuola'] === $s ? 'selected' : '' ?>><?= $s ?></option>
                         <?php endforeach; ?>
                     </select>

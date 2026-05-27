@@ -18,10 +18,10 @@
             <div class="footer-col links-col">
                 <h4>Supporto</h4>
                 <ul>
-                    <li><a href="#">Come funziona</a></li>
-                    <li><a href="#">Regolamento</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Contatti</a></li>
+                    <li><a href="/codice/php/supporto.php?sez=funzionamento">Come funziona</a></li>
+                    <li><a href="/codice/php/supporto.php?sez=regolamento">Regolamento</a></li>
+                    <li><a href="/codice/php/supporto.php?sez=privacy">Privacy Policy</a></li>
+                    <li><a href="/codice/php/supporto.php?sez=chi_siamo">Chi siamo</a></li>
                 </ul>
             </div>
         </div>
@@ -31,5 +31,6 @@
         </div>
     </footer>
 
+</div><!-- /.app -->
 </body>
 </html>

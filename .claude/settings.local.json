@@ -4,7 +4,8 @@
       "Bash(gh pr create --title 'Formatta e riorganizza schema.md' --body ' *)",
       "Bash(where gh *)",
       "Bash(winget list *)",
-      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" --version)"
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" --version)",
+      "Bash(cd \"/c/Users/gabob/Desktop/SCUOLA/CODE/INFO/quinta/Webb-App\" && rm -f volume.php && echo \"Eliminato\")"
     ]
   }
 }
