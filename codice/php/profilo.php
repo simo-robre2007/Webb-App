@@ -139,7 +139,7 @@ $count_stmt->close();
                 <label class="field field-full">
                     <span>Scuola</span>
                     <select name="nome_scuola" required>
-                        <?php foreach (['ITIS M. Del Pozzo','Liceo Peano','ITES Bonelli'] as $s): ?>
+                        <?php foreach (['ITIS M. DelPozzo','Liceo Peano','ITES Bonelli'] as $s): ?>
                             <option value="<?= $s ?>" <?= $utente['nome_scuola'] === $s ? 'selected' : '' ?>><?= $s ?></option>
                         <?php endforeach; ?>
                     </select>
