@@ -9,19 +9,26 @@ if (!isset($_SESSION['id_utente'])) {
 }
 
 // Validazione categoria
-$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Annunci'];
+$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
 $categoria = $_POST['categoria'] ?? '';
 if (!in_array($categoria, $categorie_valide)) {
-    $categoria = 'Scuola'; // fallback se l'utente manda valore non valido
+    $categoria = 'Scuola';
+}
+
+// Validazione condizione
+$condizioni_valide = ['Nuovo', 'Ottimo', 'Buono', 'Discreto'];
+$condizione = $_POST['condizione'] ?? '';
+if (!in_array($condizione, $condizioni_valide)) {
+    $condizione = 'Buono';
 }
 
 // 1. Inserimento dell'annuncio nel DB
 $stmt = $conn->prepare(
-    "INSERT INTO prodotti (id_utente_owner, nome_prodotto, prezzo, descrizione, categoria, data_pubblicazione, status)
-     VALUES (?, ?, ?, ?, ?, CURDATE(), 1)"
+    "INSERT INTO prodotti (id_utente_owner, nome_prodotto, prezzo, descrizione, categoria, condizione, data_pubblicazione, status)
+     VALUES (?, ?, ?, ?, ?, ?, CURDATE(), 1)"
 );
 
-$stmt->bind_param("isdss", $_SESSION['id_utente'], $_POST['nome_prodotto'], $_POST['prezzo'], $_POST['descrizione'], $categoria);
+$stmt->bind_param("isdsss", $_SESSION['id_utente'], $_POST['nome_prodotto'], $_POST['prezzo'], $_POST['descrizione'], $categoria, $condizione);
 
 if ($stmt->execute()) {
     $id_prodotto = $conn->insert_id;

@@ -1,0 +1,120 @@
+<?php
+include('../template/header_riservato.php');
+include('../conf/db_config.php');
+
+if (!defined('DIR_BASE')) {
+    define('DIR_BASE', dirname(__DIR__) . '/');
+}
+
+$id_visualizzato = (int)($_GET['id'] ?? 0);
+$id_loggato      = (int)($_SESSION['id_utente'] ?? 0);
+
+if ($id_visualizzato <= 0) {
+    header('Location: /codice/home.php');
+    exit;
+}
+
+// Se sto guardando il mio stesso profilo, redirect a profilo.php
+if ($id_visualizzato === $id_loggato) {
+    header('Location: ./profilo.php');
+    exit;
+}
+
+// Recupero dati utente
+$stmt = $conn->prepare(
+    "SELECT username, nome, cognome, nome_scuola, anno_scuola, indirizzo
+     FROM utenti WHERE id_utente = ?"
+);
+$stmt->bind_param("i", $id_visualizzato);
+$stmt->execute();
+$u = $stmt->get_result()->fetch_assoc();
+$stmt->close();
+
+if (!$u) {
+    header('Location: /codice/home.php');
+    exit;
+}
+
+// Conteggio annunci e recensioni
+$count_ann = $conn->query("SELECT COUNT(*) AS tot FROM prodotti WHERE id_utente_owner = $id_visualizzato")->fetch_assoc()['tot'];
+$count_rec = $conn->query("SELECT COUNT(*) AS tot FROM recensioni WHERE id_utente_riceve = $id_visualizzato")->fetch_assoc()['tot'];
+
+// Recupero recensioni ricevute con nome di chi le ha scritte
+$rec_stmt = $conn->prepare(
+    "SELECT r.recensione, u.username, u.nome
+     FROM recensioni r
+     JOIN utenti u ON r.id_utente_scrive = u.id_utente
+     WHERE r.id_utente_riceve = ?
+     ORDER BY r.id_recensione DESC"
+);
+$rec_stmt->bind_param("i", $id_visualizzato);
+$rec_stmt->execute();
+$recensioni = $rec_stmt->get_result();
+?>
+
+<div class="profile">
+
+    <header class="page-head">
+        <div>
+            <h1>Profilo di @<?= $u['username'] ?></h1>
+            <p><?= $count_ann ?> annunci · <?= $count_rec ?> recensioni</p>
+        </div>
+    </header>
+
+    <?php if (isset($_GET['msg']) && $_GET['msg'] === 'recensito'): ?>
+        <div class="alert-success" style="margin-bottom: 16px;">Recensione inviata!</div>
+    <?php endif; ?>
+
+    <div class="profile-card">
+        <div class="profile-top">
+            <div class="profile-avatar"><?= mb_substr($u['username'], 0, 1) ?></div>
+            <div class="profile-id">
+                <h2>@<?= $u['username'] ?></h2>
+                <p><?= $u['nome'] ?> <?= $u['cognome'] ?></p>
+                <div class="profile-tags">
+                    <span class="tag tag-primary"><?= ucfirst($u['indirizzo']) ?></span>
+                    <span class="tag"><?= (int)$u['anno_scuola'] ?>° anno</span>
+                    <span class="tag"><?= $u['nome_scuola'] ?></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sezione recensioni -->
+        <h3 style="margin-top: 20px; font-size: 18px;">Recensioni ricevute</h3>
+
+        <?php if ($recensioni->num_rows === 0): ?>
+            <p class="muted" style="margin-top: 8px;">Nessuna recensione ancora. Scrivi tu la prima!</p>
+        <?php else: ?>
+            <ul class="list" style="margin-top: 12px;">
+                <?php while ($r = $recensioni->fetch_assoc()): ?>
+                    <li class="list-row" style="grid-template-columns: 1fr;">
+                        <div>
+                            <strong>@<?= $r['username'] ?></strong>
+                            <span class="muted" style="margin-left: 8px; font-size: 12px;"><?= $r['nome'] ?></span>
+                            <p style="margin-top: 6px;"><?= nl2br($r['recensione']) ?></p>
+                        </div>
+                    </li>
+                <?php endwhile; ?>
+            </ul>
+        <?php endif; ?>
+
+        <!-- Form per scrivere una recensione -->
+        <?php if ($id_loggato > 0): ?>
+            <h3 style="margin-top: 24px; font-size: 18px;">Lascia una recensione</h3>
+            <form method="POST" action="scrivi_recensione.php" class="contact-form" style="margin-top: 12px;">
+                <input type="hidden" name="id_utente_riceve" value="<?= $id_visualizzato ?>">
+                <label class="field">
+                    <span>Il tuo commento</span>
+                    <textarea name="recensione" rows="4"
+                              placeholder="Com'e' andata la trattativa con @<?= $u['username'] ?>?"
+                              required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Invia recensione</button>
+            </form>
+        <?php endif; ?>
+
+    </div>
+
+</div>
+
+<?php include('../template/footer.php'); ?>

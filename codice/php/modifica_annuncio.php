@@ -58,6 +58,17 @@ if (!$row) {
                         <option value="Appunti"    <?= $row['categoria'] === 'Appunti'    ? 'selected' : '' ?>>Appunti</option>
                     </select>
                 </label>
+
+                <?php $cond_corrente = $row['condizione'] ?? ''; ?>
+                <label class="field field-full">
+                    <span>Condizione</span>
+                    <select name="condizione" required>
+                        <option value="">-- Seleziona --</option>
+                        <?php foreach (['Nuovo','Ottimo','Buono','Discreto'] as $c): ?>
+                            <option value="<?= $c ?>" <?= $cond_corrente === $c ? 'selected' : '' ?>><?= $c ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
             </div>
 
 

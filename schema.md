@@ -61,7 +61,8 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | nome_prodotto | TEXT |
 | prezzo | DECIMAL |
 | descrizione | TEXT |
-| categoria | VARCHAR(30) — Elettronica / Libri / Vestiti / Giochi / Eventi / Scuola |
+| categoria | VARCHAR(30) — Elettronica / Libri / Vestiti / Giochi / Eventi / Scuola / Appunti |
+| condizione | VARCHAR(20) — Nuovo / Ottimo / Buono / Discreto |
 | data_pubblicazione | DATE |
 | status | INT (`0` = venduto, `1` = disponibile) |
 
@@ -94,13 +95,13 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 
 | Ruolo | Responsabile |
 |---|---|
-| Gestione utenti | GONDY - ROBRE |
-| Gestione register/login | BORIZ |
+| Gestione utenti |
+| Gestione register/login |
 | Gestione DB | ROBRE |
-| Gestione compravendita | FINO - ROBRE |
-| Grafica (HTML/CSS) | BERNARDI |
-| Relazione/Presentazione | |
-| Gestione Profilo | FINO - ERIC - BORIZ - BERNARDI |
+| Gestione compravendita |
+| Grafica (HTML/CSS) |
+| Relazione/Presentazione | 
+| Gestione Profilo | 
 
 
 
@@ -117,36 +118,40 @@ Swappitis89!
 - **Auth**: login con `password_verify` + check verifica via email (Brevo API)
 - **Verifica account** via link nella mail (auto-attivazione)
 - **Annunci**: crea / modifica / elimina (con check login + ownership)
-- **Dettaglio prodotto** con galleria di immagini cliccabili + bottone "Contatta venditore" (mailto)
-- **Immagini prodotto**: upload (max 3 PNG, 5MB l'una) su Railway Volume, visibili su home/annunci/dettaglio/ricerca
-- **Ricerca** prodotti per nome (`ricerca.php` con immagini)
+- **Dettaglio prodotto** con galleria immagini + **form inline** per contattare il venditore (mail con Reply-To)
+- **Immagini prodotto**: upload (max 3 PNG, 5MB l'una) su Railway Volume
+- **Ricerca** prodotti per nome (e descrizione, fatta da un compagno)
 - **Categorie**: filtro chips sulla home + dropdown in crea/modifica annuncio
+- **Tag condizione**: Nuovo/Ottimo/Buono/Discreto su card e dettaglio
+- **Preferiti**: cuoricino sulle card, pagina `preferiti.php` dedicata
+- **Segna come venduto / Riattiva** dall'elenco annunci
+- **Recensioni**: profilo pubblico `profilo_utente.php?id=X` + form per scrivere recensioni
+- **Profilo modifica completa**: username, email, nome, cognome, scuola, anno, indirizzo, password
 - **Counter dinamici** nell'index (studenti / annunci / scuole)
+- **Responsive**: hamburger menu mobile, search button circolare, filter bar scrollabile
 - Design SwappITIS applicato a tutte le pagine
 
+---
 
+# 🚨 OPERAZIONI DA FARE SU RAILWAY (DB)
 
-# 🚧 Ancora da fare
+Prima di pushare gli ultimi cambiamenti, eseguire sul DB MySQL di Railway:
 
-## 1. Foto profilo utente
-Il pulsante "Aggiorna dati" del profilo punta a `aggiorna_profilo.php` che è **vuoto**.
-Bisogna scriverlo: deve gestire modifica username/email/password + upload avatar.
+```sql
+ALTER TABLE prodotti ADD COLUMN condizione VARCHAR(20) DEFAULT NULL;
+```
 
-- Aggiungere su Railway: `ALTER TABLE utenti ADD COLUMN avatar VARCHAR(255) DEFAULT NULL;`
-- Oppure (semplice, come per i prodotti): salvare il file in `codice/img/utenti/{id_utente}.png` e ricavare il path dall'ID
-
-## 2. Profilo: modifica completa
-Per ora `aggiorna_profilo.php` non aggiorna niente. Quando lo si scrive, includere anche modifica di nome, cognome, scuola, anno, indirizzo (non solo username/email/password).
+Senza questa colonna i form crea/modifica annuncio falliscono.
+Per popolare i prodotti esistenti, gli utenti possono semplicemente entrare in "Modifica" e selezionare la condizione.
 
 ---
 
 # 🔍 Funzionalità future (priorità bassa)
 
-- **Tag condizione** sulle card (Nuovo / Ottimo / Buono / Discreto)
-- **Sistema preferiti**: la tabella `preferiti` esiste, mancano i pulsanti "♥" nella UI
-- **Sistema recensioni**: la tabella esiste, manca tutta la UI
-- **Pagina venduti / cronologia transazioni**
-- **Ricerca avanzata**: cercare anche nella descrizione, non solo nel nome
+- **Ricerca avanzata**: cercare anche nella descrizione (in corso, lo fa un compagno)
+- **Pagina venduti separata**: per ora i venduti restano in "I tuoi annunci" con etichetta "Venduto"
+- **Cronologia transazioni**: tracciare chi ha comprato cosa (richiede flusso di acquisto in-app)
+- **Sistema rating numerico** nelle recensioni (per ora solo testo)
 
 ---
 

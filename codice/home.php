@@ -14,7 +14,7 @@ if (!in_array($cat_attiva, $CATEGORIE)) {
 // Query: se c'è una categoria filtra, altrimenti prendi tutto
 if ($cat_attiva === '') {
     $stmt = $conn->prepare(
-        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione,
+        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione, p.condizione,
                 u.username, u.indirizzo, u.anno_scuola
          FROM prodotti p
          JOIN utenti u ON p.id_utente_owner = u.id_utente
@@ -23,7 +23,7 @@ if ($cat_attiva === '') {
     );
 } else {
     $stmt = $conn->prepare(
-        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione,
+        "SELECT p.id_prodotto, p.nome_prodotto, p.prezzo, p.descrizione, p.condizione,
                 u.username, u.indirizzo, u.anno_scuola
          FROM prodotti p
          JOIN utenti u ON p.id_utente_owner = u.id_utente
@@ -35,6 +35,18 @@ if ($cat_attiva === '') {
 $stmt->execute();
 $result = $stmt->get_result();
 $tot = $result->num_rows;
+
+// Carico in un set gli id dei preferiti dell'utente loggato (per mostrare cuoricino pieno o vuoto)
+$preferiti_set = [];
+if (isset($_SESSION['id_utente'])) {
+    $pref_stmt = $conn->prepare("SELECT id_prodotto FROM preferiti WHERE id_utente = ?");
+    $pref_stmt->bind_param("i", $_SESSION['id_utente']);
+    $pref_stmt->execute();
+    $pref_res = $pref_stmt->get_result();
+    while ($r = $pref_res->fetch_assoc()) {
+        $preferiti_set[(int)$r['id_prodotto']] = true;
+    }
+}
 ?>
 
 <div class="home">
@@ -68,6 +80,11 @@ $tot = $result->num_rows;
     <?php else: ?>
         <div class="grid">
             <?php while ($prodotto = $result->fetch_assoc()): ?>
+                <?php $id_p = (int)$prodotto['id_prodotto']; $e_preferito = isset($preferiti_set[$id_p]); ?>
+                <div class="card-wrap">
+                <a class="heart-btn <?= $e_preferito ? 'heart-active' : '' ?>"
+                   href="./php/toggle_preferito.php?id=<?= $id_p ?>&return=/codice/home.php<?= $cat_attiva !== '' ? '?categoria=' . urlencode($cat_attiva) : '' ?>"
+                   title="<?= $e_preferito ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti' ?>"><?= $e_preferito ? '♥' : '♡' ?></a>
                 <a class="card" href="./php/dettaglio_prodotto.php?id=<?= $prodotto['id_prodotto'] ?>">
                     <div class="card-media">
                         <div class="prod-vis">
@@ -88,6 +105,9 @@ $tot = $result->num_rows;
                     <div class="card-body">
                         <div class="card-title"><?= $prodotto['nome_prodotto'] ?></div>
                         <div class="card-price">€<?= number_format($prodotto['prezzo'], 0) ?></div>
+                        <?php if (!empty($prodotto['condizione'])): ?>
+                            <span class="cond-tag cond-tag-sm" style="align-self:flex-start; margin-top:4px;"><?= $prodotto['condizione'] ?></span>
+                        <?php endif; ?>
                         <div class="card-meta">
                             <span class="card-seller">@<?= $prodotto['username'] ?></span>
                             <span class="card-school">
@@ -97,6 +117,7 @@ $tot = $result->num_rows;
                         </div>
                     </div>
                 </a>
+                </div>
             <?php endwhile; ?>
         </div>
     <?php endif; ?>

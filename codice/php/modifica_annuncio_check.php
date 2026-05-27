@@ -11,14 +11,21 @@ $id_utente = (int)$_SESSION['id_utente'];
 $id_prodotto = (int)($_GET['id'] ?? 0);
 
 // Validazione categoria
-$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola'];
+$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
 $categoria = $_POST['categoria'] ?? '';
 if (!in_array($categoria, $categorie_valide)) {
     $categoria = 'Scuola';
 }
 
-$stmt = $conn->prepare("UPDATE prodotti SET nome_prodotto = ?, prezzo = ?, descrizione = ?, categoria = ? WHERE id_prodotto = ? AND id_utente_owner = ?");
-$stmt->bind_param("sdssii", $_POST["nome_prodotto"], $_POST["prezzo"], $_POST["descrizione"], $categoria, $id_prodotto, $id_utente);
+// Validazione condizione
+$condizioni_valide = ['Nuovo', 'Ottimo', 'Buono', 'Discreto'];
+$condizione = $_POST['condizione'] ?? '';
+if (!in_array($condizione, $condizioni_valide)) {
+    $condizione = 'Buono';
+}
+
+$stmt = $conn->prepare("UPDATE prodotti SET nome_prodotto = ?, prezzo = ?, descrizione = ?, categoria = ?, condizione = ? WHERE id_prodotto = ? AND id_utente_owner = ?");
+$stmt->bind_param("sdsssii", $_POST["nome_prodotto"], $_POST["prezzo"], $_POST["descrizione"], $categoria, $condizione, $id_prodotto, $id_utente);
 $stmt->execute();
 
 

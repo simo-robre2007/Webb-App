@@ -36,10 +36,20 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
                 <path d="m21 21-4.3-4.3"></path>
             </svg>
             <input type="text" name="q" placeholder="Cerca libri, cuffie, calcolatrici…">
+            <button type="submit" class="search-btn" aria-label="Cerca">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
         </form>
+
+        <button class="hamburger-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+            <span></span><span></span><span></span>
+        </button>
 
         <nav class="nav-links">
             <a class="nav-link" href="/codice/home.php">Home</a>
+            <a class="nav-link" href="/codice/php/preferiti.php">♥ Preferiti</a>
             <a class="nav-link" href="/codice/php/annunci.php">I tuoi annunci</a>
             <a class="nav-link" href="/codice/php/profilo.php">
                 <span class="avatar"><?= $_iniziale_avatar ?></span>

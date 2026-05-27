@@ -41,6 +41,17 @@ include('../conf/db_config.php');
                         <option value="Appunti">Appunti</option>
                     </select>
                 </label>
+
+                <label class="field">
+                    <span>Condizione</span>
+                    <select name="condizione" required>
+                        <option value="">-- Seleziona --</option>
+                        <option value="Nuovo">Nuovo</option>
+                        <option value="Ottimo">Ottimo</option>
+                        <option value="Buono">Buono</option>
+                        <option value="Discreto">Discreto</option>
+                    </select>
+                </label>
             </div>
 
 <div>

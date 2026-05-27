@@ -75,6 +75,9 @@ $ini_user = mb_substr($username, 0, 1);
 
     
         <div class="product-info">
+            <?php if (!empty($row['condizione'])): ?>
+                <span class="cond-tag">Condizione: <?= $row['condizione'] ?></span>
+            <?php endif; ?>
             <h1><?= $nome ?></h1>
 
             <div class="price-row">
@@ -93,8 +96,8 @@ $ini_user = mb_substr($username, 0, 1);
                 <p><?= nl2br($descr) ?></p>
             </div>
 
-            <!-- Card venditore -->
-            <div class="seller-card">
+            <!-- Card venditore (cliccabile -> profilo pubblico) -->
+            <a href="./profilo_utente.php?id=<?= (int)$row['id_utente_owner'] ?>" class="seller-card" style="text-decoration: none;">
                 <div class="seller-avatar"><?= $ini_user ?></div>
                 <div>
                     <div class="seller-name">@<?= $username ?></div>
@@ -102,7 +105,7 @@ $ini_user = mb_substr($username, 0, 1);
                         <?= $indirizzo ?> · <?= $anno ?>°
                     </div>
                 </div>
-            </div>
+            </a>
 
             <!-- Form contatta venditore -->
             <?php

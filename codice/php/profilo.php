@@ -44,6 +44,27 @@ $count_stmt->close();
         <div class="alert-success" style="margin-bottom: 16px;">Profilo aggiornato con successo!</div>
     <?php endif; ?>
 
+    <?php if (isset($_GET['msg'])): ?>
+        <div class="err" style="margin-bottom: 16px;">
+            <?php
+            switch ($_GET['msg']) {
+                case 'passwordSbagliata':
+                    echo "Password attuale errata.";
+                    break;
+                case 'passwordMismatch':
+                    echo "La nuova password non corrisponde alla conferma.";
+                    break;
+                case 'duplicato':
+                    echo "Username o email gia' usati da un altro utente.";
+                    break;
+                case 'campiVuoti':
+                    echo "Compila tutti i campi obbligatori.";
+                    break;
+            }
+            ?>
+        </div>
+    <?php endif; ?>
+
     <div class="profile-card">
 
         <div class="profile-top">
@@ -107,8 +128,40 @@ $count_stmt->close();
                     <span>Email</span>
                     <input type="email" name="email" value="<?= $utente['email'] ?>" required>
                 </label>
+                <label class="field">
+                    <span>Nome</span>
+                    <input type="text" name="nome" value="<?= $utente['nome'] ?>" required>
+                </label>
+                <label class="field">
+                    <span>Cognome</span>
+                    <input type="text" name="cognome" value="<?= $utente['cognome'] ?>" required>
+                </label>
                 <label class="field field-full">
-                    <span>Nuova password</span>
+                    <span>Scuola</span>
+                    <select name="nome_scuola" required>
+                        <?php foreach (['ITIS M. Del Pozzo','Liceo Peano','ITES Bonelli'] as $s): ?>
+                            <option value="<?= $s ?>" <?= $utente['nome_scuola'] === $s ? 'selected' : '' ?>><?= $s ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Anno scolastico</span>
+                    <select name="anno_scuola" required>
+                        <?php foreach ([1,2,3,4,5] as $a): ?>
+                            <option value="<?= $a ?>" <?= (int)$utente['anno_scuola'] === $a ? 'selected' : '' ?>><?= $a ?>°</option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Indirizzo</span>
+                    <select name="indirizzo" required>
+                        <?php foreach (['robotica','informatica','elettronica','meccanica','chimica'] as $i): ?>
+                            <option value="<?= $i ?>" <?= $utente['indirizzo'] === $i ? 'selected' : '' ?>><?= ucfirst($i) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label class="field field-full">
+                    <span>Nuova password (opzionale)</span>
                     <input type="password" name="nuova_password" placeholder="Lascia vuoto per non cambiarla">
                 </label>
                 <label class="field field-full">

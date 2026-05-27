@@ -73,6 +73,16 @@ $tot = $result->num_rows;
                     </div>
 
                     <div class="list-actions">
+                        <?php if ((int)$annuncio['status'] === 1): ?>
+                            <a class="btn btn-ghost btn-sm" href="./toggle_venduto.php?id=<?= $annuncio['id_prodotto'] ?>"
+                               onclick="return confirm('Segnare questo annuncio come venduto?');">
+                                Segna venduto
+                            </a>
+                        <?php else: ?>
+                            <a class="btn btn-ghost btn-sm" href="./toggle_venduto.php?id=<?= $annuncio['id_prodotto'] ?>">
+                                Riattiva
+                            </a>
+                        <?php endif; ?>
                         <a class="btn btn-ghost btn-sm" href="./modifica_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>">Modifica</a>
                         <a class="btn btn-ghost btn-sm btn-warn"
                             href="./elimina_annuncio.php?id=<?= $annuncio['id_prodotto'] ?>"

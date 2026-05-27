@@ -21,9 +21,10 @@ if ($q !== '') {
          JOIN utenti u ON p.id_utente_owner = u.id_utente
          WHERE p.status = 1
            AND p.nome_prodotto LIKE ?
+           OR p.descrizione LIKE ?
          ORDER BY p.data_pubblicazione DESC"
     );
-    $stmt->bind_param("s", $like);
+    $stmt->bind_param("ss", $like,$like);
     $stmt->execute();
     $result = $stmt->get_result();
     $tot    = $result->num_rows;
