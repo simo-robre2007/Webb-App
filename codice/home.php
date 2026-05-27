@@ -53,7 +53,7 @@ if (isset($_SESSION['id_utente'])) {
 
     <section class="hero">
         <div class="hero-text">
-            <span class="hero-eyebrow">Ciao <?= $_SESSION['nome'] ?? 'studente' ?></span>
+            <span class="hero-eyebrow">Ciao <?= h($_SESSION['nome'] ?? 'studente') ?></span>
             <h1>Cosa cerchi oggi?</h1>
             <p><?= $tot ?> annunci attivi<?= $cat_attiva !== '' ? " in <strong>$cat_attiva</strong>" : '' ?>.</p>
         </div>
@@ -94,7 +94,7 @@ if (isset($_SESSION['id_utente'])) {
                             if (file_exists($foto)):
                             ?>
                                 <img src="/codice/img/prodotti/<?= $id_p ?>/1.png"
-                                     alt="<?= $prodotto['nome_prodotto'] ?>">
+                                     alt="<?= h($prodotto['nome_prodotto']) ?>">
                             <?php else: ?>
                                 <span class="prod-vis-fallback">
                                     <?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?>
@@ -103,13 +103,13 @@ if (isset($_SESSION['id_utente'])) {
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="card-title"><?= $prodotto['nome_prodotto'] ?></div>
+                        <div class="card-title"><?= h($prodotto['nome_prodotto']) ?></div>
                         <div class="card-price">€<?= number_format($prodotto['prezzo'], 0) ?></div>
                         <?php if (!empty($prodotto['condizione'])): ?>
                             <span class="cond-tag cond-tag-sm" style="align-self:flex-start; margin-top:4px;"><?= $prodotto['condizione'] ?></span>
                         <?php endif; ?>
                         <div class="card-meta">
-                            <span class="card-seller">@<?= $prodotto['username'] ?></span>
+                            <span class="card-seller">@<?= h($prodotto['username']) ?></span>
                             <span class="card-school">
                                 <?= ucfirst($prodotto['indirizzo']) ?>
                                 · <?= (int)$prodotto['anno_scuola'] ?>°

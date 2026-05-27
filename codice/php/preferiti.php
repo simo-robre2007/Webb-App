@@ -49,20 +49,20 @@ $tot = $result->num_rows;
                             <div class="prod-vis">
                                 <?php $foto = DIR_BASE . "img/prodotti/$id_p/1.png"; ?>
                                 <?php if (file_exists($foto)): ?>
-                                    <img src="/codice/img/prodotti/<?= $id_p ?>/1.png" alt="<?= $prodotto['nome_prodotto'] ?>">
+                                    <img src="/codice/img/prodotti/<?= $id_p ?>/1.png" alt="<?= h($prodotto['nome_prodotto']) ?>">
                                 <?php else: ?>
                                     <span class="prod-vis-fallback"><?= mb_substr($prodotto['nome_prodotto'], 0, 1) ?></span>
                                 <?php endif; ?>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card-title"><?= $prodotto['nome_prodotto'] ?></div>
+                            <div class="card-title"><?= h($prodotto['nome_prodotto']) ?></div>
                             <div class="card-price">€<?= number_format($prodotto['prezzo'], 0) ?></div>
                             <?php if (!empty($prodotto['condizione'])): ?>
                                 <span class="cond-tag cond-tag-sm" style="align-self:flex-start; margin-top:4px;"><?= $prodotto['condizione'] ?></span>
                             <?php endif; ?>
                             <div class="card-meta">
-                                <span class="card-seller">@<?= $prodotto['username'] ?></span>
+                                <span class="card-seller">@<?= h($prodotto['username']) ?></span>
                                 <span class="card-school"><?= ucfirst($prodotto['indirizzo']) ?> · <?= (int)$prodotto['anno_scuola'] ?>°</span>
                             </div>
                         </div>

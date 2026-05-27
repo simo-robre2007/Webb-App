@@ -10,6 +10,10 @@ if (!isset($_SESSION['id_utente'])) {
 $id_utente = (int)$_SESSION['id_utente'];
 $id_prodotto = (int)($_GET['id'] ?? 0);
 
+// Limito la lunghezza dei testi
+$_POST['nome_prodotto'] = limitaLunghezza($_POST['nome_prodotto'] ?? '', 100);
+$_POST['descrizione']   = limitaLunghezza($_POST['descrizione']   ?? '', 1000);
+
 // Validazione categoria
 $categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
 $categoria = $_POST['categoria'] ?? '';

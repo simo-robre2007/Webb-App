@@ -58,15 +58,15 @@ function inviaMailBrevo($to_email, $subject, $html_body) {
     return false;
 }
 
-// Recupero dati dal form
-$user      = $_POST['user'] ?? '';
-$nome      = $_POST['nome'] ?? '';
-$cognome   = $_POST['cognome'] ?? '';
-$email     = $_POST['email'] ?? '';
+// Recupero dati dal form (con limiti di lunghezza per evitare abuse)
+$user      = limitaLunghezza($_POST['user']        ?? '', 30);
+$nome      = limitaLunghezza($_POST['nome']        ?? '', 30);
+$cognome   = limitaLunghezza($_POST['cognome']     ?? '', 30);
+$email     = limitaLunghezza($_POST['email']       ?? '', 100);
 $password  = $_POST['password'] ?? '';
-$scuola    = $_POST['nome_scuola'] ?? '';
-$anno      = $_POST['anno_scuola'] ?? '';
-$indirizzo = $_POST['indirizzo'] ?? '';
+$scuola    = limitaLunghezza($_POST['nome_scuola'] ?? '', 50);
+$anno      = (int)($_POST['anno_scuola'] ?? 0);
+$indirizzo = limitaLunghezza($_POST['indirizzo']   ?? '', 30);
 
 // Controllo se l'utente esiste già
 $stmt = $conn->prepare("SELECT id_utente FROM utenti WHERE email = ? OR username = ?");

@@ -59,8 +59,8 @@ $tot = $result->num_rows;
                     </a>
 
                     <div class="list-body">
-                        <div class="list-title"><?= $annuncio['nome_prodotto'] ?></div>
-                        <div class="list-desc"><?= $annuncio['descrizione'] ?? '' ?></div>
+                        <div class="list-title"><?= h($annuncio['nome_prodotto']) ?></div>
+                        <div class="list-desc"><?= h($annuncio['descrizione'] ?? '') ?></div>
                         <div class="list-meta">
                             <span class="list-price">€<?= number_format($annuncio['prezzo'], 0) ?></span>
                             <span class="dot">·</span>

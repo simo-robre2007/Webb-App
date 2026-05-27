@@ -17,8 +17,8 @@ if (!isset($_SESSION['id_utente'])) {
 
 $id_buyer    = (int)$_SESSION['id_utente'];
 $id_prodotto = (int)($_POST['id_prodotto'] ?? 0);
-$oggetto     = trim($_POST['oggetto'] ?? '');
-$messaggio   = trim($_POST['messaggio'] ?? '');
+$oggetto     = limitaLunghezza($_POST['oggetto']   ?? '', 200);
+$messaggio   = limitaLunghezza($_POST['messaggio'] ?? '', 2000);
 
 // 2. Validazione base
 if ($id_prodotto <= 0 || $oggetto === '' || $messaggio === '') {

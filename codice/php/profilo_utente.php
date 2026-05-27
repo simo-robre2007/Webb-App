@@ -56,7 +56,7 @@ $recensioni = $rec_stmt->get_result();
 
     <header class="page-head">
         <div>
-            <h1>Profilo di @<?= $u['username'] ?></h1>
+            <h1>Profilo di @<?= h($u['username']) ?></h1>
             <p><?= $count_ann ?> annunci · <?= $count_rec ?> recensioni</p>
         </div>
     </header>
@@ -69,12 +69,12 @@ $recensioni = $rec_stmt->get_result();
         <div class="profile-top">
             <div class="profile-avatar"><?= mb_substr($u['username'], 0, 1) ?></div>
             <div class="profile-id">
-                <h2>@<?= $u['username'] ?></h2>
-                <p><?= $u['nome'] ?> <?= $u['cognome'] ?></p>
+                <h2>@<?= h($u['username']) ?></h2>
+                <p><?= h($u['nome']) ?> <?= h($u['cognome']) ?></p>
                 <div class="profile-tags">
-                    <span class="tag tag-primary"><?= ucfirst($u['indirizzo']) ?></span>
+                    <span class="tag tag-primary"><?= h(ucfirst($u['indirizzo'])) ?></span>
                     <span class="tag"><?= (int)$u['anno_scuola'] ?>° anno</span>
-                    <span class="tag"><?= $u['nome_scuola'] ?></span>
+                    <span class="tag"><?= h($u['nome_scuola']) ?></span>
                 </div>
             </div>
         </div>
@@ -89,9 +89,9 @@ $recensioni = $rec_stmt->get_result();
                 <?php while ($r = $recensioni->fetch_assoc()): ?>
                     <li class="list-row" style="grid-template-columns: 1fr;">
                         <div>
-                            <strong>@<?= $r['username'] ?></strong>
-                            <span class="muted" style="margin-left: 8px; font-size: 12px;"><?= $r['nome'] ?></span>
-                            <p style="margin-top: 6px;"><?= nl2br($r['recensione']) ?></p>
+                            <strong>@<?= h($r['username']) ?></strong>
+                            <span class="muted" style="margin-left: 8px; font-size: 12px;"><?= h($r['nome']) ?></span>
+                            <p style="margin-top: 6px;"><?= nl2br(h($r['recensione'])) ?></p>
                         </div>
                     </li>
                 <?php endwhile; ?>
@@ -106,7 +106,7 @@ $recensioni = $rec_stmt->get_result();
                 <label class="field">
                     <span>Il tuo commento</span>
                     <textarea name="recensione" rows="4"
-                              placeholder="Com'e' andata la trattativa con @<?= $u['username'] ?>?"
+                              placeholder="Com'e' andata la trattativa con @<?= h($u['username']) ?>?"
                               required></textarea>
                 </label>
                 <button type="submit" class="btn btn-primary">Invia recensione</button>

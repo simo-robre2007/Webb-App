@@ -10,17 +10,17 @@ if (!isset($_SESSION['id_utente'])) {
 
 $id_utente = (int)$_SESSION['id_utente'];
 
-// 2. Recupero campi dal form
-$username           = trim($_POST['username'] ?? '');
-$email              = trim($_POST['email'] ?? '');
-$nome               = trim($_POST['nome'] ?? '');
-$cognome            = trim($_POST['cognome'] ?? '');
-$nome_scuola        = trim($_POST['nome_scuola'] ?? '');
+// 2. Recupero campi dal form (con limite di lunghezza per evitare abuse)
+$username           = limitaLunghezza($_POST['username']    ?? '', 30);
+$email              = limitaLunghezza($_POST['email']       ?? '', 100);
+$nome               = limitaLunghezza($_POST['nome']        ?? '', 30);
+$cognome            = limitaLunghezza($_POST['cognome']     ?? '', 30);
+$nome_scuola        = limitaLunghezza($_POST['nome_scuola'] ?? '', 50);
 $anno_scuola        = (int)($_POST['anno_scuola'] ?? 0);
-$indirizzo          = trim($_POST['indirizzo'] ?? '');
-$nuova_password     = $_POST['nuova_password'] ?? '';
+$indirizzo          = limitaLunghezza($_POST['indirizzo']   ?? '', 30);
+$nuova_password     = $_POST['nuova_password']    ?? '';
 $conferma_password  = $_POST['conferma_password'] ?? '';
-$password_attuale   = $_POST['password_attuale'] ?? '';
+$password_attuale   = $_POST['password_attuale']  ?? '';
 
 // 3. Validazione base: campi obbligatori non vuoti
 if ($username === '' || $email === '' || $nome === '' || $cognome === '' ||

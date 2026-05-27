@@ -8,6 +8,10 @@ if (!isset($_SESSION['id_utente'])) {
     exit;
 }
 
+// Limito la lunghezza dei testi per evitare flood del DB
+$_POST['nome_prodotto'] = limitaLunghezza($_POST['nome_prodotto'] ?? '', 100);
+$_POST['descrizione']   = limitaLunghezza($_POST['descrizione']   ?? '', 1000);
+
 // Validazione categoria
 $categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
 $categoria = $_POST['categoria'] ?? '';

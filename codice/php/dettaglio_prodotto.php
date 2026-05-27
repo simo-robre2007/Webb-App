@@ -28,14 +28,15 @@ if (!$row) {
     exit;
 }
 
-$nome = ($row['nome_prodotto']);
-$prezzo = number_format((float)$row['prezzo'], 2, ',', '.'); //quante cifre decimali mostrare | separatore decimale | separatore delle migliaia
-$descr = ($row['descrizione']);
-$data_pub = date('d/m/Y', strtotime($row['data_pubblicazione'])); //converte quella stringa in un numero | riconverte il timestamp in stringa leggibile
-$username = ($row['username']);
-$email = ($row['email']); 
-$indirizzo = ($row['indirizzo']);
-$anno = ($row['anno_scuola']);
+// h() = htmlspecialchars (helper definito in db_config.php) per prevenire XSS
+$nome = h($row['nome_prodotto']);
+$prezzo = number_format((float)$row['prezzo'], 2, ',', '.');
+$descr = h($row['descrizione']);
+$data_pub = date('d/m/Y', strtotime($row['data_pubblicazione']));
+$username = h($row['username']);
+$email = h($row['email']);
+$indirizzo = h($row['indirizzo']);
+$anno = (int)$row['anno_scuola'];
 $iniziale = mb_substr($nome, 0, 1); //funzione che taglia una stringa, sicura con caratteri accentati | parti dal carattere in posizione 0 |  prendi solo 1 carattere
 $ini_user = mb_substr($username, 0, 1);
 ?>
@@ -76,7 +77,7 @@ $ini_user = mb_substr($username, 0, 1);
     
         <div class="product-info">
             <?php if (!empty($row['condizione'])): ?>
-                <span class="cond-tag">Condizione: <?= $row['condizione'] ?></span>
+                <span class="cond-tag">Condizione: <?= h($row['condizione']) ?></span>
             <?php endif; ?>
             <h1><?= $nome ?></h1>
 

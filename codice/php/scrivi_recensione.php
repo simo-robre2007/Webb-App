@@ -10,7 +10,7 @@ if (!isset($_SESSION['id_utente'])) {
 
 $id_scrive  = (int)$_SESSION['id_utente'];
 $id_riceve  = (int)($_POST['id_utente_riceve'] ?? 0);
-$testo      = trim($_POST['recensione'] ?? '');
+$testo      = limitaLunghezza($_POST['recensione'] ?? '', 500);
 
 // Non puoi recensire te stesso o lasciare testo vuoto
 if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '') {
