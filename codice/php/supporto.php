@@ -4,17 +4,18 @@ include('../conf/db_config.php');
 
 // Determina la sezione attiva (default: funzionamento)
 $sezione = $_GET['sez'] ?? 'funzionamento';
-$sezioni_valide = ['funzionamento', 'regolamento', 'privacy', 'contatti'];
+$sezioni_valide = ['funzionamento', 'regolamento', 'privacy', 'chi_siamo'];
+
 if (!in_array($sezione, $sezioni_valide)) {
     $sezione = 'funzionamento';
 }
-
+?>
 
 <div class="support-page">
     <header class="page-head">
         <div>
             <h1>Centro Supporto</h1>
-            <p>Trova risposte alle tue domande o contatta lo staff di SwappITIS.</p>
+            <p>Tutto quello che devi sapere su SwappITIS.</p>
         </div>
     </header>
 
@@ -29,8 +30,8 @@ if (!in_array($sezione, $sezioni_valide)) {
             <a href="supporto.php?sez=privacy" class="nav-tab <?= $sezione === 'privacy' ? 'active' : '' ?>">
                 🔒 Privacy Policy
             </a>
-            <a href="supporto.php?sez=contatti" class="nav-tab <?= $sezione === 'contatti' ? 'active' : '' ?>">
-                ✉️ Contatta lo Staff
+            <a href="supporto.php?sez=chi_siamo" class="nav-tab <?= $sezione === 'chi_siamo' ? 'active' : '' ?>">
+                👋 Chi siamo
             </a>
         </aside>
 
@@ -40,62 +41,53 @@ if (!in_array($sezione, $sezioni_valide)) {
                 <h2>Come funziona SwappITIS?</h2>
                 <p class="lead">SwappITIS è il mercatino a km zero pensato esclusivamente per gli studenti del nostro istituto.</p>
                 
-                <h3>1. Crea un annuncio</h3>
-                <p>Hai libri dell'anno scorso, una calcolatrice che non usi più o uno zaino ancora in ottimo stato? Clicca su "Crea annuncio", scatta una foto in formato PNG, inserisci un prezzo onesto e seleziona la categoria corretta.</p>
+                <h3>1. Pubblica il tuo annuncio</h3>
+                <p>Hai libri dell'anno scorso, una calcolatrice che non usi più o appunti preziosi? Clicca sul pulsante per creare un annuncio, scatta una foto chiara (in formato PNG), scegli un prezzo onesto e seleziona la categoria.</p>
 
-                <h3>2. Fatti contattare</h3>
-                <p>I tuoi compagni di scuola vedranno il tuo annuncio nella pagina di ricerca. Se sono interessati, potranno vedere il tuo account e cercarti direttamente nei corridoi della scuola o tramite i contatti previsti per concludere l'affare.</p>
+                <h3>2. Trova un accordo</h3>
+                <p>I tuoi compagni vedranno il tuo annuncio nella bacheca. Potranno vedere il tuo username, il tuo anno e il tuo indirizzo di studio per capire facilmente dove trovarti (ad esempio durante la ricreazione o al cambio dell'ora).</p>
 
-                <h3>3. Consegna a mano e Status</h3>
-                <p>Vi incontrate a scuola durante la ricreazione o prima delle lezioni, scambiate l'oggetto e ricevi il pagamento. Una volta venduto, ricordati di andare su "I miei annunci" e cliccare su "Modifica" per impostare lo stato del prodotto su <strong>Venduto</strong>.</p>
+                <h3>3. Scambio a mano</h3>
+                <p>Nessuna spedizione, nessuna commissione. Vi incontrate a scuola, controllate l'oggetto e fate lo scambio in contanti. Una volta venduto, ricordati di aggiornare il tuo annuncio impostandolo su <strong>Venduto</strong> dalla tua area personale.</p>
             <?php endif; ?>
 
             <?php if ($sezione === 'regolamento'): ?>
                 <h2>Regolamento della Community</h2>
-                <p>Per garantire una convivenza civile e sicura all'interno dell'istituto, tutti gli utenti devono rispettare le seguenti regole:</p>
+                <p>Per mantenere un ambiente sicuro e utile per tutti, ti chiediamo di rispettare queste semplici regole scolastiche:</p>
                 
                 <ul class="support-list">
-                    <li><strong>Solo materiale scolastico:</strong> È consentito vendere esclusivamente libri, dispense, cancelleria, dispositivi elettronici per lo studio (PC, calcolatrici, tablet) o abbigliamento della scuola.</li>
-                    <li><strong>Prezzi onesti:</strong> SwappITIS nasce per aiutarci a vicenda. Evita speculazioni o prezzi superiori al valore commerciale del bene.</li>
-                    <li><strong>Comportamento rispettoso:</strong> Gli incontri per lo scambio devono avvenire nel rispetto del regolamento d'istituto. Comportamenti scorretti verranno segnalati alla presidenza con conseguente ban permanente dalla piattaforma.</li>
-                    <li><strong>Foto reali:</strong> È vietato caricare immagini finte, offensive o non corrispondenti al prodotto reale.</li>
+                    <li><strong>Solo materiale scolastico:</strong> È consentito scambiare esclusivamente libri, dispense, strumenti per il disegno, calcolatrici, PC, tablet o abbigliamento scolastico/sportivo.</li>
+                    <li><strong>Prezzi equi:</strong> Questa piattaforma nasce per aiutarci a vicenda e risparmiare. Non sono ammesse speculazioni o vendite a scopo di lucro eccessivo.</li>
+                    <li><strong>Rispetto reciproco:</strong> Gli scambi devono avvenire senza disturbare le lezioni. Qualsiasi comportamento scorretto, truffa o linguaggio offensivo comporterà l'esclusione dalla piattaforma.</li>
+                    <li><strong>Nessun oggetto vietato:</strong> È severamente vietato pubblicare annunci di oggetti illegali, pericolosi o non conformi al regolamento d'istituto.</li>
                 </ul>
             <?php endif; ?>
 
             <?php if ($sezione === 'privacy'): ?>
                 <h2>Privacy Policy</h2>
-                <p>La tua privacy è importante. Trattiamo i tuoi dati nel rispetto delle normative vigenti all'interno della nostra scuola.</p>
+                <p>La trasparenza è fondamentale. Ecco come gestiamo i tuoi dati all'interno della scuola.</p>
                 
                 <h3>Quali dati raccogliamo?</h3>
-                <p>Raccogliamo il tuo username, il tuo indirizzo di specializzazione/indirizzo di studio e il tuo anno scolastico per permettere agli acquirenti di capire in quale plesso o classe rintracciarti più facilmente.</p>
+                <p>Per farti utilizzare SwappITIS salviamo solo le informazioni strettamente necessarie: il tuo username, il tuo anno di corso, l'indirizzo di specializzazione e, ovviamente, gli annunci che pubblichi.</p>
 
-                <h3>Condivisione dei dati</h3>
-                <p>I tuoi dati non saranno mai venduti a terzi o utilizzati per scopi pubblicitari. Rimangono all'interno del database sicuro del container cloud e sono visibili solo agli utenti registrati alla piattaforma.</p>
+                <h3>Chi può vedere i miei dati?</h3>
+                <p>I tuoi dati sono visibili solo agli altri studenti registrati e loggati sulla piattaforma. Nessuna informazione è indicizzata su Google o visibile all'esterno della scuola.</p>
+
+                <h3>I tuoi dati sono al sicuro</h3>
+                <p>Non vendiamo i tuoi dati a terzi e non li usiamo per mandarti pubblicità. Il database è ospitato su server sicuri e puoi richiedere l'eliminazione del tuo account e di tutti i tuoi annunci in qualsiasi momento contattando gli amministratori.</p>
             <?php endif; ?>
 
-            <?php if ($sezione === 'contatti'): ?>
-                <h2>Contatta lo Staff</h2>
-                <p>Qualcosa non funziona o vuoi segnalare un comportamento scorretto? Invia un messaggio direttamente agli amministratori dello studentato.</p>
+            <?php if ($sezione === 'chi_siamo'): ?>
+                <h2>Chi siamo</h2>
+                <p class="lead">Un progetto fatto da studenti, per gli studenti.</p>
+                
+                <p>SwappITIS nasce da un'idea semplice: ogni anno sprechiamo soldi per comprare materiale nuovo, mentre gli armadietti e gli zaini dei nostri compagni più grandi sono pieni di libri e strumenti in perfette condizioni che non vengono più usati.</p>
 
-                <?php if ($messaggio_inviato): ?>
-                    <div class="support-success">
-                        🎉 <strong>Messaggio inviato con successo!</strong> Lo staff prenderà in carico la tua richiesta il prima possibile.
-                    </div>
-                <?php endif; ?>
+                <h3>Il nostro obiettivo</h3>
+                <p>Vogliamo promuovere l'economia circolare all'interno della nostra scuola. Riutilizzare un libro o un compasso non fa bene solo al portafoglio, ma anche all'ambiente, riducendo gli sprechi e la carta.</p>
 
-                <form class="support-form" method="POST" action="supporto.php?sez=contatti">
-                    <label class="field">
-                        <span>Oggetto della richiesta</span>
-                        <input type="text" name="oggetto" placeholder="Es. Segnalazione bug, Problema caricamento foto..." required>
-                    </label>
-
-                    <label class="field">
-                        <span>Il tuo messaggio</span>
-                        <textarea name="messaggio" rows="6" placeholder="Descrivi qui dettagliatamente la tua richiesta..." required></textarea>
-                    </label>
-
-                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Invia Segnalazione</button>
-                </form>
+                <h3>Unisciti a noi</h3>
+                <p>Che tu stia cercando di recuperare qualche soldo dal vecchio zaino o che tu abbia bisogno del libro di matematica a metà prezzo, sei nel posto giusto. Fai girare la voce e aiutaci a far crescere la community!</p>
             <?php endif; ?>
 
         </main>

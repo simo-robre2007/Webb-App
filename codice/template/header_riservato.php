@@ -43,9 +43,17 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
             </button>
         </form>
 
-        <button class="hamburger-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+        <button class="hamburger-btn" aria-label="Menu" onclick="event.stopPropagation(); document.body.classList.toggle('menu-open')">
             <span></span><span></span><span></span>
         </button>
+        <script>
+            // Chiude il menu hamburger quando si clicca fuori
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.hamburger-btn') && !e.target.closest('.nav-links')) {
+                    document.body.classList.remove('menu-open');
+                }
+            });
+        </script>
 
         <nav class="nav-links">
             <a class="nav-link" href="/codice/home.php">Home</a>
@@ -57,6 +65,16 @@ $_iniziale_avatar = strtoupper(mb_substr($_SESSION['username'] ?? 'U', 0, 1));
             </a>
             <a class="nav-link nav-link-quiet" href="/index.php">Esci</a>
         </nav>
+
+        <div class="footer-col links-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="/codice/supporto.php?sez=funzionamento">Come funziona</a></li>
+                <li><a href="/codice/supporto.php?sez=regolamento">Regolamento</a></li>
+                <li><a href="/codice/supporto.php?sez=privacy">Privacy Policy</a></li>
+                <li><a href="/codice/supporto.php?sez=chi_siamo">Chi siamo</a></li>
+            </ul>
+        </div>
     </div>
 </header>
 
