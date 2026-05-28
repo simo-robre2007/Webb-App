@@ -31,7 +31,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 ---
 
 ## Requisiti Aggiuntivi *(opzionali / futuri)*
-- **Notifiche** — avvisi per nuove interazioni sugli annunci 
 - **Trattative via mail** — acquirente e venditore si accordano tramite mail istituzionale
 
 ---
@@ -66,14 +65,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | data_pubblicazione | DATE |
 | status | INT (`0` = venduto, `1` = disponibile) |
 
-### Tabella `transazioni`
-| Campo | Tipo |
-|---|---|
-| id_transazione | INT (PK) |
-| id_utente_compra | INT (FK) |
-| id_utente_vende | INT (FK) |
-| id_prodotto | INT (FK) |
-
 ### Tabella `recensioni`
 | Campo | Tipo |
 |---|---|
@@ -88,6 +79,11 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 |---|---|
 | id_utente | INT (FK) |
 | id_prodotto | INT (FK) |
+
+> **Nota**: la tabella `transazioni` è stata eliminata. Su SwappITIS lo scambio
+> avviene **dal vivo a scuola** (prodotto + contanti a mano), senza pagamenti in
+> piattaforma, quindi non c'è nessuna transazione da tracciare nel database.
+> La fiducia tra utenti è gestita tramite le **recensioni a stelle**.
 
 
 ---
@@ -131,47 +127,45 @@ Swappitis89!
 - **Counter dinamici** nell'index (studenti / annunci / scuole)
 - **Responsive**: hamburger menu mobile, search button circolare, filter bar scrollabile
 - Design SwappITIS applicato a tutte le pagine
-
----
-
-# 🚨 OPERAZIONI DA FARE SU RAILWAY (DB)
-
-Prima di pushare gli ultimi cambiamenti, eseguire sul DB MySQL di Railway:
-
-```sql
--- Condizione prodotti (Nuovo/Ottimo/Buono/Discreto)
-ALTER TABLE prodotti ADD COLUMN condizione VARCHAR(20) DEFAULT NULL;
-
--- Voto a stelle nelle recensioni (1-5)
-ALTER TABLE recensioni ADD COLUMN voto INT DEFAULT 5;
-```
-
-Senza queste colonne i relativi form falliscono.
-Per popolare la condizione dei prodotti esistenti, basta entrare in "Modifica" e selezionarla.
-
+- **Ricerca avanzata**: cercare anche nella descrizione (in corso, lo fa un compagno)
+- **Sistema rating numerico** nelle recensioni (per ora solo testo)
 ---
 
 # 🔍 Funzionalità future (priorità bassa)
 
-- **Ricerca avanzata**: cercare anche nella descrizione (in corso, lo fa un compagno)
-- **Pagina venduti separata**: per ora i venduti restano in "I tuoi annunci" con etichetta "Venduto"
-- **Cronologia transazioni**: tracciare chi ha comprato cosa (richiede flusso di acquisto in-app)
-- **Sistema rating numerico** nelle recensioni (per ora solo testo)
 
 ---
 
 # 🔒 Note di sicurezza
 
-Per semplicità non abbiamo usato `htmlspecialchars()` nelle stampe. Per un progetto in produzione vero, tutti gli output di valori dal DB o dagli utenti andrebbero protetti contro attacchi XSS. Per il progetto scolastico va bene così.
+Misure di sicurezza implementate nel progetto:
+
+### Protezione dati e accessi
+- **Password hashate** con bcrypt (`password_hash` / `password_verify`), mai in chiaro
+- **Prepared statements** in tutte le query → protezione da SQL injection
+- **Check di login** su tutti gli endpoint sensibili
+- **Check di ownership**: un utente puo' modificare/eliminare solo i propri annunci
+- **Verifica email istituzionale** (`@itiscuneo.edu.it`) + conferma via token alla registrazione
+- **Session regeneration** al login → anti session-fixation
+
+### Protezione XSS e input
+- **Funzione `h()`** (`htmlspecialchars`) su tutti gli output di dati scritti dagli utenti (nome prodotto, descrizione, username, recensioni, ecc.) → anti Cross-Site Scripting
+- **Funzione `limitaLunghezza()`** sui campi di testo → anti-flood del DB
+- **Validazione** di categoria, condizione, voto (range 1-5) lato server
+
+### Cookie e header HTTP (in `db_config.php`)
+- Cookie di sessione `HttpOnly` + `Secure` + `SameSite=Strict`
+- Header `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`
+
+### Credenziali
+- Tutte le credenziali (DB, Brevo API) in **variabili d'ambiente** Railway, mai nel codice
+
+### Aree di gestione
+- `gestione_immagini.php` accessibile **solo agli admin** (`status = 2`)
+
+### Possibili miglioramenti futuri (non implementati)
+- Token CSRF nei form
+- Rate limiting su login (anti brute-force)
+- Funzioni GDPR: elimina account / esporta dati
 
 ---
-
-
-
-
-
-
-
-
-allora ho provato ad aggiungere le recensioni, ma noi quando avevamo creato la tabella recensioni all'inizio avevamo messo che erano da utente a utente, quindi ora recensisci il venditore non il prodotto, secondo me va anche bene, dato che non siamo come amazon che vende il prodotto piu volte ma son cose singole. quindi bho secondo me va bene cosi, se il venditore è affidabile ti fidi. Ti va bene?
-si ci sta, bisogna solo creare una nuova colonna  scisi ho gia il comando ora lo faccio :) top

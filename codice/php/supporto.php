@@ -47,8 +47,15 @@ if (!in_array($sezione, $sezioni_valide)) {
                 <h3>2. Trova un accordo</h3>
                 <p>I tuoi compagni vedranno il tuo annuncio nella bacheca. Potranno vedere il tuo username, il tuo anno e il tuo indirizzo di studio per capire facilmente dove trovarti (ad esempio durante la ricreazione o al cambio dell'ora).</p>
 
-                <h3>3. Scambio a mano</h3>
-                <p>Nessuna spedizione, nessuna commissione. Vi incontrate a scuola, controllate l'oggetto e fate lo scambio in contanti. Una volta venduto, ricordati di aggiornare il tuo annuncio impostandolo su <strong>Venduto</strong> dalla tua area personale.</p>
+                <h3>3. Scambio a mano, di persona</h3>
+                <p>Su SwappITIS <strong>non si paga online</strong> e non ci sono commissioni: la piattaforma serve solo a far incontrare chi vende e chi compra. Una volta trovato l'accordo via email, vi vedete <strong>a scuola</strong> (durante la ricreazione, al cambio dell'ora o all'uscita), controllate l'oggetto dal vivo e vi scambiate <strong>prodotto e contanti direttamente a mano</strong>.</p>
+                <p>Questo significa che è tutto basato sulla <strong>fiducia tra studenti</strong>: niente carte di credito, niente dati di pagamento salvati, nessun rischio di truffe online.</p>
+
+                <h3>4. Lascia una recensione</h3>
+                <p>Dopo lo scambio, vai sul profilo della persona con cui hai trattato e <strong>lasciale una recensione con un voto da 1 a 5 stelle</strong>. Più recensioni positive ha un utente, più gli altri si fideranno di lui. È così che costruiamo una community sicura e affidabile.</p>
+
+                <h3>5. Segna come venduto</h3>
+                <p>Quando hai venduto un oggetto, ricordati di aggiornare l'annuncio impostandolo su <strong>Venduto</strong> dalla tua area personale, così sparisce dalla bacheca e non ricevi più messaggi.</p>
             <?php endif; ?>
 
             <?php if ($sezione === 'regolamento'): ?>
