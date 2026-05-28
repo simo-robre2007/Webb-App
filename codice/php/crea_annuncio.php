@@ -47,6 +47,7 @@ include('../conf/db_config.php');
                         <option value="Eventi">Eventi</option>
                         <option value="Scuola">Scuola</option>
                         <option value="Appunti">Appunti</option>
+                        <option value="Altro">Altro</option>
                     </select>
                 </label>
 

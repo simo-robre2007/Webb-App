@@ -134,7 +134,7 @@ Webb-App/
 | nome_prodotto | TEXT |
 | prezzo | DECIMAL |
 | descrizione | TEXT |
-| categoria | VARCHAR(30) — Elettronica / Libri / Vestiti / Giochi / Eventi / Scuola / Appunti |
+| categoria | VARCHAR(30) — Elettronica / Libri / Vestiti / Giochi / Eventi / Scuola / Appunti / Altro |
 | condizione | VARCHAR(20) — Nuovo / Ottimo / Buono / Discreto |
 | data_pubblicazione | DATE |
 | status | INT (`0` = venduto, `1` = disponibile) |

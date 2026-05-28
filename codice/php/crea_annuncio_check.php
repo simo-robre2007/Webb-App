@@ -20,7 +20,7 @@ if (!moderaTesto($_POST['nome_prodotto']) || !moderaTesto($_POST['descrizione'])
 }
 
 // Validazione categoria
-$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
+$categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti', 'Altro'];
 $categoria = $_POST['categoria'] ?? '';
 if (!in_array($categoria, $categorie_valide)) {
     $categoria = 'Scuola';

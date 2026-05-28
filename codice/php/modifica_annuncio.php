@@ -64,6 +64,7 @@ if (!$row) {
                         <option value="Eventi"    <?= $row['categoria'] === 'Eventi'    ? 'selected' : '' ?>>Eventi</option>
                         <option value="Scuola"    <?= $row['categoria'] === 'Scuola'    ? 'selected' : '' ?>>Scuola</option>
                         <option value="Appunti"    <?= $row['categoria'] === 'Appunti'    ? 'selected' : '' ?>>Appunti</option>
+                        <option value="Altro"    <?= $row['categoria'] === 'Altro'    ? 'selected' : '' ?>>Altro</option>
                     </select>
                 </label>
 
