@@ -66,10 +66,10 @@ include('../conf/db_config.php');
 <div>
                 <label class="field">
                     <span>Immagini dell'annuncio (max 3 immagini, max 10MB l'una)</span>
-                    <input type="file" name="immagini[]" multiple accept="image/png" required>
+                    <input type="file" name="immagini[]" multiple accept="image/png,image/jpeg,image/webp" required>
                 </label>
                 <p class="auth-fine" style="text-align:left; margin-top:12px;">
-                    Puoi selezionare più immagini contemporaneamente. Formato supportato: solo PNG.
+                    Puoi selezionare più immagini contemporaneamente. Formati supportati: PNG, JPG, WEBP.
                 </p>
             </div>
 

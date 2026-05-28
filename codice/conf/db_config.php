@@ -71,4 +71,29 @@ if (!function_exists('limitaLunghezza')) {
         return mb_substr(trim($str), 0, $max);
     }
 }
+
+/**
+ * Converte un'immagine caricata (JPEG / PNG / WEBP) in PNG e la salva.
+ * Ritorna true se è andata, false altrimenti.
+ * Così accettiamo più formati ma sul disco salviamo sempre .png
+ * (la visualizzazione cerca sempre 1.png / 2.png / 3.png).
+ */
+if (!function_exists('salvaImmaginePng')) {
+    function salvaImmaginePng($file_tmp, $destinazione) {
+        $info = getimagesize($file_tmp);   // legge il tipo REALE dal contenuto, non dall'estensione
+        if ($info === false) return false;
+
+        switch ($info['mime']) {
+            case 'image/jpeg': $img = imagecreatefromjpeg($file_tmp); break;
+            case 'image/png':  $img = imagecreatefrompng($file_tmp);  break;
+            case 'image/webp': $img = imagecreatefromwebp($file_tmp); break;
+            default: return false; // formato non supportato
+        }
+        if (!$img) return false;
+
+        $ok = imagepng($img, $destinazione);  // salva sempre come PNG
+        imagedestroy($img);
+        return $ok;
+    }
+}
 ?>

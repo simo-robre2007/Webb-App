@@ -66,7 +66,8 @@ function moderaImmagine(string $tmp): bool {
         CURLOPT_POST           => true,
         CURLOPT_TIMEOUT        => 20,
         CURLOPT_POSTFIELDS     => [
-            'media'      => new CURLFile($tmp, 'image/png'),
+            // rilevo il tipo reale dell'immagine invece di forzare image/png
+            'media'      => new CURLFile($tmp, mime_content_type($tmp) ?: 'image/jpeg'),
             'models'     => 'nudity,offensive,gore,weapon',  // aggiunto rilevamento armi
             'api_user'   => $user,
             'api_secret' => $secret,

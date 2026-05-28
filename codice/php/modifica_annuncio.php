@@ -101,7 +101,7 @@ if (!$row) {
                     </div>
 
                     <span>Nuove immagini (sostituisce le esistenti)</span>
-                    <input type="file" name="immagini[]" multiple accept="image/png">
+                    <input type="file" name="immagini[]" multiple accept="image/png,image/jpeg,image/webp">
                 </label>
             </div>
 

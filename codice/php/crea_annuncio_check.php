@@ -60,7 +60,7 @@ if ($stmt->execute()) {
 
             $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
 
-            if ($ext !== 'png') continue; // accettiamo solo .png
+            if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp'])) continue; // formati accettati
             if ($_FILES['immagini']['size'][$i] > 10 * 1024 * 1024) continue; // Max 10MB
 
             // Moderazione immagine: se non passa, cancello tutto e blocco
@@ -74,8 +74,10 @@ if ($stmt->execute()) {
                 exit;
             }
 
-            move_uploaded_file($tmp, $dir . $count . ".png");
-            $count++;
+            // Converte qualsiasi formato in PNG e salva come 1.png, 2.png...
+            if (salvaImmaginePng($tmp, $dir . $count . ".png")) {
+                $count++;
+            }
 
             if ($count > 3) break; // Massimo 3 immagini
         }
