@@ -58,7 +58,7 @@ function stelle($voto) {
 
 // Recupero recensioni ricevute con nome di chi le ha scritte
 $rec_stmt = $conn->prepare(
-    "SELECT r.recensione, r.voto, u.username, u.nome
+    "SELECT r.id_recensione, r.recensione, r.voto, r.id_utente_scrive, u.username, u.nome
      FROM recensioni r
      JOIN utenti u ON r.id_utente_scrive = u.id_utente
      WHERE r.id_utente_riceve = ?
@@ -118,13 +118,20 @@ include('../template/header_riservato.php');
         <?php else: ?>
             <ul class="list" style="margin-top: 12px;">
                 <?php while ($r = $recensioni->fetch_assoc()): ?>
-                    <li class="list-row" style="grid-template-columns: 1fr;">
+                    <li class="list-row" style="grid-template-columns: 1fr auto; align-items: center;">
                         <div>
                             <span class="rating-stars"><?= stelle($r['voto']) ?></span>
                             <strong style="margin-left: 8px;">@<?= h($r['username']) ?></strong>
                             <span class="muted" style="margin-left: 6px; font-size: 12px;"><?= h($r['nome']) ?></span>
                             <p style="margin-top: 6px;"><?= nl2br(h($r['recensione'])) ?></p>
                         </div>
+                        <?php if ((int)$r['id_utente_scrive'] === $id_loggato): ?>
+                            <a class="btn btn-ghost btn-sm btn-warn"
+                               href="./elimina_recensione.php?id=<?= (int)$r['id_recensione'] ?>"
+                               onclick="return confirm('Eliminare questa tua recensione?');">
+                               Elimina
+                            </a>
+                        <?php endif; ?>
                     </li>
                 <?php endwhile; ?>
             </ul>
