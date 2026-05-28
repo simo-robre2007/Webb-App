@@ -170,7 +170,7 @@ function stelleProfilo($voto) {
                 <label class="field field-full">
                     <span>Scuola</span>
                     <select name="nome_scuola" required>
-                        <?php foreach (['ITIS M. Del Pozzo'] as $s): ?>
+                        <?php foreach (['ITIS M. DelPozzo'] as $s): ?>
                             <option value="<?= $s ?>" <?= $utente['nome_scuola'] === $s ? 'selected' : '' ?>><?= $s ?></option>
                         <?php endforeach; ?>
                     </select>
