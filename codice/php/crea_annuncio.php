@@ -64,7 +64,7 @@ include('../conf/db_config.php');
 
 <div>
                 <label class="field">
-                    <span>Immagini dell'annuncio (max 3 immagini, max 5MB l'una)</span>
+                    <span>Immagini dell'annuncio (max 3 immagini, max 10MB l'una)</span>
                     <input type="file" name="immagini[]" multiple accept="image/png" required>
                 </label>
                 <p class="auth-fine" style="text-align:left; margin-top:12px;">

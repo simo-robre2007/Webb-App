@@ -61,7 +61,7 @@ if ($stmt->execute()) {
             $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
 
             if ($ext !== 'png') continue; // accettiamo solo .png
-            if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue; // Max 5MB
+            if ($_FILES['immagini']['size'][$i] > 10 * 1024 * 1024) continue; // Max 10MB
 
             // Moderazione immagine: se non passa, cancello tutto e blocco
             if (!moderaImmagine($tmp)) {

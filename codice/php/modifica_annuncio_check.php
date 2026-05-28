@@ -28,7 +28,7 @@ if (!empty($_FILES['immagini']['name'][0])) {
         if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
         $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
         if ($ext !== 'png') continue;
-        if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
+        if ($_FILES['immagini']['size'][$i] > 10 * 1024 * 1024) continue;
         if (!moderaImmagine($tmp)) {
             header("Location: ./modifica_annuncio.php?id=$id_prodotto&msg=immagineVietata");
             exit;
@@ -72,7 +72,7 @@ if (!empty($_FILES['immagini']['name'][0])) {
         if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
         $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
         if ($ext !== 'png') continue; // accettiamo solo .png
-        if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
+        if ($_FILES['immagini']['size'][$i] > 10 * 1024 * 1024) continue;
         move_uploaded_file($tmp, $dir . $count . ".png");
         $count++;
         if ($count > 3) break; // Massimo 3 immagini
