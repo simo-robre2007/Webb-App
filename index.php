@@ -73,6 +73,12 @@ $n_scuole = $res_scuole ? (int)$res_scuole->fetch_assoc()['tot'] : 0;
             if ($_GET['msg'] === 'registrato') {
                 echo '<div class="alert-success">Registrazione completata! Ora puoi accedere.</div>';
             }
+            if ($_GET['msg'] === 'accountEliminato') {
+                echo '<div class="alert-success">Account eliminato. Ci dispiace vederti andare via!</div>';
+            }
+            if ($_GET['msg'] === 'troppiTentativi') {
+                echo '<div class="err">Troppi tentativi di accesso falliti. Riprova tra qualche minuto.</div>';
+            }
         }
         ?>
 

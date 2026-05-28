@@ -83,6 +83,9 @@ function stelleProfilo($voto) {
                 case 'campiVuoti':
                     echo "Compila tutti i campi obbligatori.";
                     break;
+                case 'erroreElimina':
+                    echo "Errore durante l'eliminazione dell'account. Riprova.";
+                    break;
             }
             ?>
         </div>
@@ -231,6 +234,21 @@ function stelleProfilo($voto) {
         <?php else: ?>
             <p class="muted" style="margin-top: 8px;">Non hai ancora ricevuto recensioni.</p>
         <?php endif; ?>
+
+        <!-- ZONA PERICOLOSA: elimina account -->
+        <h3 style="margin-top: 28px; font-size: 18px; color: var(--secondary);">Elimina account</h3>
+        <p class="muted" style="margin-bottom: 10px;">
+            Eliminando l'account spariranno per sempre i tuoi annunci, le tue immagini, i preferiti e le recensioni. Operazione irreversibile.
+        </p>
+        <form action="../php/elimina_account.php" method="POST"
+              onsubmit="return confirm('Sei davvero sicuro? Questa azione NON è reversibile.');"
+              style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+            <label class="field" style="margin:0;">
+                <span>Conferma con la password</span>
+                <input type="password" name="password_conferma" required placeholder="La tua password">
+            </label>
+            <button type="submit" class="btn btn-danger">Elimina il mio account</button>
+        </form>
 
     </div>
 

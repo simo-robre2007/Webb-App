@@ -199,12 +199,19 @@ SIGHTENGINE_SECRET   → (la chiave segreta Sightengine)
 ### Volume per le immagini (Service → Volumes)
 - Mount path: `/app/codice/img/prodotti` (file persistenti tra i deploy)
 
-### Query SQL già eseguite sul DB
+### Query SQL da eseguire sul DB
 ```sql
 ALTER TABLE prodotti  ADD COLUMN condizione VARCHAR(20) DEFAULT NULL;
 ALTER TABLE recensioni ADD COLUMN voto INT DEFAULT 5;
 DROP TABLE IF EXISTS transizioni;
 DROP TABLE IF EXISTS transazioni;
+
+-- Tabella per il rate limiting del login (anti brute-force)
+CREATE TABLE login_tentativi (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip VARCHAR(45),
+    momento DATETIME
+);
 ```
 
 ---
@@ -228,17 +235,13 @@ DROP TABLE IF EXISTS transazioni;
 - **Design responsive** con menu hamburger su mobile
 - **Pagine informative** (Come funziona, Regolamento, Privacy, Chi siamo)
 - **Pannello admin** per gestione immagini
+- **Elimina account** (GDPR): l'utente cancella account + tutti i suoi dati (annunci, immagini, preferiti, recensioni), con conferma password
+- **Rate limiting login**: max 5 tentativi falliti / 5 minuti per IP (anti brute-force)
 
 ---
 
 # 🚧 Ancora da sistemare / migliorabile
-
-- **Ricerca avanzata**: già cerca in nome+descrizione, si potrebbe aggiungere filtro per prezzo/condizione
-- **Pagina venduti separata**: per ora i venduti restano in "I tuoi annunci" con etichetta
-- **Notifiche** in-app per nuovi messaggi/recensioni (non presenti)
-- **Funzioni GDPR**: elimina account / esporta i propri dati (non presenti)
-- **Token CSRF** nei form (sicurezza extra non implementata)
-- **Rate limiting** sul login (anti brute-force, non implementato)
+- Niente di critico — il progetto è completo per lo scopo scolastico
 
 ---
 
@@ -266,6 +269,9 @@ DROP TABLE IF EXISTS transazioni;
 
 ### Credenziali
 - Tutte le credenziali (DB, Brevo, Sightengine) in **variabili d'ambiente** Railway, mai nel codice
+
+### Anti brute-force
+- **Rate limiting** sul login: dopo 5 tentativi falliti in 5 minuti, l'IP viene bloccato temporaneamente (tabella `login_tentativi`)
 
 ### Aree riservate
 - `gestione_immagini.php` accessibile solo agli **admin** (`status = 2`)

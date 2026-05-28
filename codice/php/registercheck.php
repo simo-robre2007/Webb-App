@@ -80,6 +80,12 @@ if ($result->num_rows > 0) {
     exit();
 }
 
+// Deve aver accettato il disclaimer di responsabilità
+if (!isset($_POST['accetto'])) {
+    header("Location: ./register.php?msg=accettaDisclaimer");
+    exit();
+}
+
 // Validazione email istituzionale
 if (!isEmailIstituto($email)) {
     header("Location: ./register.php?msg=errEmail");

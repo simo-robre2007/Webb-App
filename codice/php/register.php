@@ -97,8 +97,27 @@
             if ($_GET['msg'] === 'datiVietati') {
                 echo '<div class="err">Username, nome o cognome contengono contenuti non consentiti.</div>';
             }
+            if ($_GET['msg'] === 'accettaDisclaimer') {
+                echo '<div class="err">Devi accettare il disclaimer di responsabilità per registrarti.</div>';
+            }
         }
         ?>
+
+        <!-- Disclaimer responsabilità -->
+        <div class="safety" style="margin: 8px 0;">
+            <strong>Importante.</strong> SwappITIS è solo un punto d'incontro tra studenti: serve unicamente
+            a mettere in contatto chi vende e chi compra. La compravendita e lo scambio avvengono
+            <strong>direttamente e sotto la responsabilità dei due studenti coinvolti</strong>.
+            Il sito e i suoi sviluppatori <strong>non sono responsabili</strong> di accordi, pagamenti,
+            stato degli oggetti o eventuali problemi nati dagli scambi.
+        </div>
+
+        <label class="field" style="flex-direction: row; align-items: flex-start; gap: 8px;">
+            <input type="checkbox" name="accetto" value="1" required style="width:auto; margin-top:3px;">
+            <span style="text-transform: none; letter-spacing: 0; font-weight: 400;">
+                Ho letto e accetto: la compravendita avviene a mio rischio, il sito serve solo a mettere in contatto.
+            </span>
+        </label>
 
         <button type="submit" class="btn btn-primary btn-block">Crea account</button>
 
