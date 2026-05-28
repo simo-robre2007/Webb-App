@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../conf/db_config.php');
+include('funzioni_moderazione.php');
 
 // Login obbligatorio
 if (!isset($_SESSION['id_utente'])) {
@@ -16,6 +17,12 @@ $voto       = (int)($_POST['voto'] ?? 0);
 // Il voto deve essere tra 1 e 5; testo non vuoto; niente auto-recensione
 if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '' || $voto < 1 || $voto > 5) {
     header("Location: ./profilo_utente.php?id=$id_riceve&msg=errRecensione");
+    exit;
+}
+
+// Moderazione del testo della recensione
+if (!moderaTesto($testo)) {
+    header("Location: ./profilo_utente.php?id=$id_riceve&msg=testoVietato");
     exit;
 }
 

@@ -23,6 +23,14 @@ if (!$row) {
     <h1>Modifica annuncio</h1>
     <p class="page-sub">Aggiorna i dati del tuo annuncio.</p>
 
+    <?php if (isset($_GET['msg'])): ?>
+        <?php if ($_GET['msg'] === 'testoVietato'): ?>
+            <div class="err">Il titolo o la descrizione contengono contenuti non consentiti.</div>
+        <?php elseif ($_GET['msg'] === 'immagineVietata'): ?>
+            <div class="err">Una delle immagini contiene contenuti non consentiti. Modifiche non salvate.</div>
+        <?php endif; ?>
+    <?php endif; ?>
+
     <form class="edit-form" method="POST" action="modifica_annuncio_check.php?id=<?= (int)$row['id_prodotto'] ?>" enctype="multipart/form-data">
 
         <div class="edit-grid">

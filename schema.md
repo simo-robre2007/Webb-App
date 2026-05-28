@@ -154,6 +154,9 @@ Misure di sicurezza implementate nel progetto:
 ### Credenziali
 - Tutte le credenziali (DB, Brevo API) in **variabili d'ambiente** Railway, mai nel codice
 
+### Moderazione contenuti
+- **Sightengine API** (`funzioni_moderazione.php`) modera titolo, descrizione e immagini in fase di creazione/modifica annuncio (blocca volgarità, droga, armi, nudità, violenza). Credenziali in env vars `SIGHTENGINE_USER` / `SIGHTENGINE_SECRET`. Fail-open se l'API non risponde.
+
 ### Aree di gestione
 - `gestione_immagini.php` accessibile **solo agli admin** (`status = 2`)
 

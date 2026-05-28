@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../conf/db_config.php');
+include('funzioni_moderazione.php');
 
 if (!isset($_SESSION['id_utente'])) {
     header("Location: /index.php");
@@ -13,6 +14,27 @@ $id_prodotto = (int)($_GET['id'] ?? 0);
 // Limito la lunghezza dei testi
 $_POST['nome_prodotto'] = limitaLunghezza($_POST['nome_prodotto'] ?? '', 100);
 $_POST['descrizione']   = limitaLunghezza($_POST['descrizione']   ?? '', 1000);
+
+// Moderazione testi: blocco prima di toccare il DB
+if (!moderaTesto($_POST['nome_prodotto']) || !moderaTesto($_POST['descrizione'])) {
+    header("Location: ./modifica_annuncio.php?id=$id_prodotto&msg=testoVietato");
+    exit;
+}
+
+// Moderazione immagini: le controllo PRIMA di cancellare le vecchie,
+// così se una è vietata non perdo le immagini gia' presenti
+if (!empty($_FILES['immagini']['name'][0])) {
+    foreach ($_FILES['immagini']['tmp_name'] as $i => $tmp) {
+        if ($_FILES['immagini']['error'][$i] !== UPLOAD_ERR_OK) continue;
+        $ext = strtolower(pathinfo($_FILES['immagini']['name'][$i], PATHINFO_EXTENSION));
+        if ($ext !== 'png') continue;
+        if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue;
+        if (!moderaImmagine($tmp)) {
+            header("Location: ./modifica_annuncio.php?id=$id_prodotto&msg=immagineVietata");
+            exit;
+        }
+    }
+}
 
 // Validazione categoria
 $categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];

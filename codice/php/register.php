@@ -94,6 +94,9 @@
             if ($_GET['msg'] === 'errEmail') {
                 echo '<div class="err">L\'email deve essere istituzionale (@itiscuneo.edu.it).</div>';
             }
+            if ($_GET['msg'] === 'datiVietati') {
+                echo '<div class="err">Username, nome o cognome contengono contenuti non consentiti.</div>';
+            }
         }
         ?>
 

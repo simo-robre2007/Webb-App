@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../conf/db_config.php');
+include('funzioni_moderazione.php');
 
 // Controllo utente loggato
 if (!isset($_SESSION['id_utente'])) {
@@ -11,6 +12,12 @@ if (!isset($_SESSION['id_utente'])) {
 // Limito la lunghezza dei testi per evitare flood del DB
 $_POST['nome_prodotto'] = limitaLunghezza($_POST['nome_prodotto'] ?? '', 100);
 $_POST['descrizione']   = limitaLunghezza($_POST['descrizione']   ?? '', 1000);
+
+// Moderazione testi: blocca contenuti vietati nel titolo o descrizione
+if (!moderaTesto($_POST['nome_prodotto']) || !moderaTesto($_POST['descrizione'])) {
+    header("Location: ./crea_annuncio.php?msg=testoVietato");
+    exit;
+}
 
 // Validazione categoria
 $categorie_valide = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
@@ -55,6 +62,17 @@ if ($stmt->execute()) {
 
             if ($ext !== 'png') continue; // accettiamo solo .png
             if ($_FILES['immagini']['size'][$i] > 5 * 1024 * 1024) continue; // Max 5MB
+
+            // Moderazione immagine: se non passa, cancello tutto e blocco
+            if (!moderaImmagine($tmp)) {
+                for ($j = 1; $j < $count; $j++) @unlink($dir . $j . '.png');
+                @rmdir($dir);
+                $del = $conn->prepare("DELETE FROM prodotti WHERE id_prodotto = ?");
+                $del->bind_param("i", $id_prodotto);
+                $del->execute();
+                header("Location: ./crea_annuncio.php?msg=immagineVietata");
+                exit;
+            }
 
             move_uploaded_file($tmp, $dir . $count . ".png");
             $count++;

@@ -8,6 +8,14 @@ include('../conf/db_config.php');
     <h1>Nuovo annuncio</h1>
     <p class="page-sub">Compila i campi qui sotto. I tuoi compagni vedranno l'annuncio in pochi secondi.</p>
 
+    <?php if (isset($_GET['msg'])): ?>
+        <?php if ($_GET['msg'] === 'testoVietato'): ?>
+            <div class="err">Il titolo o la descrizione contengono contenuti non consentiti.</div>
+        <?php elseif ($_GET['msg'] === 'immagineVietata'): ?>
+            <div class="err">Una delle immagini contiene contenuti non consentiti. Annuncio non pubblicato.</div>
+        <?php endif; ?>
+    <?php endif; ?>
+
     <form class="edit-form" method="POST" action="crea_annuncio_check.php" enctype="multipart/form-data">
 
         <div class="edit-grid">

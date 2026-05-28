@@ -1,5 +1,6 @@
 <?php
 include('../conf/db_config.php');
+include('funzioni_moderazione.php');
 
 // Funzione per validare l'email istituzionale
 function isEmailIstituto($email) {
@@ -82,6 +83,12 @@ if ($result->num_rows > 0) {
 // Validazione email istituzionale
 if (!isEmailIstituto($email)) {
     header("Location: ./register.php?msg=errEmail");
+    exit();
+}
+
+// Moderazione di username, nome e cognome (no insulti/contenuti vietati)
+if (!moderaTesto($user) || !moderaTesto($nome) || !moderaTesto($cognome)) {
+    header("Location: ./register.php?msg=datiVietati");
     exit();
 }
 

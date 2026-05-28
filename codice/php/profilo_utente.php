@@ -85,6 +85,8 @@ include('../template/header_riservato.php');
         <div class="alert-success" style="margin-bottom: 16px;">Recensione inviata!</div>
     <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'errRecensione'): ?>
         <div class="err" style="margin-bottom: 16px;">Seleziona un voto e scrivi un commento prima di inviare.</div>
+    <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'testoVietato'): ?>
+        <div class="err" style="margin-bottom: 16px;">La recensione contiene contenuti non consentiti.</div>
     <?php endif; ?>
 
     <div class="profile-card">
