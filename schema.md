@@ -81,6 +81,7 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | id_utente_scrive | INT (FK) |
 | id_utente_riceve | INT (FK) |
 | recensione | TEXT |
+| voto | INT (1-5 stelle) |
 
 ### Tabella `preferiti`
 | Campo | Tipo |
@@ -138,11 +139,15 @@ Swappitis89!
 Prima di pushare gli ultimi cambiamenti, eseguire sul DB MySQL di Railway:
 
 ```sql
+-- Condizione prodotti (Nuovo/Ottimo/Buono/Discreto)
 ALTER TABLE prodotti ADD COLUMN condizione VARCHAR(20) DEFAULT NULL;
+
+-- Voto a stelle nelle recensioni (1-5)
+ALTER TABLE recensioni ADD COLUMN voto INT DEFAULT 5;
 ```
 
-Senza questa colonna i form crea/modifica annuncio falliscono.
-Per popolare i prodotti esistenti, gli utenti possono semplicemente entrare in "Modifica" e selezionare la condizione.
+Senza queste colonne i relativi form falliscono.
+Per popolare la condizione dei prodotti esistenti, basta entrare in "Modifica" e selezionarla.
 
 ---
 
@@ -160,3 +165,13 @@ Per popolare i prodotti esistenti, gli utenti possono semplicemente entrare in "
 Per semplicità non abbiamo usato `htmlspecialchars()` nelle stampe. Per un progetto in produzione vero, tutti gli output di valori dal DB o dagli utenti andrebbero protetti contro attacchi XSS. Per il progetto scolastico va bene così.
 
 ---
+
+
+
+
+
+
+
+
+allora ho provato ad aggiungere le recensioni, ma noi quando avevamo creato la tabella recensioni all'inizio avevamo messo che erano da utente a utente, quindi ora recensisci il venditore non il prodotto, secondo me va anche bene, dato che non siamo come amazon che vende il prodotto piu volte ma son cose singole. quindi bho secondo me va bene cosi, se il venditore è affidabile ti fidi. Ti va bene?
+si ci sta, bisogna solo creare una nuova colonna  scisi ho gia il comando ora lo faccio :) top

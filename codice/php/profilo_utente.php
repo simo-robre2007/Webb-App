@@ -37,11 +37,21 @@ if (!$u) {
 
 // Conteggio annunci e recensioni
 $count_ann = $conn->query("SELECT COUNT(*) AS tot FROM prodotti WHERE id_utente_owner = $id_visualizzato")->fetch_assoc()['tot'];
-$count_rec = $conn->query("SELECT COUNT(*) AS tot FROM recensioni WHERE id_utente_riceve = $id_visualizzato")->fetch_assoc()['tot'];
+
+// Media voti + numero recensioni
+$stats = $conn->query("SELECT COUNT(*) AS tot, AVG(voto) AS media FROM recensioni WHERE id_utente_riceve = $id_visualizzato")->fetch_assoc();
+$count_rec = (int)$stats['tot'];
+$media_voti = $count_rec > 0 ? round((float)$stats['media'], 1) : 0;
+
+// Funzione: trasforma un voto numerico in stelle piene/vuote
+function stelle($voto) {
+    $voto = (int)$voto;
+    return str_repeat('★', $voto) . str_repeat('☆', 5 - $voto);
+}
 
 // Recupero recensioni ricevute con nome di chi le ha scritte
 $rec_stmt = $conn->prepare(
-    "SELECT r.recensione, u.username, u.nome
+    "SELECT r.recensione, r.voto, u.username, u.nome
      FROM recensioni r
      JOIN utenti u ON r.id_utente_scrive = u.id_utente
      WHERE r.id_utente_riceve = ?
@@ -76,6 +86,13 @@ $recensioni = $rec_stmt->get_result();
                     <span class="tag"><?= (int)$u['anno_scuola'] ?>° anno</span>
                     <span class="tag"><?= h($u['nome_scuola']) ?></span>
                 </div>
+                <?php if ($count_rec > 0): ?>
+                    <div class="rating-summary">
+                        <span class="rating-stars"><?= stelle(round($media_voti)) ?></span>
+                        <strong><?= $media_voti ?></strong>
+                        <span class="muted">su <?= $count_rec ?> recension<?= $count_rec === 1 ? 'e' : 'i' ?></span>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -89,8 +106,9 @@ $recensioni = $rec_stmt->get_result();
                 <?php while ($r = $recensioni->fetch_assoc()): ?>
                     <li class="list-row" style="grid-template-columns: 1fr;">
                         <div>
-                            <strong>@<?= h($r['username']) ?></strong>
-                            <span class="muted" style="margin-left: 8px; font-size: 12px;"><?= h($r['nome']) ?></span>
+                            <span class="rating-stars"><?= stelle($r['voto']) ?></span>
+                            <strong style="margin-left: 8px;">@<?= h($r['username']) ?></strong>
+                            <span class="muted" style="margin-left: 6px; font-size: 12px;"><?= h($r['nome']) ?></span>
                             <p style="margin-top: 6px;"><?= nl2br(h($r['recensione'])) ?></p>
                         </div>
                     </li>
@@ -103,6 +121,17 @@ $recensioni = $rec_stmt->get_result();
             <h3 style="margin-top: 24px; font-size: 18px;">Lascia una recensione</h3>
             <form method="POST" action="scrivi_recensione.php" class="contact-form" style="margin-top: 12px;">
                 <input type="hidden" name="id_utente_riceve" value="<?= $id_visualizzato ?>">
+
+                <label class="field">
+                    <span>Il tuo voto</span>
+                    <div class="star-input">
+                        <?php for ($v = 5; $v >= 1; $v--): ?>
+                            <input type="radio" id="star<?= $v ?>" name="voto" value="<?= $v ?>" <?= $v === 5 ? 'checked' : '' ?>>
+                            <label for="star<?= $v ?>" title="<?= $v ?> stelle">★</label>
+                        <?php endfor; ?>
+                    </div>
+                </label>
+
                 <label class="field">
                     <span>Il tuo commento</span>
                     <textarea name="recensione" rows="4"

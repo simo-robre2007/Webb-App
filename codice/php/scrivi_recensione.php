@@ -11,6 +11,12 @@ if (!isset($_SESSION['id_utente'])) {
 $id_scrive  = (int)$_SESSION['id_utente'];
 $id_riceve  = (int)($_POST['id_utente_riceve'] ?? 0);
 $testo      = limitaLunghezza($_POST['recensione'] ?? '', 500);
+$voto       = (int)($_POST['voto'] ?? 0);
+
+// Il voto deve essere tra 1 e 5
+if ($voto < 1 || $voto > 5) {
+    $voto = 5;
+}
 
 // Non puoi recensire te stesso o lasciare testo vuoto
 if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '') {
@@ -18,9 +24,9 @@ if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '') {
     exit;
 }
 
-// Salvo la recensione
-$stmt = $conn->prepare("INSERT INTO recensioni (id_utente_scrive, id_utente_riceve, recensione) VALUES (?, ?, ?)");
-$stmt->bind_param("iis", $id_scrive, $id_riceve, $testo);
+// Salvo la recensione con il voto
+$stmt = $conn->prepare("INSERT INTO recensioni (id_utente_scrive, id_utente_riceve, recensione, voto) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("iisi", $id_scrive, $id_riceve, $testo, $voto);
 $stmt->execute();
 $stmt->close();
 
