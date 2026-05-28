@@ -245,6 +245,27 @@ CREATE TABLE login_tentativi (
 
 ---
 
+# 💰 Idea futura: sostenibilità economica
+
+Dato che il sito **non gestisce la compravendita** (avviene dal vivo tra studenti), non guadagna nulla
+dalle vendite. Se il progetto dovesse "prendere il giro" nella scuola, un possibile modello per
+coprire i costi (hosting, dominio, API) sarebbe una **piccola commissione per la pubblicazione degli annunci**.
+
+**Attenzione**: una commissione di pochi centesimi per singolo annuncio NON è sostenibile, perché i
+processori di pagamento (Stripe ~0,25€, PayPal ~0,35€ a transazione) si mangerebbero più del ricavato.
+Modelli realistici:
+- **Crediti / ricarica**: l'utente ricarica una volta (es. 5€) e pubblica scalando gettoni → una sola transazione
+- **Abbonamento** mensile per annunci illimitati
+- **Freemium**: primi annunci gratis, poi a pagamento
+
+**Tecnicamente**: fattibile con Stripe Checkout (redirect → webhook di conferma → attivazione crediti),
+funziona su Railway via HTTPS.
+
+**Requisiti**: un titolare maggiorenne per l'account Stripe (gli sviluppatori sono maggiorenni ✓) e la
+gestione fiscale dei ricavi. Da valutare con la scuola se il progetto diventa reale.
+
+---
+
 # 🔒 Note di sicurezza
 
 ### Protezione dati e accessi
