@@ -13,14 +13,9 @@ $id_riceve  = (int)($_POST['id_utente_riceve'] ?? 0);
 $testo      = limitaLunghezza($_POST['recensione'] ?? '', 500);
 $voto       = (int)($_POST['voto'] ?? 0);
 
-// Il voto deve essere tra 1 e 5
-if ($voto < 1 || $voto > 5) {
-    $voto = 5;
-}
-
-// Non puoi recensire te stesso o lasciare testo vuoto
-if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '') {
-    header("Location: /codice/home.php");
+// Il voto deve essere tra 1 e 5; testo non vuoto; niente auto-recensione
+if ($id_riceve <= 0 || $id_riceve === $id_scrive || $testo === '' || $voto < 1 || $voto > 5) {
+    header("Location: ./profilo_utente.php?id=$id_riceve&msg=errRecensione");
     exit;
 }
 

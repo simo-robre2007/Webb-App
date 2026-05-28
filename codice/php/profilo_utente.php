@@ -73,6 +73,8 @@ $recensioni = $rec_stmt->get_result();
 
     <?php if (isset($_GET['msg']) && $_GET['msg'] === 'recensito'): ?>
         <div class="alert-success" style="margin-bottom: 16px;">Recensione inviata!</div>
+    <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'errRecensione'): ?>
+        <div class="err" style="margin-bottom: 16px;">Seleziona un voto e scrivi un commento prima di inviare.</div>
     <?php endif; ?>
 
     <div class="profile-card">
@@ -126,7 +128,7 @@ $recensioni = $rec_stmt->get_result();
                     <span>Il tuo voto</span>
                     <div class="star-input">
                         <?php for ($v = 5; $v >= 1; $v--): ?>
-                            <input type="radio" id="star<?= $v ?>" name="voto" value="<?= $v ?>" <?= $v === 5 ? 'checked' : '' ?>>
+                            <input type="radio" id="star<?= $v ?>" name="voto" value="<?= $v ?>" required>
                             <label for="star<?= $v ?>" title="<?= $v ?> stelle">★</label>
                         <?php endfor; ?>
                     </div>

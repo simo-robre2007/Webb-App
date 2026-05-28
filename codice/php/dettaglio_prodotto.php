@@ -97,7 +97,11 @@ $ini_user = mb_substr($username, 0, 1);
                 <p><?= nl2br($descr) ?></p>
             </div>
 
-            <!-- Card venditore (cliccabile -> profilo pubblico) -->
+            <!-- Card venditore (cliccabile -> profilo pubblico con recensioni) -->
+            <div class="desc" style="border-bottom: none; padding-bottom: 0;">
+                <h3>Venditore e recensioni</h3>
+                <p style="margin-bottom: 8px;">Clicca per vedere il profilo e le recensioni ⭐</p>
+            </div>
             <a href="./profilo_utente.php?id=<?= (int)$row['id_utente_owner'] ?>" class="seller-card" style="text-decoration: none;">
                 <div class="seller-avatar"><?= $ini_user ?></div>
                 <div>
