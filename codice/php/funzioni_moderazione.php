@@ -20,7 +20,8 @@ function moderaTesto(string $testo): bool {
     $params = http_build_query([
         'text'       => $testo,
         'lang'       => 'it',
-        'mode'       => 'ml',   // machine learning: capisce il contesto, non solo parole bloccate
+        'mode'       => 'ml,rules',  // ml = insulti/tossicità nel contesto; rules = liste armi/droga/ecc.
+        'categories' => 'profanity,drug,weapon,extremism,medical',  // categorie per "rules"
         'api_user'   => $user,
         'api_secret' => $secret,
     ]);
@@ -30,14 +31,22 @@ function moderaTesto(string $testo): bool {
     $r = json_decode(curl_exec($ch), true);
     curl_close($ch);
 
-    // Con mode=ml la risposta contiene "moderation_classes" con un punteggio 0-1 per categoria
-    if (!is_array($r) || !isset($r['moderation_classes'])) return true; // API non ha risposto → passa
+    if (!is_array($r)) return true; // API non ha risposto → passa
 
-    $classi = $r['moderation_classes'];
-    $soglia = 0.5; // sopra 0.5 = contenuto problematico
-    foreach (['sexual', 'discriminatory', 'insulting', 'violent', 'toxic', 'self-harm'] as $cat) {
-        if (($classi[$cat] ?? 0) >= $soglia) return false;
+    // 1) Controllo ml: "moderation_classes" con punteggio 0-1
+    if (isset($r['moderation_classes'])) {
+        $classi = $r['moderation_classes'];
+        $soglia = 0.5;
+        foreach (['sexual', 'discriminatory', 'insulting', 'violent', 'toxic', 'self-harm'] as $cat) {
+            if (($classi[$cat] ?? 0) >= $soglia) return false;
+        }
     }
+
+    // 2) Controllo rules: se ci sono "matches" in una categoria → bloccato
+    foreach (['profanity', 'drug', 'weapon', 'extremism', 'medical'] as $cat) {
+        if (!empty($r[$cat]['matches'])) return false;
+    }
+
     return true;
 }
 
@@ -58,7 +67,7 @@ function moderaImmagine(string $tmp): bool {
         CURLOPT_TIMEOUT        => 20,
         CURLOPT_POSTFIELDS     => [
             'media'      => new CURLFile($tmp, 'image/png'),
-            'models'     => 'nudity,offensive,gore',
+            'models'     => 'nudity,offensive,gore,weapon',  // aggiunto rilevamento armi
             'api_user'   => $user,
             'api_secret' => $secret,
         ],
@@ -68,9 +77,20 @@ function moderaImmagine(string $tmp): bool {
 
     if (!is_array($r)) return true; // API non ha risposto → passa
 
+    // Il modello "weapon" può ritornare un numero diretto oppure classi (firearm, knife...)
+    $weapon_score = 0;
+    if (isset($r['weapon'])) {
+        if (is_numeric($r['weapon'])) {
+            $weapon_score = (float)$r['weapon'];
+        } elseif (isset($r['weapon']['classes']) && is_array($r['weapon']['classes'])) {
+            $weapon_score = max($r['weapon']['classes']); // prendo la classe col punteggio più alto
+        }
+    }
+
     return ($r['nudity']['raw']     ?? 0) <= 0.6
         && ($r['nudity']['partial'] ?? 0) <= 0.6
         && ($r['offensive']['prob'] ?? 0) <= 0.6
-        && ($r['gore']['prob']      ?? 0) <= 0.6;
+        && ($r['gore']['prob']      ?? 0) <= 0.6
+        && $weapon_score            <= 0.6;
 }
 ?>
