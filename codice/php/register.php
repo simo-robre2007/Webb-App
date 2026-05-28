@@ -50,7 +50,7 @@
             <label class="field field-full">
                 <span>Scuola</span>
                 <select name="nome_scuola" required>
-                    <option value="ITIS M. Del Pozzo">ITIS M. Del Pozzo</option>
+                    <option value="ITIS M. Delpozzo">ITIS M. Delpozzo</option>
                 </select>
             </label>
 
