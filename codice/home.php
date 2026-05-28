@@ -3,7 +3,7 @@ include('./template/header_riservato.php');
 include('./conf/db_config.php');
 
 // Categorie disponibili nel sito
-$CATEGORIE = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola'];
+$CATEGORIE = ['Elettronica', 'Libri', 'Vestiti', 'Giochi', 'Eventi', 'Scuola', 'Appunti'];
 
 // Categoria selezionata (se nessuna o non valida -> "Tutto" = nessun filtro)
 $cat_attiva = $_GET['categoria'] ?? '';
