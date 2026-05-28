@@ -52,21 +52,45 @@ $ini_user = mb_substr($username, 0, 1);
             $dir = DIR_BASE . "img/prodotti/$id/";
             $immagini = glob($dir . "*.png");
             sort($immagini); // 1.png, 2.png, 3.png in ordine
+            // URL pronti per il browser
+            $urls = array_map(fn($img) => "/codice/img/prodotti/$id/" . basename($img), $immagini);
             ?>
-            <?php if (!empty($immagini)): ?>
-                <div class="prod-vis" id="img-principale">
-                    <img src="/codice/img/prodotti/<?= $id ?>/<?= basename($immagini[0]) ?>" alt="<?= $nome ?>">
+            <?php if (!empty($urls)): ?>
+                <div class="gallery-main">
+                    <?php if (count($urls) > 1): ?>
+                        <button type="button" class="gallery-arrow gallery-prev" onclick="cambiaImg(-1)" aria-label="Precedente">‹</button>
+                    <?php endif; ?>
+                    <img id="img-principale" src="<?= $urls[0] ?>" alt="<?= $nome ?>">
+                    <?php if (count($urls) > 1): ?>
+                        <button type="button" class="gallery-arrow gallery-next" onclick="cambiaImg(1)" aria-label="Successiva">›</button>
+                    <?php endif; ?>
                 </div>
-                <?php if (count($immagini) > 1): ?>
+
+                <?php if (count($urls) > 1): ?>
                     <div class="thumbs">
-                        <?php foreach ($immagini as $img): ?>
-                            <img class="thumb"
-                                 src="/codice/img/prodotti/<?= $id ?>/<?= basename($img) ?>"
+                        <?php foreach ($urls as $i => $url): ?>
+                            <img class="thumb <?= $i === 0 ? 'thumb-active' : '' ?>"
+                                 data-idx="<?= $i ?>"
+                                 src="<?= $url ?>"
                                  style="width:100%; height:100%; object-fit:cover; cursor:pointer;"
-                                 onclick="document.querySelector('#img-principale img').src = this.src">
+                                 onclick="vaiA(<?= $i ?>)">
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
+
+                <script>
+                    const immaginiProdotto = <?= json_encode($urls) ?>;
+                    let idxCorrente = 0;
+                    function mostraImg(i) {
+                        idxCorrente = (i + immaginiProdotto.length) % immaginiProdotto.length;
+                        document.getElementById('img-principale').src = immaginiProdotto[idxCorrente];
+                        document.querySelectorAll('.thumb').forEach(t =>
+                            t.classList.toggle('thumb-active', Number(t.dataset.idx) === idxCorrente)
+                        );
+                    }
+                    function cambiaImg(delta) { mostraImg(idxCorrente + delta); }
+                    function vaiA(i) { mostraImg(i); }
+                </script>
             <?php else: ?>
                 <div class="prod-vis">
                     <span class="prod-vis-fallback"><?= $iniziale ?></span>

@@ -1,5 +1,8 @@
 <?php
-session_start();
+// session_start idempotente: non lo richiama se la sessione è già attiva
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Se l'utente non è loggato, lo rimando alla pagina di login
 if (!isset($_SESSION['login'])) {

@@ -29,6 +29,29 @@ $count_stmt->execute();
 $count_result = $count_stmt->get_result()->fetch_assoc();
 $tot_annunci = (int)$count_result['tot'];
 $count_stmt->close();
+
+// Media voti delle MIE recensioni ricevute
+$rec_stats = $conn->query("SELECT COUNT(*) AS tot, AVG(voto) AS media FROM recensioni WHERE id_utente_riceve = $id_utente")->fetch_assoc();
+$tot_rec   = (int)$rec_stats['tot'];
+$media_rec = $tot_rec > 0 ? round((float)$rec_stats['media'], 1) : 0;
+
+// Lista delle recensioni ricevute con chi le ha scritte
+$mie_rec_stmt = $conn->prepare(
+    "SELECT r.recensione, r.voto, u.username, u.nome
+     FROM recensioni r
+     JOIN utenti u ON r.id_utente_scrive = u.id_utente
+     WHERE r.id_utente_riceve = ?
+     ORDER BY r.id_recensione DESC"
+);
+$mie_rec_stmt->bind_param("i", $id_utente);
+$mie_rec_stmt->execute();
+$mie_recensioni = $mie_rec_stmt->get_result();
+
+// Stelle in formato testo
+function stelleProfilo($voto) {
+    $voto = (int)$voto;
+    return str_repeat('★', $voto) . str_repeat('☆', 5 - $voto);
+}
 ?>
 
 <div class="profile">
@@ -184,6 +207,30 @@ $count_stmt->close();
                 <button type="submit" class="btn btn-primary">Salva modifiche</button>
             </div>
         </form>
+
+        <!-- LE MIE RECENSIONI RICEVUTE -->
+        <h3 style="margin-top: 24px; font-size: 18px;">Le tue recensioni</h3>
+        <?php if ($tot_rec > 0): ?>
+            <div class="rating-summary">
+                <span class="rating-stars"><?= stelleProfilo(round($media_rec)) ?></span>
+                <strong><?= $media_rec ?></strong>
+                <span class="muted">su <?= $tot_rec ?> recension<?= $tot_rec === 1 ? 'e' : 'i' ?></span>
+            </div>
+            <ul class="list" style="margin-top: 12px;">
+                <?php while ($r = $mie_recensioni->fetch_assoc()): ?>
+                    <li class="list-row" style="grid-template-columns: 1fr;">
+                        <div>
+                            <span class="rating-stars"><?= stelleProfilo($r['voto']) ?></span>
+                            <strong style="margin-left: 8px;">@<?= h($r['username']) ?></strong>
+                            <span class="muted" style="margin-left: 6px; font-size: 12px;"><?= h($r['nome']) ?></span>
+                            <p style="margin-top: 6px;"><?= nl2br(h($r['recensione'])) ?></p>
+                        </div>
+                    </li>
+                <?php endwhile; ?>
+            </ul>
+        <?php else: ?>
+            <p class="muted" style="margin-top: 8px;">Non hai ancora ricevuto recensioni.</p>
+        <?php endif; ?>
 
     </div>
 

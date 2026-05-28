@@ -80,12 +80,6 @@ Gli studenti possono pubblicare, acquistare e vendere oggetti all'interno della 
 | id_utente | INT (FK) |
 | id_prodotto | INT (FK) |
 
-> **Nota**: la tabella `transazioni` è stata eliminata. Su SwappITIS lo scambio
-> avviene **dal vivo a scuola** (prodotto + contanti a mano), senza pagamenti in
-> piattaforma, quindi non c'è nessuna transazione da tracciare nel database.
-> La fiducia tra utenti è gestita tramite le **recensioni a stelle**.
-
-
 ---
 
 ## Ruoli del Gruppo

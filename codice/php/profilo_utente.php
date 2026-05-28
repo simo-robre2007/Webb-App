@@ -1,9 +1,16 @@
 <?php
-include('../template/header_riservato.php');
+// ⚠️ IMPORTANTE: db_config + logica + redirect PRIMA di qualunque output HTML,
+//    altrimenti i redirect falliscono con "headers already sent".
 include('../conf/db_config.php');
 
-if (!defined('DIR_BASE')) {
-    define('DIR_BASE', dirname(__DIR__) . '/');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Check login (header_riservato lo rifa', ma qui serve prima dei redirect)
+if (!isset($_SESSION['login'])) {
+    header("Location: /index.php");
+    exit;
 }
 
 $id_visualizzato = (int)($_GET['id'] ?? 0);
@@ -14,7 +21,7 @@ if ($id_visualizzato <= 0) {
     exit;
 }
 
-// Se sto guardando il mio stesso profilo, redirect a profilo.php
+// Se sto guardando il mio stesso profilo, vado al profilo personale
 if ($id_visualizzato === $id_loggato) {
     header('Location: ./profilo.php');
     exit;
@@ -60,6 +67,9 @@ $rec_stmt = $conn->prepare(
 $rec_stmt->bind_param("i", $id_visualizzato);
 $rec_stmt->execute();
 $recensioni = $rec_stmt->get_result();
+
+// Ora che tutti i redirect sono passati, stampo l'header (output HTML)
+include('../template/header_riservato.php');
 ?>
 
 <div class="profile">

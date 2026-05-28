@@ -56,15 +56,19 @@ define('DIR_BASE', dirname(__DIR__) . '/');
  * Sanifica un output da mostrare in HTML (anti-XSS).
  * Uso: <?= h($variabile_da_DB) ?>
  */
-function h($s) {
-    return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+if (!function_exists('h')) {
+    function h($s) {
+        return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
 }
 
 /**
  * Limita la lunghezza di una stringa (anti-flood del DB).
  * Tronca senza errori se troppo lunga.
  */
-function limitaLunghezza($str, $max) {
-    return mb_substr(trim($str), 0, $max);
+if (!function_exists('limitaLunghezza')) {
+    function limitaLunghezza($str, $max) {
+        return mb_substr(trim($str), 0, $max);
+    }
 }
 ?>
