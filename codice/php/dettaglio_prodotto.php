@@ -67,30 +67,25 @@ $ini_user = mb_substr($username, 0, 1);
                 </div>
 
                 <?php if (count($urls) > 1): ?>
-                    <div class="thumbs">
+                    <div class="gallery-dots">
                         <?php foreach ($urls as $i => $url): ?>
-                            <img class="thumb <?= $i === 0 ? 'thumb-active' : '' ?>"
-                                 data-idx="<?= $i ?>"
-                                 src="<?= $url ?>"
-                                 style="width:100%; height:100%; object-fit:cover; cursor:pointer;"
-                                 onclick="vaiA(<?= $i ?>)">
+                            <span class="dot-indicator <?= $i === 0 ? 'dot-active' : '' ?>" data-idx="<?= $i ?>"></span>
                         <?php endforeach; ?>
                     </div>
-                <?php endif; ?>
 
-                <script>
-                    const immaginiProdotto = <?= json_encode($urls) ?>;
-                    let idxCorrente = 0;
-                    function mostraImg(i) {
-                        idxCorrente = (i + immaginiProdotto.length) % immaginiProdotto.length;
-                        document.getElementById('img-principale').src = immaginiProdotto[idxCorrente];
-                        document.querySelectorAll('.thumb').forEach(t =>
-                            t.classList.toggle('thumb-active', Number(t.dataset.idx) === idxCorrente)
-                        );
-                    }
-                    function cambiaImg(delta) { mostraImg(idxCorrente + delta); }
-                    function vaiA(i) { mostraImg(i); }
-                </script>
+                    <script>
+                        const immaginiProdotto = <?= json_encode($urls) ?>;
+                        let idxCorrente = 0;
+                        function mostraImg(i) {
+                            idxCorrente = (i + immaginiProdotto.length) % immaginiProdotto.length;
+                            document.getElementById('img-principale').src = immaginiProdotto[idxCorrente];
+                            document.querySelectorAll('.dot-indicator').forEach(d =>
+                                d.classList.toggle('dot-active', Number(d.dataset.idx) === idxCorrente)
+                            );
+                        }
+                        function cambiaImg(delta) { mostraImg(idxCorrente + delta); }
+                    </script>
+                <?php endif; ?>
             <?php else: ?>
                 <div class="prod-vis">
                     <span class="prod-vis-fallback"><?= $iniziale ?></span>

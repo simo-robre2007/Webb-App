@@ -482,6 +482,19 @@ a { color: inherit; text-decoration: none; }
 .gallery-prev { left: 10px; }
 .gallery-next { right: 10px; }
 .thumb-active { border-color: var(--ink) !important; box-shadow: 2px 2px 0 var(--ink); }
+
+/* Pallini indicatori del carosello */
+.gallery-dots {
+  display: flex; justify-content: center; gap: 8px;
+  padding: 12px 0 4px;
+}
+.dot-indicator {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.dot-active { background: var(--ink); transform: scale(1.15); }
 .product-info { display: flex; flex-direction: column; gap: 18px; }
 .product-info h1 { font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; }
 .cond-tag {
